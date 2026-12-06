@@ -20,6 +20,7 @@ it is proved by the Lean kernel is stated by its category (below).
 | [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [The smallest Tutte–Coxeter lifts without cycles of length 32](results/tutte-coxeter-lifts-without-32-cycles/) | preprint, v1.2.0 | B | [PDF](results/tutte-coxeter-lifts-without-32-cycles/paper.pdf) · [TeX](results/tutte-coxeter-lifts-without-32-cycles/paper.tex) · [Lean](lean/ErdosGyarfas/TutteCoxeter.lean) · [Python](results/tutte-coxeter-lifts-without-32-cycles/encode.py) · [Data](results/tutte-coxeter-lifts-without-32-cycles/data) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured 6×6 matrix products, with Lean certificates](results/structured-matrix-products-n6/) | preprint, v1.3.0 | A (upper bounds) | [PDF](results/structured-matrix-products-n6/paper.pdf) · [TeX](results/structured-matrix-products-n6/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n6/src) · [Data](results/structured-matrix-products-n6/data) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured matrix products of sizes 4 to 10, with Lean certificates](results/structured-matrix-products-n4-10/) | preprint, v1.8.0 | A (Table 1) | [PDF](results/structured-matrix-products-n4-10/paper.pdf) · [TeX](results/structured-matrix-products-n4-10/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n4-10/src) · [Python](results/structured-matrix-products-n4-10/verify.py) · [Data](results/structured-matrix-products-n4-10/data) |
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Machine-checked tensor rank lower bounds for structured matrix multiplication](results/structured-matrix-products-lower-bounds/) | preprint | B | [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) · [TeX](results/structured-matrix-products-lower-bounds/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Python](results/structured-matrix-products-lower-bounds/src/verify_proof_bundle.py) · [Data](results/structured-matrix-products-lower-bounds/data) · [Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754) |
 | [Octonion multiplication](#octonion-multiplication) | [An explicit rank-25 algorithm for octonion multiplication, with a Lean certificate](results/octonion-multiplication-rank-25/) | preprint, v1.5.1 | A | [PDF](results/octonion-multiplication-rank-25/paper.pdf) · [TeX](results/octonion-multiplication-rank-25/paper.tex) · [Lean](lean/OctonionMM) · [Rust/CUDA](results/octonion-multiplication-rank-25/src) · [Data](results/octonion-multiplication-rank-25/data) |
 | [Octonion multiplication](#octonion-multiplication) | [Octonion multiplication has real tensor rank at most 24](results/octonion-multiplication-rank-24/) | preprint, v1.7.0 | B | [PDF](results/octonion-multiplication-rank-24/paper.pdf) · [TeX](results/octonion-multiplication-rank-24/paper.tex) · [Lean](lean/OctonionMM/OctR24.lean) · [Rust](results/octonion-multiplication-rank-24/src) · [Python](results/octonion-multiplication-rank-24/verify.py) · [Data](results/octonion-multiplication-rank-24/data) |
 
@@ -286,6 +287,43 @@ certificate.
 
 </td>
 </tr>
+<tr>
+<td width="42%" valign="top"><a href="results/structured-matrix-products-lower-bounds/paper.pdf"><img src="assets/structured-matrix-products-lower-bounds/page1.png" alt="First page of the paper"></a></td>
+<td valign="top">
+
+### [Machine-Checked Tensor Rank Lower Bounds for Structured Matrix Multiplication](results/structured-matrix-products-lower-bounds/paper.pdf)
+
+Structured matrix multiplication · category B · 15 pages ·
+[LRAT archive, doi:10.5281/zenodo.24905754](https://doi.org/10.5281/zenodo.24905754)
+
+Exact tensor ranks and machine-checked lower bounds across all 19 structured
+matrix multiplication families of Khoruzhii–Gelß–Pokutta at **n = 2** (all
+19/19 exact over ℚ, including the characteristic dichotomy R_K(ss₂) = 5 for
+char K ≠ 2 vs. 4 over F₂), **n = 3** (11/19 exact over F₂, including
+R_{F₂}(ut₃) = **11**, R_{F₂}(st₃) = **10**, R_{F₂}(kt₃) = **6**,
+R_{F₂}(kk₃) = **8** vs. R_K(kk₃) = **9** for char K ≠ 2, R_{F₂}(uk₃) = **10**,
+R_{F₂}(sk₃) = **13**, R_{F₂}(wk₃) = **14**, R_{F₂}(kg₃) = **14**; and
+R_K(uk₃) = **10** for every field of char K ≠ 2), and **n = 4**
+(R_{F₂}(kt₄) ≥ **15** and R_{F₂}(uk₄) ≥ **22**).
+
+In core Lean 4.36.0 without Mathlib (120 audited theorems, zero `native_decide`),
+the kernel proves the algebraic peeling reductions, arbitrary-field rank
+dichotomies, CNF encoding soundness, and direct matrix-inverse lower bounds for
+all 19 n = 2 tensors and four n = 3 tensors (`kt₃`, `kk₃`, `kg₃`, `uk₃`).
+The remaining finite-field bounds are backed by 46 serialized algebraic
+certificates and 27.0 GB of `lrat-check`-verified LRAT proofs archived on
+Zenodo across 675,261,609 SAT conflicts.
+
+[PDF](results/structured-matrix-products-lower-bounds/paper.pdf) ·
+[TeX](results/structured-matrix-products-lower-bounds/paper.tex) ·
+[how it is checked](results/structured-matrix-products-lower-bounds/README.md) ·
+[Lean](lean/StructuredMM/LowerBounds) ·
+[Python](results/structured-matrix-products-lower-bounds/src) ·
+[data](results/structured-matrix-products-lower-bounds/data) ·
+[Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754)
+
+</td>
+</tr>
 </table>
 
 ---
@@ -366,6 +404,16 @@ that deleting the diagonal of a `w`-type factor keeps the rank bound
 Lower bounds (border rank, Koszul–Young flattenings, not formalized): st6, wt6
 ≥ 35; ut6, uu6 ≥ 30 (uu6 ≥ 36 for rank, Alder–Strassen); kt6 ≥ 26.
 
+Machine-checked lower bounds at n = 2, 3, 4 (category B; `lean/StructuredMM/LowerBounds`,
+120 audited theorems, plus 27.0 GB of LRAT proofs at [doi:10.5281/zenodo.24905754](https://doi.org/10.5281/zenodo.24905754)):
+
+| Result | Field | Lean / Proof artifact | Notes |
+|---|---|---|---|
+| All 19 families at n = 2 exact | ℚ (and char ≠ 2 for `ss₂` = **5** vs. 4 over F₂) | `n2_*` + `ss2_charNe2_exact_rank_5` (Lean) + `G3` LRAT | 19/19 closed over ℚ; 14/19 exact over F₂ via LRAT (`ss₂` has char-2 drop) |
+| R(kt₃) = **6**, R(kk₃) = **8** (char 2) / **9** (char ≠ 2), R(uk₃) = **10** (char ≠ 2), R(kg₃) ≥ **14** | arbitrary field (char ≠ 2 / char 2) | `kt3_charNe2_rank_ge_6`, `kk3_char2_exact_rank_8`, `kk3_charNe2_exact_rank_9`, `uk3_charNe2_rank_ge_10`, `uk3_charNe2_exact_rank_10`, `kg3_charNe2_rank_ge_14` | full Lean kernel proofs (zero `native_decide`), plus `G4` LRAT for F₂ |
+| R_{F₂}(ut₃) = **11**, R_{F₂}(st₃) = **10**, R_{F₂}(uk₃) = **10**, R_{F₂}(sk₃) = **13**, R_{F₂}(wk₃) = **14**, R_{F₂}(kg₃) = **14** | F₂ | Lean peeling/CNF soundness + `G2`/`G5`–`G8` LRAT | 11/19 families at n = 3 exact over F₂; tightened lower bounds on remaining 8 |
+| R_{F₂}(kt₄) ≥ **15**, R_{F₂}(uk₄) ≥ **22** | F₂ | Lean peeling/CNF soundness + `G9` LRAT | first SAT-certified lower bounds at n = 4 (300.6M + 266.8M conflicts) |
+
 ---
 
 ## Octonion multiplication
@@ -412,7 +460,12 @@ Every push runs [`verify.yml`](.github/workflows/verify.yml):
    the Lean module holds this certificate. For the structured products of sizes
    4 to 10, CI runs the dependency-free checker `verify.py` on all 204 scheme
    files of the catalog snapshot (with their SHA-256 checksums) and the
-   self-test of `compute_baselines.py`, which recomputes the block bounds.
+   self-test of `compute_baselines.py`, which recomputes the block bounds. For
+   the structured-matrix-products lower bounds (`n = 2, 3, 4`), CI runs both
+   Mode A (offline SHA-256 + witness + all 46 serialized algebraic certificates
+   via `verify_proof_bundle.py`) and Mode B (independent `lrat-check` replay of
+   the `G4` `kt₃`/`kk₃` LRAT archive fetched from Zenodo and verified by
+   SHA-256).
 
 To reproduce locally:
 
