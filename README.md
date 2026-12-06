@@ -7,7 +7,7 @@ it is proved by the Lean kernel is stated by its category (below).
 **Author:** Andrzej Marszałek (Independent Researcher, ORCID
 [0009-0006-6148-2965](https://orcid.org/0009-0006-6148-2965)) ·
 **License:** CC0 1.0 (public domain), except code adapted from MIT-licensed work, which keeps its MIT license ([details](results/cubic-bipartite-power-of-two-cycles/src/LICENSE)) ·
-[![verify](https://github.com/hipotures/conjectures/actions/workflows/verify.yml/badge.svg)](https://github.com/hipotures/conjectures/actions/workflows/verify.yml)
+[![verify](https://github.com/hipotures/machina-mundi/actions/workflows/verify.yml/badge.svg)](https://github.com/hipotures/machina-mundi/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24588312.svg)](https://doi.org/10.5281/zenodo.24588312)
 
 ## Catalog
