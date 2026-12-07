@@ -296,30 +296,21 @@ certificate.
 Structured matrix multiplication · category B · 15 pages ·
 [v1.9.0](https://github.com/hipotures/machina-mundi/releases/tag/v1.9.0)
 
-Exact tensor ranks and machine-checked lower bounds across all 19 structured
-matrix multiplication families of Khoruzhii–Gelß–Pokutta at **n = 2** (all
-19/19 closed over ℤ and ℚ, including the strict characteristic-2 separation
-R_ℤ = R_{F₂} = **6** > **5** = R_ℚ on `ss₂`/`sw₂`/`ww₂`), **n = 3** (13/19
-closed over ℤ and 9/19 over ℚ: arbitrary-field peeling closures `uu₃` = `ut₃` =
-**10**, `ul₃` = **13**, `ug₃` = `gt₃` = **17**; Lean exact char ≠ 2 closures
-`kt₃` = **6**, `kk₃` = **9** vs. **8** in char 2, `uk₃` = **10**, `kg₃` =
-**14**; and F₂/ℤ SAT/LRAT closures `us₃` = `uw₃` = **14**, `sk₃` = **11**,
-`uk₃` = **11** > **10** = R_ℚ, `st₃` = **11** > **10** ≥ R_ℚ, `wt₃` = **11**),
-and **n = 4** (2/19 closed over every field: `uu₄` = `ut₄` = **19**; 7 further
-families beat standalone Koszul via peeling, including `uk₄` ≥ **20**; and
-SAT/LRAT recovers R_{F₂}(`kt₄`) ≥ **12**).
+Machine-checked tensor rank lower bounds across all 19 structured matrix
+multiplication families of Khoruzhii–Gelß–Pokutta at **n = 2, 3, 4**: all
+**19/19** families closed over ℤ and ℚ at n = 2, **13/19** over ℤ (**9/19**
+over ℚ) at n = 3, and **2/19** closed at n = 4 (`uu₄` = `ut₄` = **19**) with
+SAT/LRAT certifying R_{F₂}(`kt₄`) ≥ **12**. We certify strict characteristic-2
+separations (necessary denominator 1/2) on `ss₂`/`sw₂`/`ww₂` (**6** > **5**),
+`uk₃` (**11** > **10**), and `st₃` (**11** > **10**), plus the all-fields
+dichotomy R_K(`kk₃`) = **8** (char 2) vs. **9** (char ≠ 2).
 
-In core Lean 4.36.0 without Mathlib (120 audited theorems in `lean/Audit.lean`,
-zero `native_decide`), the kernel proves the zero-garbage corner peeling lemma,
-F₂ CNF/cube-split soundness, all 19/19 n = 2 arbitrary-field lower bounds,
-base-core reductions, exact char ≠ 2 closures (`ss₂`, `kt₃`, `kk₃`, `uk₃`,
-`kg₃`), the all-fields `kk₃` dichotomy (8 vs. 9), and explicit witnesses. The
-remaining finite-field bounds are backed by 46 serialized algebraic
-certificates (`data/algebraic_py_certificates.json`), 6 frozen finite-field
-witnesses, and a 27.14 GB `lrat-check`-verified LRAT archive on Zenodo (groups
-`G1`–`G9`, 1,747 checked UNSAT leaves and cube refutations across 444,069,562
-SAT conflicts, 29 SHA-256-indexed payload files / 54 Zenodo bucket files with
-1 GiB chunks and `ZENODO_FILENAME_MAP.json`).
+In core Lean 4.36.0 without Mathlib (120 audited theorems, zero
+`native_decide`), the kernel proves zero-garbage corner peeling, F₂ CNF/cube
+soundness, all 19 n = 2 lower bounds, and exact char ≠ 2 closures (`kt₃` = 6,
+`kk₃` = 9, `uk₃` = 10, `kg₃` = 14). The remaining bounds are backed by 46
+serialized algebraic certificates and a 27.14 GB `lrat-check`-verified LRAT
+archive on Zenodo (1,747 proofs, 444,069,562 conflicts).
 
 [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) ·
 [TeX](results/structured-matrix-products-lower-bounds/paper.tex) ·
