@@ -24,3 +24,7 @@ _site/
 # Figures made by scripts/build_showcase.py and fmm showcase-*; they are published in
 # https://github.com/hipotures/machina-visualis (scripts/sync-conjectures.sh copies them there).
 assets/*/*.svg
+
+# Local environment secrets (e.g. Zenodo API tokens)
+.env
+.env.*
