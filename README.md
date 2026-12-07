@@ -19,10 +19,10 @@ it is proved by the Lean kernel is stated by its category (below).
 | [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [Cycles of length 4, 8, 16 and 32 in censuses of cubic graphs](results/cubic-census-power-of-two-cycles/) | preprint, v1.2.0 | C | [PDF](results/cubic-census-power-of-two-cycles/paper.pdf) · [TeX](results/cubic-census-power-of-two-cycles/paper.tex) · [C++](results/cubic-census-power-of-two-cycles/src) · [Python](results/cubic-census-power-of-two-cycles/check_witnesses.py) · [Data](results/cubic-census-power-of-two-cycles/data) |
 | [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [The smallest Tutte–Coxeter lifts without cycles of length 32](results/tutte-coxeter-lifts-without-32-cycles/) | preprint, v1.2.0 | B | [PDF](results/tutte-coxeter-lifts-without-32-cycles/paper.pdf) · [TeX](results/tutte-coxeter-lifts-without-32-cycles/paper.tex) · [Lean](lean/ErdosGyarfas/TutteCoxeter.lean) · [Python](results/tutte-coxeter-lifts-without-32-cycles/encode.py) · [Data](results/tutte-coxeter-lifts-without-32-cycles/data) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured 6×6 matrix products, with Lean certificates](results/structured-matrix-products-n6/) | preprint, v1.3.0 | A (upper bounds) | [PDF](results/structured-matrix-products-n6/paper.pdf) · [TeX](results/structured-matrix-products-n6/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n6/src) · [Data](results/structured-matrix-products-n6/data) |
-| [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured matrix products of sizes 4 to 10, with Lean certificates](results/structured-matrix-products-n4-10/) | preprint, v1.8.0 | A (Table 1) | [PDF](results/structured-matrix-products-n4-10/paper.pdf) · [TeX](results/structured-matrix-products-n4-10/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n4-10/src) · [Python](results/structured-matrix-products-n4-10/verify.py) · [Data](results/structured-matrix-products-n4-10/data) |
-| [Structured matrix multiplication](#structured-matrix-multiplication) | [Machine-checked tensor rank lower bounds for structured matrix multiplication](results/structured-matrix-products-lower-bounds/) | preprint | B | [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) · [TeX](results/structured-matrix-products-lower-bounds/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Python](results/structured-matrix-products-lower-bounds/src/verify_proof_bundle.py) · [Data](results/structured-matrix-products-lower-bounds/data) · [Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754) |
 | [Octonion multiplication](#octonion-multiplication) | [An explicit rank-25 algorithm for octonion multiplication, with a Lean certificate](results/octonion-multiplication-rank-25/) | preprint, v1.5.1 | A | [PDF](results/octonion-multiplication-rank-25/paper.pdf) · [TeX](results/octonion-multiplication-rank-25/paper.tex) · [Lean](lean/OctonionMM) · [Rust/CUDA](results/octonion-multiplication-rank-25/src) · [Data](results/octonion-multiplication-rank-25/data) |
 | [Octonion multiplication](#octonion-multiplication) | [Octonion multiplication has real tensor rank at most 24](results/octonion-multiplication-rank-24/) | preprint, v1.7.0 | B | [PDF](results/octonion-multiplication-rank-24/paper.pdf) · [TeX](results/octonion-multiplication-rank-24/paper.tex) · [Lean](lean/OctonionMM/OctR24.lean) · [Rust](results/octonion-multiplication-rank-24/src) · [Python](results/octonion-multiplication-rank-24/verify.py) · [Data](results/octonion-multiplication-rank-24/data) |
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured matrix products of sizes 4 to 10, with Lean certificates](results/structured-matrix-products-n4-10/) | preprint, v1.8.0 | A (Table 1) | [PDF](results/structured-matrix-products-n4-10/paper.pdf) · [TeX](results/structured-matrix-products-n4-10/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n4-10/src) · [Python](results/structured-matrix-products-n4-10/verify.py) · [Data](results/structured-matrix-products-n4-10/data) |
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/) | preprint, v1.9.0 | B | [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) · [TeX](results/structured-matrix-products-lower-bounds/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Python](results/structured-matrix-products-lower-bounds/src/verify_proof_bundle.py) · [Data](results/structured-matrix-products-lower-bounds/data) · [Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754) |
 
 **Figures.** Interactive figures for these results are at
 [hipotures.github.io/machina-visualis](https://hipotures.github.io/machina-visualis/)
@@ -291,28 +291,35 @@ certificate.
 <td width="42%" valign="top"><a href="results/structured-matrix-products-lower-bounds/paper.pdf"><img src="assets/structured-matrix-products-lower-bounds/page1.png" alt="First page of the paper"></a></td>
 <td valign="top">
 
-### [Machine-Checked Tensor Rank Lower Bounds for Structured Matrix Multiplication](results/structured-matrix-products-lower-bounds/paper.pdf)
+### [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/paper.pdf)
 
 Structured matrix multiplication · category B · 15 pages ·
 [LRAT archive, doi:10.5281/zenodo.24905754](https://doi.org/10.5281/zenodo.24905754)
 
 Exact tensor ranks and machine-checked lower bounds across all 19 structured
 matrix multiplication families of Khoruzhii–Gelß–Pokutta at **n = 2** (all
-19/19 exact over ℚ, including the characteristic dichotomy R_K(ss₂) = 5 for
-char K ≠ 2 vs. 4 over F₂), **n = 3** (11/19 exact over F₂, including
-R_{F₂}(ut₃) = **11**, R_{F₂}(st₃) = **10**, R_{F₂}(kt₃) = **6**,
-R_{F₂}(kk₃) = **8** vs. R_K(kk₃) = **9** for char K ≠ 2, R_{F₂}(uk₃) = **10**,
-R_{F₂}(sk₃) = **13**, R_{F₂}(wk₃) = **14**, R_{F₂}(kg₃) = **14**; and
-R_K(uk₃) = **10** for every field of char K ≠ 2), and **n = 4**
-(R_{F₂}(kt₄) ≥ **15** and R_{F₂}(uk₄) ≥ **22**).
+19/19 closed over ℤ and ℚ, including the strict characteristic-2 separation
+R_ℤ = R_{F₂} = **6** > **5** = R_ℚ on `ss₂`/`sw₂`/`ww₂`), **n = 3** (13/19
+closed over ℤ and 9/19 over ℚ: arbitrary-field peeling closures `uu₃` = `ut₃` =
+**10**, `ul₃` = **13**, `ug₃` = `gt₃` = **17**; Lean exact char ≠ 2 closures
+`kt₃` = **6**, `kk₃` = **9** vs. **8** in char 2, `uk₃` = **10**, `kg₃` =
+**14**; and F₂/ℤ SAT/LRAT closures `us₃` = `uw₃` = **14**, `sk₃` = **11**,
+`uk₃` = **11** > **10** = R_ℚ, `st₃` = **11** > **10** ≥ R_ℚ, `wt₃` = **11**),
+and **n = 4** (2/19 closed over every field: `uu₄` = `ut₄` = **19**; 7 further
+families beat standalone Koszul via peeling, including `uk₄` ≥ **20**; and
+SAT/LRAT recovers R_{F₂}(`kt₄`) ≥ **12**).
 
-In core Lean 4.36.0 without Mathlib (120 audited theorems, zero `native_decide`),
-the kernel proves the algebraic peeling reductions, arbitrary-field rank
-dichotomies, CNF encoding soundness, and direct matrix-inverse lower bounds for
-all 19 n = 2 tensors and four n = 3 tensors (`kt₃`, `kk₃`, `kg₃`, `uk₃`).
-The remaining finite-field bounds are backed by 46 serialized algebraic
-certificates and 27.0 GB of `lrat-check`-verified LRAT proofs archived on
-Zenodo across 675,261,609 SAT conflicts.
+In core Lean 4.36.0 without Mathlib (120 audited theorems in `lean/Audit.lean`,
+zero `native_decide`), the kernel proves the zero-garbage corner peeling lemma,
+F₂ CNF/cube-split soundness, all 19/19 n = 2 arbitrary-field lower bounds,
+base-core reductions, exact char ≠ 2 closures (`ss₂`, `kt₃`, `kk₃`, `uk₃`,
+`kg₃`), the all-fields `kk₃` dichotomy (8 vs. 9), and explicit witnesses. The
+remaining finite-field bounds are backed by 46 serialized algebraic
+certificates (`data/algebraic_py_certificates.json`), 6 frozen finite-field
+witnesses, and a 27.14 GB `lrat-check`-verified LRAT archive on Zenodo (groups
+`G1`–`G9`, 1,747 checked UNSAT leaves and cube refutations across 444,069,562
+SAT conflicts, 29 SHA-256-indexed payload files / 54 Zenodo bucket files with
+1 GiB chunks and `ZENODO_FILENAME_MAP.json`).
 
 [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) ·
 [TeX](results/structured-matrix-products-lower-bounds/paper.tex) ·
@@ -405,14 +412,17 @@ Lower bounds (border rank, Koszul–Young flattenings, not formalized): st6, wt6
 ≥ 35; ut6, uu6 ≥ 30 (uu6 ≥ 36 for rank, Alder–Strassen); kt6 ≥ 26.
 
 Machine-checked lower bounds at n = 2, 3, 4 (category B; `lean/StructuredMM/LowerBounds`,
-120 audited theorems, plus 27.0 GB of LRAT proofs at [doi:10.5281/zenodo.24905754](https://doi.org/10.5281/zenodo.24905754)):
+120 audited theorems, 46 serialized Python algebraic certificates, plus 27.14 GB of
+LRAT proofs across 1,747 checked proofs and 444,069,562 conflicts at
+[doi:10.5281/zenodo.24905754](https://doi.org/10.5281/zenodo.24905754)):
 
 | Result | Field | Lean / Proof artifact | Notes |
 |---|---|---|---|
-| All 19 families at n = 2 exact | ℚ (and char ≠ 2 for `ss₂` = **5** vs. 4 over F₂) | `n2_*` + `ss2_charNe2_exact_rank_5` (Lean) + `G3` LRAT | 19/19 closed over ℚ; 14/19 exact over F₂ via LRAT (`ss₂` has char-2 drop) |
-| R(kt₃) = **6**, R(kk₃) = **8** (char 2) / **9** (char ≠ 2), R(uk₃) = **10** (char ≠ 2), R(kg₃) ≥ **14** | arbitrary field (char ≠ 2 / char 2) | `kt3_charNe2_rank_ge_6`, `kk3_char2_exact_rank_8`, `kk3_charNe2_exact_rank_9`, `uk3_charNe2_rank_ge_10`, `uk3_charNe2_exact_rank_10`, `kg3_charNe2_rank_ge_14` | full Lean kernel proofs (zero `native_decide`), plus `G4` LRAT for F₂ |
-| R_{F₂}(ut₃) = **11**, R_{F₂}(st₃) = **10**, R_{F₂}(uk₃) = **10**, R_{F₂}(sk₃) = **13**, R_{F₂}(wk₃) = **14**, R_{F₂}(kg₃) = **14** | F₂ | Lean peeling/CNF soundness + `G2`/`G5`–`G8` LRAT | 11/19 families at n = 3 exact over F₂; tightened lower bounds on remaining 8 |
-| R_{F₂}(kt₄) ≥ **15**, R_{F₂}(uk₄) ≥ **22** | F₂ | Lean peeling/CNF soundness + `G9` LRAT | first SAT-certified lower bounds at n = 4 (300.6M + 266.8M conflicts) |
+| All 19 families at n = 2 closed (19/19 over ℤ and ℚ) | arbitrary field / ℚ / ℤ (char-2 sep `ss₂`/`sw₂`/`ww₂`: R_ℤ = R_{F₂} = **6** > **5** = R_ℚ) | 19/19 `*_2_rank_ge_*` + `ss2_charNe2_exact_rank_5` (Lean) + `G3` LRAT | all 19 arbitrary-field lower bounds in Lean; `G3` certifies R_{F₂} = 6 on `ss₂`/`sw₂`/`ww₂` |
+| R(`uu₃`) = R(`ut₃`) = **10**, R(`ul₃`) = **13**, R(`ug₃`) = R(`gt₃`) = **17** | arbitrary field | `uu3_rank_ge_10`, `ut3_rank_ge_10`, `ul3_rank_ge_of_mm222`, `ug3_rank_ge_of_mm223`, `gt3_rank_ge_of_mm223` + `G2` LRAT | zero-garbage corner peeling in Lean (`ul₃`/`ug₃`/`gt₃` reduce to ⟨2,2,2⟩ and ⟨2,2,3⟩) |
+| R(`kt₃`) = **6**, R(`kk₃`) = **8** (char 2) / **9** (char ≠ 2), R(`uk₃`) = **10** (char ≠ 2), R(`kg₃`) = **14** (char ≠ 2) | arbitrary field (char ≠ 2 / char 2) | `kt3_charNe2_exact_rank_6`, `kk3_char2_exact_rank_8`, `kk3_charNe2_exact_rank_9`, `uk3_charNe2_exact_rank_10`, `kg3_charNe2_exact_rank_14` + `G4` LRAT | full Lean kernel proofs (zero `native_decide`); `G4` closes `kt₃` over F₂ and cross-checks `kk₃` |
+| R_{F₂}(`us₃`) = R_{F₂}(`uw₃`) = **14**, R_{F₂}(`uk₃`) = **11**, R_{F₂}(`sk₃`) = **11**, R_{F₂}(`st₃`) = R_{F₂}(`wt₃`) = **11** | F₂ (lifts to ℤ) | Lean peeling/CNF soundness + `G5`–`G8` LRAT | 13/19 families at n = 3 closed over ℤ (9/19 over ℚ); char-2 separations `uk₃` (11 > 10) and `st₃` (11 > 10) |
+| R(`uu₄`) = R(`ut₄`) = **19**; R_{F₂}(`kt₄`) ≥ **12**; 7 further n = 4 families beat Koszul (e.g. `uk₄` ≥ **20**, `ul₄` ≥ **21**) | arbitrary field / F₂ / ℚ | `uu4_rank_ge_of_mm222`, `ut4_rank_ge_of_mm222`, `kt4_peel_to_kt4_d2_f2` + `G1`/`G2`/`G9` LRAT + Py certs | 2/19 closed at n = 4 over every field; `G9` (1,648,732 conflicts) recovers `kt₄` ≥ 12 over F₂ |
 
 ---
 
