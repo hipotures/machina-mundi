@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use these results, formal proofs, or certificates, please cite them as below."
 title: "Machina Mundi: computer-assisted and formally verified results on open problems in mathematics"
 type: software
-version: "1.8.0"
-date-released: "2026-12-02"
+version: "1.9.0"
+date-released: "2026-12-07"
 doi: "10.5281/zenodo.24588312"
 authors:
   - family-names: "Marszałek"
@@ -16,6 +16,7 @@ keywords:
   - open problems
   - SAT
   - DRAT
+  - LRAT
   - Erdős–Gyárfás conjecture
   - cycles of length a power of two
   - cubic graphs
@@ -33,8 +34,10 @@ keywords:
   - flip graphs
   - octonions
   - Hensel lifting
+  - corner peeling
+  - Koszul flattenings
 abstract: >-
-  Papers, code, data and machine-checked proofs (Lean 4, DRAT) for results on
+  Papers, code, data and machine-checked proofs (Lean 4, DRAT, LRAT) for results on
   open problems in mathematics. Current problems: the Erdős–Gyárfás conjecture
   (graphs without cycles whose length is a power of two), the rank of
   structured matrix multiplication and the rank of octonion multiplication.
