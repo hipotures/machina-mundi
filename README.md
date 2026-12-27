@@ -294,7 +294,7 @@ certificate.
 ### [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/paper.pdf)
 
 Structured matrix multiplication · category B · 15 pages ·
-[v1.9.0](https://github.com/hipotures/machina-mundi/releases/tag/v1.9.0)
+[v1.9.0, doi:10.5281/zenodo.24919568](https://doi.org/10.5281/zenodo.24919568)
 
 Machine-checked tensor rank lower bounds across all 19 structured matrix
 multiplication families of Khoruzhii–Gelß–Pokutta at **n = 2, 3, 4**: all
