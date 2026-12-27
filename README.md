@@ -20,7 +20,7 @@ it is proved by the Lean kernel is stated by its category (below).
 | [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [The smallest Tutte–Coxeter lifts without cycles of length 32](results/tutte-coxeter-lifts-without-32-cycles/) | preprint, v1.2.0 | B | [PDF](results/tutte-coxeter-lifts-without-32-cycles/paper.pdf) · [TeX](results/tutte-coxeter-lifts-without-32-cycles/paper.tex) · [Lean](lean/ErdosGyarfas/TutteCoxeter.lean) · [Python](results/tutte-coxeter-lifts-without-32-cycles/encode.py) · [Data](results/tutte-coxeter-lifts-without-32-cycles/data) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured 6×6 matrix products, with Lean certificates](results/structured-matrix-products-n6/) | preprint, v1.3.0 | A (upper bounds) | [PDF](results/structured-matrix-products-n6/paper.pdf) · [TeX](results/structured-matrix-products-n6/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n6/src) · [Data](results/structured-matrix-products-n6/data) |
 | [Octonion multiplication](#octonion-multiplication) | [An explicit rank-25 algorithm for octonion multiplication, with a Lean certificate](results/octonion-multiplication-rank-25/) | preprint, v1.5.1 | A | [PDF](results/octonion-multiplication-rank-25/paper.pdf) · [TeX](results/octonion-multiplication-rank-25/paper.tex) · [Lean](lean/OctonionMM) · [Rust/CUDA](results/octonion-multiplication-rank-25/src) · [Data](results/octonion-multiplication-rank-25/data) |
-| [Octonion multiplication](#octonion-multiplication) | [Octonion multiplication has real tensor rank at most 24](results/octonion-multiplication-rank-24/) | preprint, v1.7.0 | B | [PDF](results/octonion-multiplication-rank-24/paper.pdf) · [TeX](results/octonion-multiplication-rank-24/paper.tex) · [Lean](lean/OctonionMM/OctR24.lean) · [Rust](results/octonion-multiplication-rank-24/src) · [Python](results/octonion-multiplication-rank-24/verify.py) · [Data](results/octonion-multiplication-rank-24/data) |
+| [Octonion multiplication](#octonion-multiplication) | [Octonion multiplication has real tensor rank at most 24](results/octonion-multiplication-rank-24/) | preprint, v1.7.0 (Category-A `ℤ[1/6]` upgrade staged for v1.10.0) | A / B | [PDF](results/octonion-multiplication-rank-24/paper.pdf) · [TeX](results/octonion-multiplication-rank-24/paper.tex) · [Lean (A: `ℤ[1/6]`)](lean/OctonionMM/OctR24Exact.lean) · [Lean (B: `ℝ`)](lean/OctonionMM/OctR24.lean) · [Rust](results/octonion-multiplication-rank-24/src) · [Python](results/octonion-multiplication-rank-24/verify.py) · [Data](results/octonion-multiplication-rank-24/data) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured matrix products of sizes 4 to 10, with Lean certificates](results/structured-matrix-products-n4-10/) | preprint, v1.8.0 | A (Table 1) | [PDF](results/structured-matrix-products-n4-10/paper.pdf) · [TeX](results/structured-matrix-products-n4-10/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n4-10/src) · [Python](results/structured-matrix-products-n4-10/verify.py) · [Data](results/structured-matrix-products-n4-10/data) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/) | preprint, v1.9.0 | B | [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) · [TeX](results/structured-matrix-products-lower-bounds/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Python](results/structured-matrix-products-lower-bounds/src/verify_proof_bundle.py) · [Data](results/structured-matrix-products-lower-bounds/data) · [Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754) |
 
@@ -277,10 +277,22 @@ commutative ring and evaluates the certificate inequalities exactly, in
 checker repeats every step and checks that the Lean module holds this
 certificate.
 
+**Category-A upgrade staged for v1.10.0 (DOI pending tag cut):**
+[`OctR24Exact.lean`](lean/OctonionMM/OctR24Exact.lean) strengthens the v1.7.0
+Category-B bound to a fully explicit, kernel-checked **Category-A** algebraic
+rank-24 decomposition over **ℤ[1/6]** (`D = 24`, `max|U, V| = 3`, `max|D·W| = 8`,
+`nnz = 338`; raw scheme in
+[`octonion_r24_d8_Z1_6_D24.txt`](results/octonion-multiplication-rank-24/data/octonion_r24_d8_Z1_6_D24.txt)).
+It requires no analytic Krawczyk theorem and proves `oct_bilinear_rank_le_24`
+for every commutative ring in which 6 is invertible (`ℚ`, `ℝ`, `ℂ`, etc.) with
+only `[propext, Quot.sound]`, while keeping `OctR24.lean` intact for v1.7.0
+reproducibility.
+
 [PDF](results/octonion-multiplication-rank-24/paper.pdf) ·
 [TeX](results/octonion-multiplication-rank-24/paper.tex) ·
 [how it is checked](results/octonion-multiplication-rank-24/README.md) ·
-[Lean](lean/OctonionMM/OctR24.lean) ·
+[Lean (A: `ℤ[1/6]`)](lean/OctonionMM/OctR24Exact.lean) ·
+[Lean (B: `ℝ`)](lean/OctonionMM/OctR24.lean) ·
 [Python](results/octonion-multiplication-rank-24/verify.py) ·
 [Rust](results/octonion-multiplication-rank-24/src) ·
 [data](results/octonion-multiplication-rank-24/data)
@@ -429,7 +441,8 @@ LRAT proofs across 1,747 checked proofs and 444,069,562 conflicts at
 | R(T_O)&nbsp;≤&nbsp;**25** over ℤ[1/2] | 25 over ℝ, not explicit (Jain); 30 explicit (Cariow–Cariowa) | `oct_rank_le_25` | coefficients 0, ±½, ±1, ±2 |
 | R(T_O)&nbsp;≤&nbsp;**30** over ℤ | 30 (Cariow–Cariowa) | `oct_rank_le_30` | coefficients 0, ±1; every commutative ring |
 | R(T_O)&nbsp;≤&nbsp;**21** over F₃ | — | `oct_rank_le_21_mod3` | split octonions; does not lift to ℤ₃ |
-| R(T_O)&nbsp;≤&nbsp;**24** over ℝ | 25 over ℝ (Jain) | `oct_r24_certificate` (category B) | S₃-symmetric; real algebraic coefficients; Krawczyk certificate, theorem proved in the paper; the ansatz needs 1/2 (`oct_r24_two_unit`) |
+| R(T_O)&nbsp;≤&nbsp;**24** over ℤ[1/6] | 24 over ℝ, Krawczyk (v1.7.0) | `OctR24Exact.oct_bilinear_rank_le_24` (**category A**, staged for v1.10.0) | explicit rational scheme (`D = 24`, `max\|U,V\| = 3`, `max\|D·W\| = 8`, `nnz = 338`); holds over every `ℤ[1/6]`-algebra (`ℚ`, `ℝ`, `ℂ`) with no analytic theorem |
+| R(T_O)&nbsp;≤&nbsp;**24** over ℝ | 25 over ℝ (Jain) | `oct_r24_certificate` (category B, v1.7.0) | S₃-symmetric; real algebraic coefficients; Krawczyk certificate, theorem proved in the paper; the ansatz needs 1/2 (`oct_r24_two_unit`); preserved for v1.7.0 reproducibility |
 
 Lower bounds: 18 over ℝ (Jain, formalized in Lean with Mathlib); over ℂ,
 Koszul–Young flattenings give only border rank ≥ 14 (not formalized).

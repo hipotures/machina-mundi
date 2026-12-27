@@ -75,6 +75,10 @@ import OctonionMM
 #print axioms OctonionMM.oct_r24_two_unit
 #print axioms OctonionMM.R24.norm_omul
 #print axioms OctonionMM.R24.S3_aut
+#print axioms OctonionMM.OctR24Exact.cdTensor_eq_T
+#print axioms OctonionMM.OctR24Exact.oct_r24_int_identity
+#print axioms OctonionMM.OctR24Exact.r24Eval_eq_D_mul_octMulR
+#print axioms OctonionMM.OctR24Exact.oct_bilinear_rank_le_24
 
 #print axioms StructuredMM.LowerBounds.hasRank_map
 #print axioms StructuredMM.LowerBounds.rank_ge_of_hom

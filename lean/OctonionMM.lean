@@ -3,3 +3,4 @@ import OctonionMM.OctR25
 import OctonionMM.OctR30
 import OctonionMM.OctR21
 import OctonionMM.OctR24
+import OctonionMM.OctR24Exact
