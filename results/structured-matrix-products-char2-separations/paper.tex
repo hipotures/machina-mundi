@@ -1826,15 +1826,19 @@ manifests (including predecessor chains and exact $1{,}236+163=1{,}399$ leaf
 accounting) and $11$ witness checksums offline.
 
 \paragraph{Reproducing Layer~2 (Isolated LRAT strict replay).}
-After extracting the external archive to \code{\$ARCHIVE\_DIR}, create
-\pathcode{work/bin}, build (or validate an existing) \code{lrat-check-frontier},
-compile \code{frontier-orch}, verify the \pathcode{SHA256SUMS.txt} lists for
-every link in the chain, and replay (shown for \code{ss3\_f2\_r14\_m1}):
+Run from the root of the Machina Mundi checkout (or set \code{MM\_ROOT} to its
+absolute path). After extracting the external archive to \code{\$ARCHIVE\_DIR},
+build (or validate an existing) \code{lrat-check-frontier} at
+\pathcode{\$MM_ROOT/work/bin/lrat-check-frontier} (the script resolves the
+repository root from its own path, creates \pathcode{work/bin} automatically,
+and prints the installed SHA-256 and absolute path), compile
+\code{frontier-orch}, verify the \pathcode{SHA256SUMS.txt} lists for every
+link in the chain, and replay (shown for \code{ss3\_f2\_r14\_m1}):
 \begin{quote}\scriptsize\ttfamily
 export MM\_ROOT="\$(pwd)"\\
 export RES\_DIR="\$MM\_ROOT/results/structured-matrix-products-char2-separations"\\
-mkdir -p work/bin \&\& "\$RES\_DIR/src/ensure\_frontier\_checker.sh"\\
-CHK\_SHA=\$(sha256sum work/bin/lrat-check-frontier | awk '\{print \$1\}')\\
+"\$RES\_DIR/src/ensure\_frontier\_checker.sh"\\
+CHK\_SHA=\$(sha256sum "\$MM\_ROOT/work/bin/lrat-check-frontier" | awk '\{print \$1\}')\\
 ZST\_SHA=\$(sha256sum "\$(command -v zstd)" | awk '\{print \$1\}')\\
 cargo build --release --locked --manifest-path "\$RES\_DIR/src/Cargo.toml" \textbackslash\\
 \ \ --bin frontier-orch\\

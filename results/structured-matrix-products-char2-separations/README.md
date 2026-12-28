@@ -56,9 +56,9 @@ export MM_ROOT="$(pwd)"
 export RES_DIR="$MM_ROOT/results/structured-matrix-products-char2-separations"
 export ARCHIVE_DIR="/abs/path/to/external-archives"
 
-# Build strict LRAT checker and Rust verifier
-mkdir -p work/bin && "$RES_DIR/src/ensure_frontier_checker.sh"
-CHK_SHA=$(sha256sum work/bin/lrat-check-frontier | awk '{print $1}')
+# Build/verify strict LRAT checker (creates $MM_ROOT/work/bin automatically) and Rust verifier
+"$RES_DIR/src/ensure_frontier_checker.sh"
+CHK_SHA=$(sha256sum "$MM_ROOT/work/bin/lrat-check-frontier" | awk '{print $1}')
 ZST_SHA=$(sha256sum "$(command -v zstd)" | awk '{print $1}')
 cargo build --release --locked --manifest-path "$RES_DIR/src/Cargo.toml" --bin frontier-orch
 

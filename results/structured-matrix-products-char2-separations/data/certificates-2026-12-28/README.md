@@ -78,7 +78,7 @@ Every `.lrat.zst` file AND every `run/state.json`, `run/verified_<TARGET>.jsonl`
 
 - **Pure Rust (zero Python):** tensor construction, concise reduction, verified corner peeling, automorphism orbit branching, base CNF encoding, $\mathbb{F}_2$/$\mathbb{F}_3$ symbolic contraction (`v1`–`v4`, `f3-v1`/`v2`), root stabilizer (`stab-h-v2`), SAT witness verification, tree-closure verification, and SHA-256 hashing.
 - **Pinned external spawned binaries (both mandatory via CLI SHA-256 pins and logged in `trusted_external_binaries` inside every `strict_closure.json`):**
-  1. **`work/bin/lrat-check-frontier`** — independent LRAT proof checker built from upstream [`marijnheule/drat-trim`](https://github.com/marijnheule/drat-trim) commit `2e3b2dc0ecf938addbd779d42877b6ed69d9a985` (`lrat-check.c` SHA-256 `bf07c2ac96b9035da1ebcc578cb95e956a2b795629d613154cdb307f8a8f4a95`) with the 1-line empty-clause conflict patch (`if (size == 0) return FAILED;`, preventing vacuous RAT on empty clauses) compiled via `gcc -std=gnu99 -DLONGTYPE -O2`. Reproduce and run positive/negative controls via [`tools/ensure_frontier_checker.sh`](../../tools/ensure_frontier_checker.sh). Reference host binary SHA-256:
+  1. **`work/bin/lrat-check-frontier`** — independent LRAT proof checker built from upstream [`marijnheule/drat-trim`](https://github.com/marijnheule/drat-trim) commit `2e3b2dc0ecf938addbd779d42877b6ed69d9a985` (`lrat-check.c` SHA-256 `bf07c2ac96b9035da1ebcc578cb95e956a2b795629d613154cdb307f8a8f4a95`) with the 1-line empty-clause conflict patch (`if (size == 0) return FAILED;`, preventing vacuous RAT on empty clauses) compiled via `gcc -std=gnu99 -DLONGTYPE -O2`. Reproduce and run positive/negative controls via [`../../src/ensure_frontier_checker.sh`](../../src/ensure_frontier_checker.sh). Reference host binary SHA-256:
      `48e8991c328ba0e78697e2085209b0f449fb2cfa658d48a1e7da221f332041f3`.
   2. **`/usr/bin/zstd`** (`Zstandard CLI v1.5.7`) — decompression only (runs solely on a private `0o700` snapshot already verified against `lrat_zst_sha256`; decompressed output is verified against mandatory `raw_lrat_sha256` and `raw_lrat_bytes`). Reference host binary SHA-256:
      `bfced8f9e4fdc1e44e7b213b616bb4c74b74c57c62792fc0ecabba266d16993c`.
@@ -88,47 +88,50 @@ Every `.lrat.zst` file AND every `run/state.json`, `run/verified_<TARGET>.jsonl`
 ### 4.3 End-to-End Clean-Checkout Reproduction & Digest Comparison
 
 ```bash
-export REPO_ROOT="/abs/path/to/tensor-rank-lower-bounds"
+export MM_ROOT="/abs/path/to/machina-mundi"
+export RES_DIR="$MM_ROOT/results/structured-matrix-products-char2-separations"
 export ARCHIVE_DIR="/abs/path/to/external-archives"
 export TARGET="ss3_f2_r14_m1"
 
-# 1. Build/verify the strict LRAT checker (positive + vacuous-SAT negative controls)
-"$REPO_ROOT/tools/ensure_frontier_checker.sh"
-CHK_SHA=$(sha256sum "$REPO_ROOT/work/bin/lrat-check-frontier" | awk '{print $1}')
+# 1. Build/verify the strict LRAT checker (creates $MM_ROOT/work/bin automatically;
+#    runs positive + vacuous-SAT negative controls)
+"$RES_DIR/src/ensure_frontier_checker.sh"
+CHK_SHA=$(sha256sum "$MM_ROOT/work/bin/lrat-check-frontier" | awk '{print $1}')
 ZST_SHA=$(sha256sum "$(command -v zstd)" | awk '{print $1}')
 
 # 2. Verify EVERY .lrat.zst proof AND run/{state.json,verified_*.jsonl,recube_trees_*.jsonl}
-#    against the Git-tracked SHA256SUMS.txt (no hidden CWD assumption)
-(cd "$ARCHIVE_DIR/2026-12-28__${TARGET}__certified" \
-  && grep -E '  (lrat|run)/' "$REPO_ROOT/certificates/2026-12-28/$TARGET/SHA256SUMS.txt" | sha256sum -c -)
-(cd "$REPO_ROOT/certificates/2026-12-28/$TARGET" \
-  && grep '  strict_closure.json$' SHA256SUMS.txt | sha256sum -c -)
+#    across the full predecessor chain against Git-tracked SHA256SUMS.txt
+for T in ss3_f2_r12_m0 ss3_f2_r13_m1 ss3_f2_r14_m1; do
+  (cd "$ARCHIVE_DIR/2026-12-28__${T}__certified" \
+    && grep -E '  (lrat|run)/' "$RES_DIR/data/certificates-2026-12-28/$T/SHA256SUMS.txt" | sha256sum -c -)
+  (cd "$RES_DIR/data/certificates-2026-12-28/$T" \
+    && grep '  strict_closure.json$' SHA256SUMS.txt | sha256sum -c -)
+done
 
 # 3. Build the Rust verifier (zero Python required)
-RUSTFLAGS="-C target-cpu=native" cargo build --release --locked \
-  --manifest-path "$REPO_ROOT/crates/frontier-orch/Cargo.toml" --bin frontier-orch
+cargo build --release --locked \
+  --manifest-path "$RES_DIR/src/Cargo.toml" --bin frontier-orch
 
 # 4. Independently regenerate every leaf CNF in memory and replay 100% of LRAT proofs
 #    (example for ss3_f2_r14_m1 with full in-process predecessor chain, explicit stabilizer
 #    policies on every link, and both pinned external binary SHA-256 digests):
+R12="$ARCHIVE_DIR/2026-12-28__ss3_f2_r12_m0__certified"
+R13="$ARCHIVE_DIR/2026-12-28__ss3_f2_r13_m1__certified"
+R14="$ARCHIVE_DIR/2026-12-28__ss3_f2_r14_m1__certified"
 FRESH_OUT="/var/tmp/verify_replay_${TARGET}_fresh.json"
-"$REPO_ROOT/crates/frontier-orch/target/release/frontier-orch" --repo-root "$REPO_ROOT" verify-closure \
-  --run-dir "$ARCHIVE_DIR/2026-12-28__ss3_f2_r14_m1__certified/run" \
-  --target "ss3_f2_r14_m1" \
-  --lrat-dir "$ARCHIVE_DIR/2026-12-28__ss3_f2_r14_m1__certified/lrat" \
-  --tmp-dir "/var/tmp/verify_replay_tmp" \
-  --out "$FRESH_OUT" \
+"$RES_DIR/src/target/release/frontier-orch" --repo-root "$MM_ROOT" verify-closure \
+  --run-dir "$R14/run" --target "ss3_f2_r14_m1" --lrat-dir "$R14/lrat" \
+  --tmp-dir "/var/tmp/verify_replay_tmp" --out "$FRESH_OUT" \
   --workers 16 --pin-mode off --timeout-sec 300 \
   --assume-minimal 1 --stabilizer-c0 1 --require-established \
-  --expected-checker-sha256 "$CHK_SHA" \
-  --expected-zstd-sha256 "$ZST_SHA" \
-  --predecessor "ss3_f2_r12_m0::$ARCHIVE_DIR/2026-12-28__ss3_f2_r12_m0__certified/run::$ARCHIVE_DIR/2026-12-28__ss3_f2_r12_m0__certified/lrat::stab=0" \
-  --predecessor "ss3_f2_r13_m1::$ARCHIVE_DIR/2026-12-28__ss3_f2_r13_m1__certified/run::$ARCHIVE_DIR/2026-12-28__ss3_f2_r13_m1__certified/lrat::stab=1"
+  --expected-checker-sha256 "$CHK_SHA" --expected-zstd-sha256 "$ZST_SHA" \
+  --predecessor "ss3_f2_r12_m0::$R12/run::$R12/lrat::stab=0" \
+  --predecessor "ss3_f2_r13_m1::$R13/run::$R13/lrat::stab=1"
 
 # 5. Compare freshly computed manifest_sha256 (v2) directly against Git-tracked strict_closure.json
 #    (matches identically when using the reference pinned tool hashes above):
 diff -u \
   <(jq -r '.manifest_sha256' "$FRESH_OUT") \
-  <(jq -r '.manifest_sha256' "$REPO_ROOT/certificates/2026-12-28/$TARGET/strict_closure.json")
+  <(jq -r '.manifest_sha256' "$RES_DIR/data/certificates-2026-12-28/$TARGET/strict_closure.json")
 ```
 *(Always supply a fresh, non-existent `--out` path under a protected directory and a scratch `--tmp-dir` with at least ~20 GiB free for 16-worker parallel decompression on large archives. `--assume-minimal` asserts agreement with explicit `_m0`/`_m1` suffixes and is required for suffixless legacy targets; `--stabilizer-c0` and both binary SHA-256 pins are mandatory; `--require-established` is enforced by default and ungrounded `m1` audits exit non-zero unless `--allow-conditional` is passed.)*
