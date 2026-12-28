@@ -66,6 +66,8 @@ def main() -> None:
 
     total_leaves = 0
     total_splits = 0
+    total_roots = 0
+    total_residuals = 0
     for tid, (exp_kind, exp_est, exp_lb, exp_roots, exp_leaves) in EXPECTED_TARGETS.items():
         tdir = cert_dir / tid
         mpath = tdir / "strict_closure.json"
@@ -99,9 +101,19 @@ def main() -> None:
         assert d["zstd_sha256"] == EXPECTED_ZSTD_SHA256
         assert len(d["manifest_sha256"]) == 64
 
+        # Count residual (*_ref.lrat.zst) proofs in SHA256SUMS.txt
+        lrat_entries = [l.split()[-1] for l in sum_lines if l.endswith(".lrat.zst")]
+        res_entries = [f for f in lrat_entries if f.endswith("_ref.lrat.zst")]
+        assert len(lrat_entries) == exp_leaves, f"{tid}: lrat count {len(lrat_entries)} != {exp_leaves}"
+        assert len(res_entries) == d["total_splits"], (
+            f"{tid}: residual count {len(res_entries)} != total_splits {d['total_splits']}"
+        )
+
         manifests[tid] = d
         total_leaves += d["verified_leaves"]
         total_splits += d["total_splits"]
+        total_roots += d["total_roots"]
+        total_residuals += len(res_entries)
 
     # 3. Verify acyclic predecessor chains for all grounded m1 manifests
     grounded_count = 0
@@ -143,10 +155,13 @@ def main() -> None:
         actual_sha = sha256_file(fpath)
         assert actual_sha == expected_sha, f"Witness SHA-256 mismatch for {fname}"
 
+    assert total_roots == 385, f"Expected 385 total roots, got {total_roots}"
+    assert total_residuals == 163 and total_leaves - total_residuals == 1236
     print(
         f"OK: 13/13 manifests valid ({grounded_count} grounded m1 chains, "
-        f"{total_leaves} verified leaves, {total_splits} splits, 11/11 witnesses verified, "
-        f"0 LRAT blobs in Git)."
+        f"{total_roots}/{total_roots} roots, {total_leaves - total_residuals} ordinary + "
+        f"{total_residuals} residual = {total_leaves} verified leaves, "
+        f"11/11 witnesses verified, 0 LRAT blobs in Git)."
     )
 
 

@@ -341,11 +341,11 @@ archive on Zenodo (1,747 proofs, 444,069,562 conflicts).
 
 ### [Certified tensor rank lower bounds, exact ranks, and field separations for small structured matrix products](results/structured-matrix-products-char2-separations/paper.pdf)
 
-Structured matrix multiplication · category B · 21 pages ·
+Structured matrix multiplication · category B · 25 pages ·
 preprint, staged for v1.11.0 (DOI pending tag cut)
 
 Resolves seven headline structured matrix multiplication frontiers at **n = 3, 4**.
-We certify the exact all-ring separation R_{F₂}(`kg₃`) = R_ℤ(`kg₃`) = **15** >
+We certify the exact characteristic-2 and ring separation R_{F₂}(`kg₃`) = R_ℤ(`kg₃`) = **15** >
 **14** = R_{ℤ[1/2]}(`kg₃`) = R_K(`kg₃`) (every field of char ≠ 2), strict
 necessary-1/2 separations R_{ℤ[1/2]}(`ss₃`), R_{ℤ[1/2]}(`sw₃`) ≤ **14** <
 **15** = R_ℤ = R_{F₂} together with R_{F₂}(`ww₃`) = R_ℤ(`ww₃`) = **15**,
@@ -354,13 +354,15 @@ SAT-free odd-characteristic bounds R_K(`st₃`) = **10**, R_K(`wt₃`) ≥ **10*
 proof of R_K(`ss₃`, `sw₃`) ≥ **13** for all char ≠ 2), and the depth-0
 zero-peeling bound R_{F₂}(`kt₄`) ≥ **14**.
 
-Pure Lean 4.36.0 without Mathlib (75 publication theorems in `AxiomAudit.lean`,
-zero `native_decide`) proves `kg₃` = 14, `st₃` = 10, `wt₃` ≥ 10,
-R_{F₃}(`ss₃`, `sw₃`, `ww₃`) ≥ 13, all formalized witnesses, and Sylvester
-contraction / stabilizer soundness. The F₂ lower bounds are certified by a
-zero-Python Rust strict verifier (`frontier-orch`) replaying 1,399 LRAT leaves
-across 13 archives (34.6 GiB external bundle) through acyclic `m0 → m1`
-grounding chains with pinned `lrat-check-frontier` and `zstd` binaries.
+Core Lean 4.36.0 without Mathlib (75 publication theorems in `AxiomAudit.lean`,
+all covered within the 264 audited theorems in `lean/Audit.lean`, zero
+`native_decide`) proves `kg₃` = 14, `st₃` = 10, `wt₃` ≥ 10,
+R_{F₃}(`ss₃`, `sw₃`, `ww₃`) ≥ 13, formalized scaled-2T and integral witnesses,
+and Sylvester contraction / stabilizer soundness. The F₂ lower bounds are
+certified by a zero-Python Rust strict verifier (`frontier-orch`) with pinned
+external C `lrat-check-frontier` and `zstd` binaries replaying 1,236 ordinary +
+163 residual = 1,399 LRAT proofs across 385 roots in 13 archives (34.6 GiB
+external bundle) through acyclic `m0 → m1` grounding chains.
 
 [PDF](results/structured-matrix-products-char2-separations/paper.pdf) ·
 [TeX](results/structured-matrix-products-char2-separations/paper.tex) ·
@@ -464,15 +466,15 @@ LRAT proofs across 1,747 checked proofs and 444,069,562 conflicts at
 | R_{F₂}(`us₃`) = R_{F₂}(`uw₃`) = **14**, R_{F₂}(`uk₃`) = **11**, R_{F₂}(`sk₃`) = **11**, R_{F₂}(`st₃`) = R_{F₂}(`wt₃`) = **11** | F₂ (lifts to ℤ) | Lean peeling/CNF soundness + `G5`–`G8` LRAT | 13/19 families at n = 3 closed over ℤ (9/19 over ℚ); char-2 separations `uk₃` (11 > 10) and `st₃` (11 > 10) |
 | R(`uu₄`) = R(`ut₄`) = **19**; R_{F₂}(`kt₄`) ≥ **12**; 7 further n = 4 families beat Koszul (e.g. `uk₄` ≥ **20**, `ul₄` ≥ **21**) | arbitrary field / F₂ / ℚ | `uu4_rank_ge_of_mm222`, `ut4_rank_ge_of_mm222`, `kt4_peel_to_kt4_d2_f2` + `G1`/`G2`/`G9` LRAT + Py certs | 2/19 closed at n = 4 over every field; `G9` (1,648,732 conflicts) recovers `kt₄` ≥ 12 over F₂ |
 
-Certified characteristic-2 separations, SAT-free odd-characteristic ranks, and depth-0 `kt₄` lower bound (category B, staged for v1.11.0; `lean/StructuredMM/LowerBounds/{TriangularCores,F3Rank13,ContractionSoundness,Certificates}.lean` + pure-Rust `frontier-orch` strict replay across 13 archives, 1,399 verified LRAT leaves, 0 failed/missing):
+Certified characteristic-2 separations, SAT-free odd-characteristic ranks, and depth-0 `kt₄` lower bound (category B, staged for v1.11.0; `lean/StructuredMM/LowerBounds/{TriangularCores,F3Rank13,ContractionSoundness,Certificates}.lean` + Rust `frontier-orch` strict replay with pinned external C `lrat-check-frontier` and `zstd` across 13 archives, 385/385 roots, 1,236 ordinary + 163 residual = 1,399 verified LRAT proofs, 0 failed/missing):
 
 | Result | Field / Ring | Proof provenance | Notes |
 |---|---|---|---|
-| R_{F₂}(`kg₃`) = R_ℤ(`kg₃`) = **15** > **14** = R_{ℤ[1/2]}(`kg₃`) = R_K(`kg₃`) | char ≠ 2 vs. F₂ / ℤ | Lean (`kg3_charNe2_exact_rank_14`) + LRAT (`kg3_f2_r13_m0 → r14_m1`) | exact all-ring separation; classical complex border rank 14 in paper |
+| R_{F₂}(`kg₃`) = R_ℤ(`kg₃`) = **15** > **14** = R_{ℤ[1/2]}(`kg₃`) = R_K(`kg₃`) | char ≠ 2 vs. F₂ / ℤ | Lean (`kg3_charNe2_exact_rank_14`) + LRAT (`kg3_f2_r13_m0 → r14_m1`) + paper deduction (`ℤ[1/2]`) | exact characteristic-2 / ring separation; classical complex border rank 14 in paper |
 | R_{ℤ[1/2]}(`ss₃`), R_{ℤ[1/2]}(`sw₃`) ≤ **14** < **15** = R_ℤ = R_{F₂}; R_{F₂}(`ww₃`) = R_ℤ(`ww₃`) = **15** | ℤ[1/2] vs. F₂ / ℤ | LRAT (`ss3_f2_r12_m0 → r13_m1 → r14_m1`) + Lean witnesses | strict necessary-1/2 separations on `ss₃`/`sw₃`; mod-2 congruence covers `ww₃` |
 | R_K(`st₃''`) = R_K(`wt₃''`) = **8**; R_K(`st₃`) = **10**, R_K(`wt₃`) ≥ **10** | every field K (char ≠ 2), ℤ | Lean (`TriangularCores.lean`) + F₃ LRAT corroboration | SAT-free kernel proofs via cost-2 peeling + rank-8 core theorem |
-| R_{F₃}(`ss₃`), R_{F₃}(`sw₃`), R_{F₃}(`ww₃`) ≥ **13** (and R_K(`ss₃`, `sw₃`) ≥ **13**, char ≠ 2) | F₃ / ℤ[1/2] (Lean); all char ≠ 2 (paper) | Lean (`F3Rank13.lean`) + classical exchange proof in §3.4 | zero-table algebraic slice classification + 9-into-7 projective pigeonhole |
-| R_ℤ(`kt₄`) ≥ R_{F₂}(`kt₄`) ≥ **14** | F₂ / ℤ | Depth-0 LRAT (`kt4_f2_r12_m0 → r13_m1`, `stab-h-v2`) | zero peeling; breaks past depth-2 (12) and depth-1 (13) peeling ceilings |
+| R_{F₃}(`ss₃`), R_{F₃}(`sw₃`), R_{F₃}(`ww₃`) ≥ **13** (and R_K(`ss₃`, `sw₃`) ≥ **13**, char ≠ 2) | F₃ / ℤ (Lean); ℤ[1/2] (paper deduction); all char ≠ 2 (paper) | Lean (`F3Rank13.lean`) + classical exchange proof in §3.4 | zero-table algebraic slice classification + 9-into-7 projective pigeonhole |
+| R_ℤ(`kt₄`) ≥ R_{F₂}(`kt₄`) ≥ **14** | F₂ / ℤ | Depth-0 LRAT (`kt4_f2_r12_m0 → r13_m1`, `stab-h-v2`) | zero peeling; bypasses tested depth-2 (12) and depth-1 (13) peeling ceilings |
 
 ---
 
