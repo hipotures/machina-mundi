@@ -1385,7 +1385,7 @@ Notice two distinct boundaries:
 Our formalization resides in \pathcode{lean/StructuredMM/LowerBounds/} and
 targets \code{leanprover/lean4:v4.36.0} using core Lean~4 only---zero Mathlib
 and zero external dependencies in \pathcode{lean/lakefile.toml}. Across the
-$10$ files of \pathcode{StructuredMM/LowerBounds} ($12{,}660$ lines,
+$10$ files of \pathcode{StructuredMM/LowerBounds} ($12{,}687$ lines,
 integrated into the $46$-file Machina Mundi Lean library), our automated
 audit scripts (\pathcode{scripts/check_forbidden.py} and
 \pathcode{scripts/check_axioms.py}) verify:
@@ -1394,11 +1394,10 @@ audit scripts (\pathcode{scripts/check_forbidden.py} and
   \code{admit}, \code{native\_decide}, \code{implemented\_by}, \code{extern},
   \code{unsafe}, or custom \code{axiom};
 \item Axiom audit: all $264$ audited theorems in \pathcode{lean/Audit.lean}
-  (which includes all $188$ distinct \pathcode{LowerBounds} theorems spanning
-  both \pathcode{Audit.lean} and the $75$-theorem publication checklist
-  \pathcode{AxiomAudit.lean}, plus \lean{hasRank\_mono} and
-  \lean{rankGE\_reindex\_int}) have axiom sets contained in (possibly equal
-  to) \code{\{propext, Classical.choice, Quot.sound\}};
+  (including $190$ \pathcode{LowerBounds} theorems, which cover all $75$
+  theorems in the publication checklist \pathcode{AxiomAudit.lean}) have axiom
+  sets contained in (possibly equal to)
+  \code{\{propext, Classical.choice, Quot.sound\}};
 \item Reported standalone build footprint (measured separately via
   \code{lake clean \&\& /usr/bin/time -v lake build} on the standalone
   \pathcode{LowerBounds} library on AMD Ryzen~9 7950X3D, Linux):
@@ -1429,7 +1428,7 @@ Module & Lines & Build & Key audited theorem identifiers (\pathcode{lean/Audit.l
 \code{Reductions.lean} & $1{,}105$ & --- & \lean{identity\_rank\_ge}, \lean{restrict\_rank\_le}, \lean{aut\_orbit\_reduction}, \lean{assume\_minimal\_sound}, \lean{corner\_peeling\_lower\_bound}, \lean{koszul\_k1\_rank\_lb\_m0} \\
 \code{CNFSoundness.lean} & $1{,}794$ & --- & \lean{cube\_split\_sound}, \lean{f2\_encoding\_sound\_base}, \lean{f2\_encoding\_sound\_minimal}, \lean{f2\_orbit\_partition\_sound} \\
 \code{StructuredTensors.lean} & $1{,}361$ & --- & $40$ tensors (\code{kg3}, \code{ss3}, \code{sw3}, \code{ww3}, \code{st3}, \code{wt3}, \code{kt4}, \dots), \lean{rankGE\_reindex\_int}, reflection bridges \\
-\code{Certificates.lean} & $1{,}248$ & $8.8\,\mathrm{s}$ & \lean{kg3\_charNe2\_exact\_rank\_14}$^\dagger$, \lean{kg3\_Q\_exact\_rank\_14}$^\dagger$, \lean{kg3\_f3\_exact\_rank\_14}$^\dagger$, \lean{kg3\_int\_rank\_ge\_14}$^\dagger$, \lean{st3\_peel\_to\_st3\_core}$^\dagger$, \lean{wt3\_peel\_to\_wt3\_core}$^\dagger$, \lean{st3\_charNe2\_hasRank\_10}$^\dagger$, \lean{ss3\_charNe2\_hasRank\_14}$^\dagger$, \lean{sw3\_charNe2\_hasRank\_14}$^\dagger$, \lean{ss3\_hasRank\_15}$^\dagger$, \lean{sw3\_hasRank\_15}$^\dagger$, \lean{ww3\_hasRank\_15}$^\dagger$, \lean{kt4\_d2\_f2\_hasRank\_10}, \lean{kt4\_d2\_f3\_hasRank\_10} \\
+\code{Certificates.lean} & $1{,}275$ & $8.8\,\mathrm{s}$ & \lean{kg3\_charNe2\_exact\_rank\_14}$^\dagger$, \lean{kg3\_Q\_exact\_rank\_14}$^\dagger$, \lean{kg3\_f3\_exact\_rank\_14}$^\dagger$, \lean{kg3\_int\_rank\_ge\_14}$^\dagger$, \lean{st3\_peel\_to\_st3\_core}$^\dagger$, \lean{wt3\_peel\_to\_wt3\_core}$^\dagger$, \lean{st3\_charNe2\_hasRank\_10}$^\dagger$, \lean{ss3\_charNe2\_hasRank\_14}$^\dagger$, \lean{sw3\_charNe2\_hasRank\_14}$^\dagger$, \lean{ss3\_hasRank\_15}$^\dagger$, \lean{sw3\_hasRank\_15}$^\dagger$, \lean{ww3\_hasRank\_15}$^\dagger$, \lean{kt4\_d2\_f2\_hasRank\_10}, \lean{kt4\_d2\_f3\_hasRank\_10} \\
 \code{ContractionSoundness.lean} & $1{,}739$ & $5.1\,\mathrm{s}$ & \lean{mat\_rank\_le\_or\_witness}$^\dagger$, \lean{sylvester\_excess\_inequality}$^\dagger$, \lean{tensor\_contraction\_sylvester}$^\dagger$, \lean{contraction\_v4\_all\_guards\_sound}$^\dagger$, \lean{stabilizer\_c0\_canonicalization\_sound}$^\dagger$ \\
 \code{TriangularCores.lean} & $1{,}107$ & $1.9\,\mathrm{s}$ & \lean{kernel\_prop\_of\_right\_inv}$^\dagger$, \lean{pencilN\_charNe2\_rank\_ge\_8}$^\dagger$, \lean{st3\_core\_charNe2\_exact\_rank\_8}$^\dagger$, \lean{wt3\_core\_charNe2\_exact\_rank\_8}$^\dagger$, \lean{st3\_charNe2\_exact\_rank\_10}$^\dagger$, \lean{wt3\_charNe2\_rank\_ge\_10}$^\dagger$, \lean{wt3\_int\_rank\_ge\_10}$^\dagger$ \\
 \code{F3Rank13.lean} & $3{,}213$ & $2.5\,\mathrm{s}$ & \lean{eval\_struct\_surjective}$^\dagger$, \lean{rank1\_struct\_dep}$^\dagger$, \lean{nullSpace\_ker\_dep}$^\dagger$, \lean{sliceMat\_rank\_ge\_3}$^\dagger$, \lean{sliceMat\_rank\_3\_classify}$^\dagger$, \lean{sliceMat\_pair\_not\_span4}$^\dagger$, \lean{f3\_rank\_ge\_13\_of\_slice\_contract}$^\dagger$, \lean{ss3\_f3\_rank\_ge\_13}$^\dagger$, \lean{sw3\_f3\_rank\_ge\_13}$^\dagger$, \lean{ww3\_f3\_rank\_ge\_13}$^\dagger$, \lean{ss3\_int\_rank\_ge\_13}$^\dagger$, \lean{sw3\_int\_rank\_ge\_13}$^\dagger$, \lean{ww3\_int\_rank\_ge\_13}$^\dagger$ \\
@@ -1846,30 +1845,33 @@ and prints the installed SHA-256 and absolute path), compile
 \code{frontier-orch}, verify the \pathcode{SHA256SUMS.txt} lists for every
 link in the chain, and replay (shown for \code{ss3\_f2\_r14\_m1}):
 \begin{quote}\scriptsize\ttfamily
-export MM\_ROOT="\$\{MM\_ROOT:-\$(pwd)\}"\\
-export RES\_DIR="\$MM\_ROOT/results/structured-matrix-products-char2-separations"\\
-"\$RES\_DIR/src/ensure\_frontier\_checker.sh"\\
-CHK\_SHA=\$(sha256sum "\$MM\_ROOT/work/bin/lrat-check-frontier" | awk '\{print \$1\}')\\
-ZST\_BIN=/usr/bin/zstd; [ -x "\$ZST\_BIN" ] || ZST\_BIN="\$(command -v zstd)"\\
-ZST\_SHA=\$(sha256sum "\$ZST\_BIN" | awk '\{print \$1\}')\\
-cargo build --release --locked --manifest-path "\$RES\_DIR/src/Cargo.toml" \textbackslash\\
-\ \ --bin frontier-orch\\
-(set -euo pipefail; for T in ss3\_f2\_r12\_m0 ss3\_f2\_r13\_m1 ss3\_f2\_r14\_m1; do\\
-\ \ (cd "\$ARCHIVE\_DIR/2026-12-28\_\_\$\{T\}\_\_certified" \&\& \textbackslash\\
-\ \ \ \ grep -E '  (lrat|run)/' "\$RES\_DIR/data/certificates-2026-12-28/\$T/SHA256SUMS.txt" \textbackslash\\
-\ \ \ \ | sha256sum -c -);\\
-done)\\
-R12="\$ARCHIVE\_DIR/2026-12-28\_\_ss3\_f2\_r12\_m0\_\_certified"\\
-R13="\$ARCHIVE\_DIR/2026-12-28\_\_ss3\_f2\_r13\_m1\_\_certified"\\
-R14="\$ARCHIVE\_DIR/2026-12-28\_\_ss3\_f2\_r14\_m1\_\_certified"\\
-"\$RES\_DIR/src/target/release/frontier-orch" --repo-root "\$MM\_ROOT" verify-closure \textbackslash\\
-\ \ --run-dir "\$R14/run" --target ss3\_f2\_r14\_m1 --lrat-dir "\$R14/lrat" \textbackslash\\
-\ \ --tmp-dir /var/tmp/verify\_tmp --out /var/tmp/ss3\_r14\_fresh.json \textbackslash\\
-\ \ --workers 16 --pin-mode off --timeout-sec 300 \textbackslash\\
-\ \ --assume-minimal 1 --stabilizer-c0 1 --require-established \textbackslash\\
-\ \ --expected-checker-sha256 "\$CHK\_SHA" --expected-zstd-sha256 "\$ZST\_SHA" \textbackslash\\
-\ \ --predecessor "ss3\_f2\_r12\_m0::\$R12/run::\$R12/lrat::stab=0" \textbackslash\\
-\ \ --predecessor "ss3\_f2\_r13\_m1::\$R13/run::\$R13/lrat::stab=1"
+(\\
+\ \ set -euo pipefail\\
+\ \ MM\_ROOT="\$\{MM\_ROOT:-\$(pwd)\}"\\
+\ \ RES\_DIR="\$MM\_ROOT/results/structured-matrix-products-char2-separations"\\
+\ \ "\$RES\_DIR/src/ensure\_frontier\_checker.sh"\\
+\ \ CHK\_SHA=\$(sha256sum "\$MM\_ROOT/work/bin/lrat-check-frontier" | awk '\{print \$1\}')\\
+\ \ ZST\_BIN=/usr/bin/zstd; [ -x "\$ZST\_BIN" ] || ZST\_BIN="\$(command -v zstd)"\\
+\ \ ZST\_SHA=\$(sha256sum "\$ZST\_BIN" | awk '\{print \$1\}')\\
+\ \ cargo build --release --locked --manifest-path "\$RES\_DIR/src/Cargo.toml" \textbackslash\\
+\ \ \ \ --bin frontier-orch\\
+\ \ for T in ss3\_f2\_r12\_m0 ss3\_f2\_r13\_m1 ss3\_f2\_r14\_m1; do\\
+\ \ \ \ (cd "\$ARCHIVE\_DIR/2026-12-28\_\_\$\{T\}\_\_certified" \&\& \textbackslash\\
+\ \ \ \ \ \ grep -E '  (lrat|run)/' "\$RES\_DIR/data/certificates-2026-12-28/\$T/SHA256SUMS.txt" \textbackslash\\
+\ \ \ \ \ \ | sha256sum -c -)\\
+\ \ done\\
+\ \ R12="\$ARCHIVE\_DIR/2026-12-28\_\_ss3\_f2\_r12\_m0\_\_certified"\\
+\ \ R13="\$ARCHIVE\_DIR/2026-12-28\_\_ss3\_f2\_r13\_m1\_\_certified"\\
+\ \ R14="\$ARCHIVE\_DIR/2026-12-28\_\_ss3\_f2\_r14\_m1\_\_certified"\\
+\ \ "\$RES\_DIR/src/target/release/frontier-orch" --repo-root "\$MM\_ROOT" verify-closure \textbackslash\\
+\ \ \ \ --run-dir "\$R14/run" --target ss3\_f2\_r14\_m1 --lrat-dir "\$R14/lrat" \textbackslash\\
+\ \ \ \ --tmp-dir /var/tmp/verify\_tmp --out /var/tmp/ss3\_r14\_fresh.json \textbackslash\\
+\ \ \ \ --workers 16 --pin-mode off --timeout-sec 300 \textbackslash\\
+\ \ \ \ --assume-minimal 1 --stabilizer-c0 1 --require-established \textbackslash\\
+\ \ \ \ --expected-checker-sha256 "\$CHK\_SHA" --expected-zstd-sha256 "\$ZST\_SHA" \textbackslash\\
+\ \ \ \ --predecessor "ss3\_f2\_r12\_m0::\$R12/run::\$R12/lrat::stab=0" \textbackslash\\
+\ \ \ \ --predecessor "ss3\_f2\_r13\_m1::\$R13/run::\$R13/lrat::stab=1"\\
+)
 \end{quote}
 Always supply a fresh, non-existent \code{--out} path under a protected
 directory. Note the distinction between \emph{independent local verification}

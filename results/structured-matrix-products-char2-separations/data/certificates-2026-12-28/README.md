@@ -88,51 +88,54 @@ Every `.lrat.zst` file AND every `run/state.json`, `run/verified_<TARGET>.jsonl`
 ### 4.3 End-to-End Clean-Checkout Reproduction & Digest Comparison
 
 ```bash
-export MM_ROOT="${MM_ROOT:-$(pwd)}"
-export RES_DIR="$MM_ROOT/results/structured-matrix-products-char2-separations"
-export ARCHIVE_DIR="/abs/path/to/external-archives"
-export TARGET="ss3_f2_r14_m1"
+(
+  set -euo pipefail
+  MM_ROOT="${MM_ROOT:-$(pwd)}"
+  RES_DIR="$MM_ROOT/results/structured-matrix-products-char2-separations"
+  ARCHIVE_DIR="${ARCHIVE_DIR:-/abs/path/to/external-archives}"
+  TARGET="ss3_f2_r14_m1"
 
-# 1. Build/verify the strict LRAT checker (creates $MM_ROOT/work/bin automatically;
-#    runs positive + vacuous-SAT negative controls)
-"$RES_DIR/src/ensure_frontier_checker.sh"
-CHK_SHA=$(sha256sum "$MM_ROOT/work/bin/lrat-check-frontier" | awk '{print $1}')
-ZST_BIN=/usr/bin/zstd; [ -x "$ZST_BIN" ] || ZST_BIN="$(command -v zstd)"
-ZST_SHA=$(sha256sum "$ZST_BIN" | awk '{print $1}')
+  # 1. Build/verify the strict LRAT checker (creates $MM_ROOT/work/bin automatically;
+  #    runs positive + vacuous-SAT negative controls)
+  "$RES_DIR/src/ensure_frontier_checker.sh"
+  CHK_SHA=$(sha256sum "$MM_ROOT/work/bin/lrat-check-frontier" | awk '{print $1}')
+  ZST_BIN=/usr/bin/zstd; [ -x "$ZST_BIN" ] || ZST_BIN="$(command -v zstd)"
+  ZST_SHA=$(sha256sum "$ZST_BIN" | awk '{print $1}')
 
-# 2. Verify EVERY .lrat.zst proof AND run/{state.json,verified_*.jsonl,recube_trees_*.jsonl}
-#    across the full predecessor chain against Git-tracked SHA256SUMS.txt
-(set -euo pipefail; for T in ss3_f2_r12_m0 ss3_f2_r13_m1 ss3_f2_r14_m1; do
-  (cd "$ARCHIVE_DIR/2026-12-28__${T}__certified" \
-    && grep -E '  (lrat|run)/' "$RES_DIR/data/certificates-2026-12-28/$T/SHA256SUMS.txt" | sha256sum -c -)
-  (cd "$RES_DIR/data/certificates-2026-12-28/$T" \
-    && grep '  strict_closure.json$' SHA256SUMS.txt | sha256sum -c -)
-done)
+  # 2. Verify EVERY .lrat.zst proof AND run/{state.json,verified_*.jsonl,recube_trees_*.jsonl}
+  #    across the full predecessor chain against Git-tracked SHA256SUMS.txt
+  for T in ss3_f2_r12_m0 ss3_f2_r13_m1 ss3_f2_r14_m1; do
+    (cd "$ARCHIVE_DIR/2026-12-28__${T}__certified" \
+      && grep -E '  (lrat|run)/' "$RES_DIR/data/certificates-2026-12-28/$T/SHA256SUMS.txt" | sha256sum -c -)
+    (cd "$RES_DIR/data/certificates-2026-12-28/$T" \
+      && grep '  strict_closure.json$' SHA256SUMS.txt | sha256sum -c -)
+  done
 
-# 3. Build the Rust verifier (zero Python required)
-cargo build --release --locked \
-  --manifest-path "$RES_DIR/src/Cargo.toml" --bin frontier-orch
+  # 3. Build the Rust verifier (zero Python required)
+  cargo build --release --locked \
+    --manifest-path "$RES_DIR/src/Cargo.toml" --bin frontier-orch
 
-# 4. Independently regenerate every leaf CNF in memory and replay 100% of LRAT proofs
-#    (example for ss3_f2_r14_m1 with full in-process predecessor chain, explicit stabilizer
-#    policies on every link, and both pinned external binary SHA-256 digests):
-R12="$ARCHIVE_DIR/2026-12-28__ss3_f2_r12_m0__certified"
-R13="$ARCHIVE_DIR/2026-12-28__ss3_f2_r13_m1__certified"
-R14="$ARCHIVE_DIR/2026-12-28__ss3_f2_r14_m1__certified"
-FRESH_OUT="/var/tmp/verify_replay_${TARGET}_fresh.json"
-"$RES_DIR/src/target/release/frontier-orch" --repo-root "$MM_ROOT" verify-closure \
-  --run-dir "$R14/run" --target "ss3_f2_r14_m1" --lrat-dir "$R14/lrat" \
-  --tmp-dir "/var/tmp/verify_replay_tmp" --out "$FRESH_OUT" \
-  --workers 16 --pin-mode off --timeout-sec 300 \
-  --assume-minimal 1 --stabilizer-c0 1 --require-established \
-  --expected-checker-sha256 "$CHK_SHA" --expected-zstd-sha256 "$ZST_SHA" \
-  --predecessor "ss3_f2_r12_m0::$R12/run::$R12/lrat::stab=0" \
-  --predecessor "ss3_f2_r13_m1::$R13/run::$R13/lrat::stab=1"
+  # 4. Independently regenerate every leaf CNF in memory and replay 100% of LRAT proofs
+  #    (example for ss3_f2_r14_m1 with full in-process predecessor chain, explicit stabilizer
+  #    policies on every link, and both pinned external binary SHA-256 digests):
+  R12="$ARCHIVE_DIR/2026-12-28__ss3_f2_r12_m0__certified"
+  R13="$ARCHIVE_DIR/2026-12-28__ss3_f2_r13_m1__certified"
+  R14="$ARCHIVE_DIR/2026-12-28__ss3_f2_r14_m1__certified"
+  FRESH_OUT="/var/tmp/verify_replay_${TARGET}_fresh.json"
+  "$RES_DIR/src/target/release/frontier-orch" --repo-root "$MM_ROOT" verify-closure \
+    --run-dir "$R14/run" --target "ss3_f2_r14_m1" --lrat-dir "$R14/lrat" \
+    --tmp-dir "/var/tmp/verify_replay_tmp" --out "$FRESH_OUT" \
+    --workers 16 --pin-mode off --timeout-sec 300 \
+    --assume-minimal 1 --stabilizer-c0 1 --require-established \
+    --expected-checker-sha256 "$CHK_SHA" --expected-zstd-sha256 "$ZST_SHA" \
+    --predecessor "ss3_f2_r12_m0::$R12/run::$R12/lrat::stab=0" \
+    --predecessor "ss3_f2_r13_m1::$R13/run::$R13/lrat::stab=1"
 
-# 5. Compare freshly computed manifest_sha256 (v2) directly against Git-tracked strict_closure.json
-#    (matches identically when using the reference pinned tool hashes above):
-diff -u \
-  <(jq -r '.manifest_sha256' "$FRESH_OUT") \
-  <(jq -r '.manifest_sha256' "$RES_DIR/data/certificates-2026-12-28/$TARGET/strict_closure.json")
+  # 5. Compare freshly computed manifest_sha256 (v2) directly against Git-tracked strict_closure.json
+  #    (matches identically when using the reference pinned tool hashes above):
+  diff -u \
+    <(jq -r '.manifest_sha256' "$FRESH_OUT") \
+    <(jq -r '.manifest_sha256' "$RES_DIR/data/certificates-2026-12-28/$TARGET/strict_closure.json")
+)
 ```
 *(Always supply a fresh, non-existent `--out` path under a protected directory and a scratch `--tmp-dir` with at least ~20 GiB free for 16-worker parallel decompression on large archives. `--assume-minimal` asserts agreement with explicit `_m0`/`_m1` suffixes and is required for suffixless legacy targets; `--stabilizer-c0` and both binary SHA-256 pins are mandatory; `--require-established` is enforced by default and ungrounded `m1` audits exit non-zero unless `--allow-conditional` is passed.)*
