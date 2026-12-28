@@ -1,16 +1,60 @@
-# Certified Tensor Rank Lower Bounds, Exact Ranks, and Field Separations for Small Structured Matrix Products
+# Tensor Rank of Structured Matrix Products with and without Division by Two
 
-Paper: [`paper.pdf`](paper.pdf) ([TeX](paper.tex), [BibTeX](references.bib)).  
-Full compressed LRAT proof archive (`34.6 GiB`, `1,236` ordinary + `163` residual = `1,399` `.lrat.zst` proofs and campaign journals across `385` roots in `13` targets): Zenodo dataset `<PENDING_ZENODO_LRAT_DOI>`.
+[Paper](paper.pdf) · [TeX](paper.tex) · [BibTeX](references.bib) · [Reproduction instructions](#reproduce)
 
-**Category B** (computer-assisted, with a large **Category A** subset proved end-to-end inside the Lean 4.36.0 kernel without Mathlib, plus a classical general-field proof explicitly separated by provenance in Table 1 of the paper).
+How many multiplications does division by two save? For three cross products
+with a common vector ($\mathsf{kg}_3$), the answer is **exactly one**.
+The rank is 15 over the integers and 14 over $\mathbb{Z}[1/2]$.
+Any rational formula using only odd denominators would reduce modulo two.
+Since the binary rank is 15, every optimal rational formula must use an
+even denominator in lowest terms (Corollary 2.2).
 
-> **Main Results.** Across seven headline $3 \times 3$ and $4 \times 4$ structured matrix multiplication tensors ($\mathsf{kg}_3, \mathsf{ss}_3, \mathsf{sw}_3, \mathsf{ww}_3, \mathsf{st}_3, \mathsf{wt}_3, \mathsf{kt}_4$):
-> - **Exact characteristic-2 and ring separation for $\mathsf{kg}_3$:** $\operatorname{R}_{\mathbb{F}_2}(\mathsf{kg}_3) = \operatorname{R}_{\mathbb{Z}}(\mathsf{kg}_3) = \operatorname{R}_{\mathbb{Z}_T}(\mathsf{kg}_3) = 15 > 14 = \operatorname{R}_{\mathbb{Z}[1/2]}(\mathsf{kg}_3) = \operatorname{R}_K(\mathsf{kg}_3)$ for every field $K$ with $\operatorname{char}(K) \neq 2$ (exact rank $14$ over fields of $\operatorname{char} \neq 2$ and scaled-$2T$ witness in Lean 4, with $D = \mathbb{Z}[1/2]$ deduced in the paper; $\ge 15$ over $\mathbb{F}_2$ LRAT-certified; integral/ternary rank-$15$ witness verified outside Lean).
-> - **Necessary-denominator-$1/2$ separations for $\mathsf{ss}_3, \mathsf{sw}_3$ and exact $\mathbb{F}_2/\mathbb{Z}$ rank for $\mathsf{ww}_3$:** $\operatorname{R}_{\mathbb{Z}[1/2]}(\mathsf{ss}_3) \le 14 < 15 = \operatorname{R}_{\mathbb{Z}}(\mathsf{ss}_3) = \operatorname{R}_{\mathbb{F}_2}(\mathsf{ss}_3)$, identically for $\mathsf{sw}_3$, and $\operatorname{R}_{\mathbb{F}_2}(\mathsf{ww}_3) = \operatorname{R}_{\mathbb{Z}}(\mathsf{ww}_3) = \operatorname{R}_{\mathbb{Z}_T}(\mathsf{ww}_3) = 15$ (LRAT $\ge 15$ over $\mathbb{F}_2$ + Lean-formalized integral rank-$15$ witnesses for all three and scaled-$2T$ rank-$14$ witnesses for $\mathsf{ss}_3$ and $\mathsf{sw}_3$ only).
-> - **SAT-free odd-characteristic bounds (Lean 4):** $\operatorname{R}_K(\mathsf{st}_3'') = \operatorname{R}_K(\mathsf{wt}_3'') = 8$, $\operatorname{R}_K(\mathsf{st}_3) = 10$, and $\operatorname{R}_K(\mathsf{wt}_3) \ge 10$ for every field $K$ with $\operatorname{char}(K) \neq 2$ (`TriangularCores.lean`, corroborated over $\mathbb{F}_3$ by unconditional LRAT replay; combined with v1.9.0 group `G8`, $\operatorname{R}_{\mathbb{F}_2}(\mathsf{st}_3) = \operatorname{R}_{\mathbb{F}_2}(\mathsf{wt}_3) = 11$); and $\operatorname{R}_{\mathbb{F}_3}(\mathsf{ss}_3), \operatorname{R}_{\mathbb{F}_3}(\mathsf{sw}_3), \operatorname{R}_{\mathbb{F}_3}(\mathsf{ww}_3) \ge 13$ (hence $\operatorname{R}_{\mathbb{Z}[1/2]} \ge 13$ and $\operatorname{R}_{\mathbb{Z}} \ge 13$, `F3Rank13.lean`).
-> - **Classical general-field theorem (Section 3.4 of paper):** $\operatorname{R}_K(\mathsf{ss}_3), \operatorname{R}_K(\mathsf{sw}_3) \ge 13$ for every field $K$ with $\operatorname{char}(K) \neq 2$.
-> - **Depth-$0$ certified bound for $\mathsf{kt}_4$:** $\operatorname{R}_{\mathbb{Z}}(\mathsf{kt}_4) \ge \operatorname{R}_{\mathbb{F}_2}(\mathsf{kt}_4) \ge 14$ (zero peeling, bypassing the tested depth-$2$ and depth-$1$ peeling ceilings).
+## Ranks by coefficient domain
+
+Here $D = \mathbb{Z}[1/2]$ and $K$ is any field of characteristic different
+from two, including characteristic zero. Intervals give inclusive bounds.
+A dash means the paper makes no claim in that column.
+
+| Tensor | Operation | ℤ and 𝔽₂ | D | 𝔽₃ | K |
+|---|---|---:|---:|---:|---:|
+| `kg₃` | Skew-symmetric × general | 15 | 14 | 14 | 14 |
+| `ss₃` | Symmetric × symmetric | 15 | 13–14 | 13–14 | 13–14 |
+| `sw₃` | Symmetric × skew-diagonal | 15 | 13–14 | 13–14 | 13–14 |
+| `ww₃` | Skew-diagonal × skew-diagonal | 15 | 13–15 | 13–15 | 12–15 |
+| `st₃` | Upper triangle, symmetric inputs | 11 | 10 | 10 | 10 |
+| `wt₃` | Upper triangle, skew-diagonal inputs | 11 | 10–11 | 10–11 | 10–11 |
+| `kt₄` | Upper triangle, skew-symmetric inputs | 14–15 | — | — | — |
+
+The first four operations return $AB$. The last three return the upper
+triangle of $AB^T$ for independent inputs. Both `k` and `w` denote matrices
+that are skew-symmetric off the diagonal. The diagonal is zero for `k` and
+arbitrary for `w`, even in characteristic two.
+For the first five rows, restricting each factor entry to −1, 0 or 1
+preserves the integer rank (Table 1).
+
+## How the results are proved
+
+This is a **Category B** paper. Section 1.3 and Appendices A–C distinguish
+three kinds of evidence.
+
+- **Lean 4.36.0 (Category A, without Mathlib).** Over $K$, Lean proves
+  rank 14 for `kg₃`, rank 8 for both peeled triangular cores, rank 10 for
+  `st₃` and a lower bound of 10 for `wt₃`. Over 𝔽₃ it excludes length 12
+  for `ss₃`, `sw₃` and `ww₃`. Lean also checks integral length-15 formulas
+  for those three products and scaled length-14 formulas for `ss₃` and `sw₃`.
+- **Arguments on paper.** Section 3.4 excludes length 12 for `ss₃` and
+  `sw₃` over every $K$. The bounds over $D$ follow by base change and
+  division by two in scaled identities. The integral witnesses for `kg₃`,
+  `st₃`, `wt₃` and `kt₄` were checked outside Lean.
+- **SAT and LRAT.** The binary lower bounds for `st₃` and `wt₃` come from
+  group G8 of [v1.9.0](../structured-matrix-products-lower-bounds/).
+  The `kt₄` bound uses the unpeeled tensor. The new archives cover 385 roots
+  across 13 targets. Eleven establish lower bounds directly or via verified
+  predecessors. Two certify conditional closure only.
+
+The [Zenodo dataset](https://doi.org/10.5281/zenodo.25730204) contains 1,399
+compressed LRAT proofs (1,236 ordinary and 163 residual) and the campaign
+journals, totaling 34.6 GiB.
 
 ## Trust boundary (Layer 1 vs. Layer 2) and local-OS threat model
 
@@ -25,9 +69,20 @@ Full compressed LRAT proof archive (`34.6 GiB`, `1,236` ordinary + `163` residua
 
 ## Contents
 
-- [`paper.pdf`](paper.pdf), [`paper.tex`](paper.tex), [`references.bib`](references.bib) — 25-page preprint.
+- [`paper.pdf`](paper.pdf), [`paper.tex`](paper.tex), [`references.bib`](references.bib) — 24-page preprint.
 - [`data/certificates-2026-12-28/`](data/certificates-2026-12-28/) — all `13` curated manifest directories (`strict_closure.json` + `SHA256SUMS.txt`), `11` upper-bound witness files (`witnesses/`), and `README.md` (zero `.lrat.zst` blobs committed in Git).
 - [`src/`](src/) — standalone Rust workspace (`Cargo.toml`, `Cargo.lock`, `frontier-orch/`), `ensure_frontier_checker.sh`, and offline manifest consistency checker `check_manifests.py`.
+
+## Building the paper
+
+From the repository root, run the following command with Tectonic (tested with 0.17.0).
+
+```bash
+(cd results/structured-matrix-products-char2-separations && tectonic paper.tex)
+```
+
+The build uses `references.bib` in the same directory. It requires no proof archives.
+Pages 1–16 contain the main text. Appendices A–D cover the Lean declarations, encoding, trusted components and reproduction commands.
 
 ## Reproduce
 
@@ -49,13 +104,23 @@ python3 results/structured-matrix-products-char2-separations/src/check_manifests
 
 ### 3. Layer 2 — Full isolated LRAT replay & `manifest_sha256` verification
 
-Download and extract the `34.6 GiB` external archive (`<PENDING_ZENODO_LRAT_DOI>`) to `$ARCHIVE_DIR` (layout `$ARCHIVE_DIR/2026-12-28__<TARGET>__certified/{run,lrat}/`), build `lrat-check-frontier` and `frontier-orch`, verify `SHA256SUMS.txt` on every link in the chain, and replay (example for `ss3_f2_r14_m1` with its full `m0 -> m1` predecessor chain):
+Download all 49 files from [Zenodo](https://doi.org/10.5281/zenodo.25730204)
+into one directory. Follow [REASSEMBLY.txt](data/REASSEMBLY.txt) to check
+the 15 parts of `kt4_f2_r13_m1` and 19 parts of `ss3_f2_r14_m1`, reconstruct
+the two TARs and verify [ZENODO_SHA256SUMS.txt](data/ZENODO_SHA256SUMS.txt).
+These checksums refer to the 14 complete TARs and the downloaded Zenodo README.
+
+Extract the TARs as described in the dataset README and set `ARCHIVE_DIR`
+to the absolute path of the extraction directory. Run the following from
+the repository root. It builds the tools, checks the three archives in
+the `ss3_f2_r14_m1` predecessor chain and replays the proofs.
 
 ```bash
+MM_ROOT="${MM_ROOT:-$(pwd)}"
+RES_DIR="$MM_ROOT/results/structured-matrix-products-char2-separations"
+FRESH_OUT="/var/tmp/verify_ss3_f2_r14_m1_fresh.json"
 (
   set -euo pipefail
-  MM_ROOT="${MM_ROOT:-$(pwd)}"
-  RES_DIR="$MM_ROOT/results/structured-matrix-products-char2-separations"
   ARCHIVE_DIR="${ARCHIVE_DIR:-/abs/path/to/external-archives}"
 
   # Build/verify strict LRAT checker (creates $MM_ROOT/work/bin automatically) and Rust verifier
@@ -68,14 +133,13 @@ Download and extract the `34.6 GiB` external archive (`<PENDING_ZENODO_LRAT_DOI>
   # Verify every archive file across the entire predecessor chain against Git-tracked SHA256SUMS.txt
   for T in ss3_f2_r12_m0 ss3_f2_r13_m1 ss3_f2_r14_m1; do
     (cd "$ARCHIVE_DIR/2026-12-28__${T}__certified" \
-      && grep -E '  (lrat|run)/' "$RES_DIR/data/certificates-2026-12-28/$T/SHA256SUMS.txt" | sha256sum -c -)
+      && grep -E '[ ]{2}(lrat|run)/' "$RES_DIR/data/certificates-2026-12-28/$T/SHA256SUMS.txt" | sha256sum -c -)
   done
 
   # Replay 100% of ordinary and residual leaves with freshly regenerated CNFs
   R12="$ARCHIVE_DIR/2026-12-28__ss3_f2_r12_m0__certified"
   R13="$ARCHIVE_DIR/2026-12-28__ss3_f2_r13_m1__certified"
   R14="$ARCHIVE_DIR/2026-12-28__ss3_f2_r14_m1__certified"
-  FRESH_OUT="/var/tmp/verify_ss3_f2_r14_m1_fresh.json"
   "$RES_DIR/src/target/release/frontier-orch" --repo-root "$MM_ROOT" verify-closure \
     --run-dir "$R14/run" --target ss3_f2_r14_m1 --lrat-dir "$R14/lrat" \
     --tmp-dir /var/tmp/verify_replay_tmp --out "$FRESH_OUT" \

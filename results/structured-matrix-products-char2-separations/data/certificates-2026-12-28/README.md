@@ -2,7 +2,7 @@
 
 This directory stores the lightweight cryptographic verification artifacts (`strict_closure.json` and `SHA256SUMS.txt`) for all **13** SAT/LRAT closure archives produced on `2026-12-28` and freshly re-verified in isolation with the hardened `frontier-orch verify-closure` verifier, together with the verified upper-bound decomposition witnesses ([witnesses/](witnesses/)) establishing exact ranks and characteristic-2 / necessary-denominator-$1/2$ ring separations.
 
-> **External Cold-Archive Hosting:** Compressed `.lrat.zst` proof bundles together with each archive's `run/` checkpoint and journals (`34.6 GiB` total across the 13 targets) are excluded from Git and hosted in external cold archival storage (see §4 below for retrieval layout and provenance). Every `.lrat.zst` proof file, `run/state.json`, `run/verified_<target>.jsonl`, `run/recube_trees_<target>.jsonl`, and `strict_closure.json` is cryptographically bound to this repository via `<target>/SHA256SUMS.txt` and `<target>/strict_closure.json` (`tree_closed: true`, `failed_leaves: 0`, `missing_leaves: 0`, `manifest_sha256`).
+> **External Cold-Archive Hosting:** Compressed `.lrat.zst` proof bundles together with each archive's `run/` checkpoint and journals (`34.6 GiB` total across the 13 targets) are available in the [Zenodo dataset](https://doi.org/10.5281/zenodo.25730204) (see §4 below for retrieval layout and provenance). Every `.lrat.zst` proof file, `run/state.json`, `run/verified_<target>.jsonl`, `run/recube_trees_<target>.jsonl`, and `strict_closure.json` is cryptographically bound to this repository via `<target>/SHA256SUMS.txt` and `<target>/strict_closure.json` (`tree_closed: true`, `failed_leaves: 0`, `missing_leaves: 0`, `manifest_sha256`).
 
 ## 1. Fresh Isolated Strict-Closure Manifests (`13/13` Tree Closed; `11/13` Lower Bounds Established)
 
@@ -57,13 +57,18 @@ Verified decomposition witnesses (from the ISSAC '26 / `flip-cpd` baseline catal
 
 ### 4.1 Archive Retrieval & Expected Layout (`34.6 GiB` Total)
 
-The 13 compressed LRAT proof bundles (`1,399` `.lrat.zst` files plus each bundle's `run/state.json`, `run/verified_<target>.jsonl`, and `run/recube_trees_<target>.jsonl`; `34.6 GiB` total: `ss3_f2_r14_m1` `19G`, `kt4_f2_r13_m1` `15G`, `ss3_f2_r13_m1` `665M`, `kt4_f2_r12_m0` `618M`, remaining 9 bundles `<100M` each) are archived externally outside Git:
+Download all 49 files from [Zenodo](https://doi.org/10.5281/zenodo.25730204).
+Follow [REASSEMBLY.txt](../REASSEMBLY.txt) to verify and join the two
+split TARs before checking [ZENODO_SHA256SUMS.txt](../ZENODO_SHA256SUMS.txt).
+The list covers the 13 target TARs, the manifests and witnesses TAR,
+and the README from Zenodo. Extract the archives into `ARCHIVE_DIR`.
 
-- **External archival deposit locator:** Zenodo / GitHub Release proof-archive deposit (`DOI: 10.5281/zenodo.<PENDING_CAMERA_READY_DEPOSIT>` — update upon camera-ready archival publication; local host reference archive root: `/home/user/MATH-ARCH/`).
-- **Required extracted directory layout under `ARCHIVE_DIR`:**
+- **Directory layout for each target**
   ```text
   $ARCHIVE_DIR/
   └── 2026-12-28__<TARGET>__certified/
+      ├── SHA256SUMS.txt
+      ├── strict_closure.json
       ├── run/
       │   ├── state.json
       │   ├── verified_<TARGET>.jsonl

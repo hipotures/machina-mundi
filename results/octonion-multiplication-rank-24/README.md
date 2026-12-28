@@ -1,6 +1,6 @@
 # Octonion multiplication has real tensor rank at most 24
 
-> **Category-A upgrade staged for v1.10.0 (tag/DOI pending):**
+> **Category-A upgrade in v1.11.0**
 > [`lean/OctonionMM/OctR24Exact.lean`](../../lean/OctonionMM/OctR24Exact.lean) upgrades the
 > v1.7.0 Category-B real Krawczyk proof below to a **fully explicit, kernel-checked Category-A
 > algebraic certificate over `ℤ[1/6]`** (`D = 24 = 2^3 · 3`, `max|U, V| = 3`, `max|D·W| = 8`,

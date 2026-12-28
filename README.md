@@ -6,24 +6,27 @@ it is proved by the Lean kernel is stated by its category (below).
 
 **Author:** Andrzej Marszałek (Independent Researcher, ORCID
 [0009-0006-6148-2965](https://orcid.org/0009-0006-6148-2965)) ·
-**License:** CC0 1.0 (public domain), except code adapted from MIT-licensed work, which keeps its MIT license ([details](results/cubic-bipartite-power-of-two-cycles/src/LICENSE)) ·
+**License:** CC0 1.0 (public domain), except for [adapted graph code](results/cubic-bipartite-power-of-two-cycles/src/LICENSE) and [third-party matrix product schemes](results/structured-matrix-products-char2-separations/data/certificates-2026-12-28/witnesses/LICENSE-MIT-flip-cpd), which retain their MIT licenses ·
 [![verify](https://github.com/hipotures/machina-mundi/actions/workflows/verify.yml/badge.svg)](https://github.com/hipotures/machina-mundi/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24588312.svg)](https://doi.org/10.5281/zenodo.24588312)
 
 ## Catalog
 
-| Problem | Result | Status | Category | Artifacts |
+Newest first. Dates refer to the GitHub release shown for each paper.
+Papers released on the same day are ordered by release time.
+
+| Problem | Result | Date and release | Category | Artifacts |
 |---|---|---|:-:|---|
-| [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [Small graphs without cycles of length a power of two](results/small-graphs-power-of-two-cycles/) | preprint, v1.0.0 | A | [PDF](results/small-graphs-power-of-two-cycles/paper.pdf) · [TeX](results/small-graphs-power-of-two-cycles/paper.tex) · [Lean](lean/ErdosGyarfas) · [Python](results/small-graphs-power-of-two-cycles/verify.py) · [Data](results/small-graphs-power-of-two-cycles/data) |
-| [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [Cubic bipartite graphs on at most 88 vertices have a cycle of length 4, 8 or 16](results/cubic-bipartite-power-of-two-cycles/) | preprint, v1.2.0 | B | [PDF](results/cubic-bipartite-power-of-two-cycles/paper.pdf) · [TeX](results/cubic-bipartite-power-of-two-cycles/paper.tex) · [Lean](lean/ErdosGyarfas/CubicBipartite.lean) · [C++](results/cubic-bipartite-power-of-two-cycles/src) · [Python](results/cubic-bipartite-power-of-two-cycles/independent_check.py) · [Data](results/cubic-bipartite-power-of-two-cycles/data) |
-| [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [Cycles of length 4, 8, 16 and 32 in censuses of cubic graphs](results/cubic-census-power-of-two-cycles/) | preprint, v1.2.0 | C | [PDF](results/cubic-census-power-of-two-cycles/paper.pdf) · [TeX](results/cubic-census-power-of-two-cycles/paper.tex) · [C++](results/cubic-census-power-of-two-cycles/src) · [Python](results/cubic-census-power-of-two-cycles/check_witnesses.py) · [Data](results/cubic-census-power-of-two-cycles/data) |
-| [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [The smallest Tutte–Coxeter lifts without cycles of length 32](results/tutte-coxeter-lifts-without-32-cycles/) | preprint, v1.2.0 | B | [PDF](results/tutte-coxeter-lifts-without-32-cycles/paper.pdf) · [TeX](results/tutte-coxeter-lifts-without-32-cycles/paper.tex) · [Lean](lean/ErdosGyarfas/TutteCoxeter.lean) · [Python](results/tutte-coxeter-lifts-without-32-cycles/encode.py) · [Data](results/tutte-coxeter-lifts-without-32-cycles/data) |
-| [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured 6×6 matrix products, with Lean certificates](results/structured-matrix-products-n6/) | preprint, v1.3.0 | A (upper bounds) | [PDF](results/structured-matrix-products-n6/paper.pdf) · [TeX](results/structured-matrix-products-n6/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n6/src) · [Data](results/structured-matrix-products-n6/data) |
-| [Octonion multiplication](#octonion-multiplication) | [An explicit rank-25 algorithm for octonion multiplication, with a Lean certificate](results/octonion-multiplication-rank-25/) | preprint, v1.5.1 | A | [PDF](results/octonion-multiplication-rank-25/paper.pdf) · [TeX](results/octonion-multiplication-rank-25/paper.tex) · [Lean](lean/OctonionMM) · [Rust/CUDA](results/octonion-multiplication-rank-25/src) · [Data](results/octonion-multiplication-rank-25/data) |
-| [Octonion multiplication](#octonion-multiplication) | [Octonion multiplication has real tensor rank at most 24](results/octonion-multiplication-rank-24/) | preprint, v1.7.0 (Category-A `ℤ[1/6]` upgrade staged for v1.10.0) | A / B | [PDF](results/octonion-multiplication-rank-24/paper.pdf) · [TeX](results/octonion-multiplication-rank-24/paper.tex) · [Lean (A: `ℤ[1/6]`)](lean/OctonionMM/OctR24Exact.lean) · [Lean (B: `ℝ`)](lean/OctonionMM/OctR24.lean) · [Rust](results/octonion-multiplication-rank-24/src) · [Python](results/octonion-multiplication-rank-24/verify.py) · [Data](results/octonion-multiplication-rank-24/data) |
-| [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured matrix products of sizes 4 to 10, with Lean certificates](results/structured-matrix-products-n4-10/) | preprint, v1.8.0 | A (Table 1) | [PDF](results/structured-matrix-products-n4-10/paper.pdf) · [TeX](results/structured-matrix-products-n4-10/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n4-10/src) · [Python](results/structured-matrix-products-n4-10/verify.py) · [Data](results/structured-matrix-products-n4-10/data) |
-| [Structured matrix multiplication](#structured-matrix-multiplication) | [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/) | preprint, v1.9.0 | B | [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) · [TeX](results/structured-matrix-products-lower-bounds/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Python](results/structured-matrix-products-lower-bounds/src/verify_proof_bundle.py) · [Data](results/structured-matrix-products-lower-bounds/data) · [Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754) |
-| [Structured matrix multiplication](#structured-matrix-multiplication) | [Certified tensor rank lower bounds, exact ranks, and field separations for small structured matrix products](results/structured-matrix-products-char2-separations/) | preprint, staged for v1.11.0 (DOI pending tag cut) | B | [PDF](results/structured-matrix-products-char2-separations/paper.pdf) · [TeX](results/structured-matrix-products-char2-separations/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Rust](results/structured-matrix-products-char2-separations/src) · [Data](results/structured-matrix-products-char2-separations/data) |
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor rank of structured matrix products with and without division by two](results/structured-matrix-products-char2-separations/) | **28 Dec 2026**<br>[v1.11.0](https://github.com/hipotures/machina-mundi/releases/tag/v1.11.0) | B | [PDF](results/structured-matrix-products-char2-separations/paper.pdf) · [TeX](results/structured-matrix-products-char2-separations/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Rust](results/structured-matrix-products-char2-separations/src) · [Data](results/structured-matrix-products-char2-separations/data) · [LRAT dataset](https://doi.org/10.5281/zenodo.25730204) |
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/) | **7 Dec 2026**<br>v1.9.0 | B | [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) · [TeX](results/structured-matrix-products-lower-bounds/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Python](results/structured-matrix-products-lower-bounds/src/verify_proof_bundle.py) · [Data](results/structured-matrix-products-lower-bounds/data) · [Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754) |
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured matrix products of sizes 4 to 10, with Lean certificates](results/structured-matrix-products-n4-10/) | **2 Dec 2026**<br>v1.8.0 | A (Table 1) | [PDF](results/structured-matrix-products-n4-10/paper.pdf) · [TeX](results/structured-matrix-products-n4-10/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n4-10/src) · [Python](results/structured-matrix-products-n4-10/verify.py) · [Data](results/structured-matrix-products-n4-10/data) |
+| [Octonion multiplication](#octonion-multiplication) | [Octonion multiplication has real tensor rank at most 24](results/octonion-multiplication-rank-24/) | **2 Dec 2026**<br>v1.7.0 · Category A upgrade over `ℤ[1/6]` in v1.11.0 | A / B | [PDF](results/octonion-multiplication-rank-24/paper.pdf) · [TeX](results/octonion-multiplication-rank-24/paper.tex) · [Lean (A: `ℤ[1/6]`)](lean/OctonionMM/OctR24Exact.lean) · [Lean (B: `ℝ`)](lean/OctonionMM/OctR24.lean) · [Rust](results/octonion-multiplication-rank-24/src) · [Python](results/octonion-multiplication-rank-24/verify.py) · [Data](results/octonion-multiplication-rank-24/data) |
+| [Octonion multiplication](#octonion-multiplication) | [An explicit rank-25 algorithm for octonion multiplication, with a Lean certificate](results/octonion-multiplication-rank-25/) | **30 Nov 2026**<br>v1.5.1 | A | [PDF](results/octonion-multiplication-rank-25/paper.pdf) · [TeX](results/octonion-multiplication-rank-25/paper.tex) · [Lean](lean/OctonionMM) · [Rust/CUDA](results/octonion-multiplication-rank-25/src) · [Data](results/octonion-multiplication-rank-25/data) |
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured 6×6 matrix products, with Lean certificates](results/structured-matrix-products-n6/) | **29 Nov 2026**<br>v1.3.0 | A (upper bounds) | [PDF](results/structured-matrix-products-n6/paper.pdf) · [TeX](results/structured-matrix-products-n6/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n6/src) · [Data](results/structured-matrix-products-n6/data) |
+| [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [Cubic bipartite graphs on at most 88 vertices have a cycle of length 4, 8 or 16](results/cubic-bipartite-power-of-two-cycles/) | **28 Nov 2026**<br>v1.2.0 | B | [PDF](results/cubic-bipartite-power-of-two-cycles/paper.pdf) · [TeX](results/cubic-bipartite-power-of-two-cycles/paper.tex) · [Lean](lean/ErdosGyarfas/CubicBipartite.lean) · [C++](results/cubic-bipartite-power-of-two-cycles/src) · [Python](results/cubic-bipartite-power-of-two-cycles/independent_check.py) · [Data](results/cubic-bipartite-power-of-two-cycles/data) |
+| [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [Cycles of length 4, 8, 16 and 32 in censuses of cubic graphs](results/cubic-census-power-of-two-cycles/) | **28 Nov 2026**<br>v1.2.0 | C | [PDF](results/cubic-census-power-of-two-cycles/paper.pdf) · [TeX](results/cubic-census-power-of-two-cycles/paper.tex) · [C++](results/cubic-census-power-of-two-cycles/src) · [Python](results/cubic-census-power-of-two-cycles/check_witnesses.py) · [Data](results/cubic-census-power-of-two-cycles/data) |
+| [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [The smallest Tutte–Coxeter lifts without cycles of length 32](results/tutte-coxeter-lifts-without-32-cycles/) | **28 Nov 2026**<br>v1.2.0 | B | [PDF](results/tutte-coxeter-lifts-without-32-cycles/paper.pdf) · [TeX](results/tutte-coxeter-lifts-without-32-cycles/paper.tex) · [Lean](lean/ErdosGyarfas/TutteCoxeter.lean) · [Python](results/tutte-coxeter-lifts-without-32-cycles/encode.py) · [Data](results/tutte-coxeter-lifts-without-32-cycles/data) |
+| [Erdős–Gyárfás](#erdősgyárfás-conjecture) | [Small graphs without cycles of length a power of two](results/small-graphs-power-of-two-cycles/) | **27 Nov 2026**<br>v1.0.0 | A | [PDF](results/small-graphs-power-of-two-cycles/paper.pdf) · [TeX](results/small-graphs-power-of-two-cycles/paper.tex) · [Lean](lean/ErdosGyarfas) · [Python](results/small-graphs-power-of-two-cycles/verify.py) · [Data](results/small-graphs-power-of-two-cycles/data) |
 
 **Figures.** Interactive figures for these results are at
 [hipotures.github.io/machina-visualis](https://hipotures.github.io/machina-visualis/)
@@ -43,179 +46,75 @@ own Lean library under `lean/`. New problems are added the same way.
 
 ## Papers
 
+Newest first · [Back to the catalog](#catalog)
+
 <table>
 <tr>
-<td width="42%" valign="top"><a href="results/small-graphs-power-of-two-cycles/paper.pdf"><img src="assets/small-graphs-power-of-two-cycles/page1.png" alt="First page of the paper"></a></td>
+<td width="42%" valign="top"><a href="results/structured-matrix-products-char2-separations/paper.pdf"><img src="assets/structured-matrix-products-char2-separations/page1.png" alt="First page of the paper"></a></td>
 <td valign="top">
 
-### [Small graphs without cycles of length a power of two](results/small-graphs-power-of-two-cycles/paper.pdf)
+### [Tensor rank of structured matrix products with and without division by two](results/structured-matrix-products-char2-separations/paper.pdf)
 
-Erdős–Gyárfás conjecture · category A · 9 pages ·
-[v1.0.0, doi:10.5281/zenodo.24588313](https://doi.org/10.5281/zenodo.24588313)
+**28 Dec 2026** · Structured matrix multiplication · category B · 24 pages ·
+[v1.11.0](https://github.com/hipotures/machina-mundi/releases/tag/v1.11.0)
 
-A new eight-vertex gadget gives graphs of minimum degree 3 on **73** vertices
-without cycles of length 4, 8, 16, and on **345** vertices without cycles of
-length 4, 8, 16, 32 (the best cubic graphs have 78 and 370). A source-packing
-theorem applied to Poláček's 702-vertex cubic graph of girth 16 gives a cubic
-graph on **10,498** vertices without cycles of length 4, 8, 16, 32, 64.
+Computing three cross products with a common vector (`kg₃`) takes
+**14 bilinear multiplications** over ℤ[1/2] and every field of characteristic
+different from two. It takes **15** over ℤ and 𝔽₂. Every optimal rational
+formula therefore uses a coefficient with an even denominator in lowest
+terms (Corollary 2.2).
 
-Every statement, including the girth of the 702-vertex graph, is a theorem of
-the Lean kernel; `#print axioms` shows only `propext`, `Classical.choice`,
-`Quot.sound`.
+Table 1 compares seven products. For `ss₃` and `sw₃`, the rank drops from
+15 over ℤ to either 13 or 14 over ℤ[1/2]. For the upper triangle of a
+product of two symmetric matrices (`st₃`), it drops from 11 to 10.
 
-[PDF](results/small-graphs-power-of-two-cycles/paper.pdf) ·
-[TeX](results/small-graphs-power-of-two-cycles/paper.tex) ·
-[Lean](lean/ErdosGyarfas) ·
-[checker](results/small-graphs-power-of-two-cycles/verify.py) ·
-[data](results/small-graphs-power-of-two-cycles/data) ·
-[certificates](results/small-graphs-power-of-two-cycles/certificates)
+Section 1.3 distinguishes the Lean proofs, the arguments on paper and the
+binary lower bounds certified by SAT refutations. The new archives cover
+385 roots with 1,236 ordinary and 163 residual LRAT proofs (34.6 GiB).
+The Rust verifier uses an external C checker and `zstd`.
+
+[PDF](results/structured-matrix-products-char2-separations/paper.pdf) ·
+[TeX](results/structured-matrix-products-char2-separations/paper.tex) ·
+[how it is checked](results/structured-matrix-products-char2-separations/README.md) ·
+[Lean](lean/StructuredMM/LowerBounds) ·
+[Rust](results/structured-matrix-products-char2-separations/src) ·
+[data](results/structured-matrix-products-char2-separations/data) ·
+[LRAT dataset on Zenodo](https://doi.org/10.5281/zenodo.25730204)
 
 </td>
 </tr>
 <tr>
-<td width="42%" valign="top"><a href="results/cubic-bipartite-power-of-two-cycles/paper.pdf"><img src="assets/cubic-bipartite-power-of-two-cycles/page1.png" alt="First page of the paper"></a></td>
+<td width="42%" valign="top"><a href="results/structured-matrix-products-lower-bounds/paper.pdf"><img src="assets/structured-matrix-products-lower-bounds/page1.png" alt="First page of the paper"></a></td>
 <td valign="top">
 
-### [Every cubic bipartite graph on at most 88 vertices has a cycle of length 4, 8 or 16](results/cubic-bipartite-power-of-two-cycles/paper.pdf)
+### [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/paper.pdf)
 
-Erdős–Gyárfás conjecture · category B · 8 pages ·
-[v1.2.0, doi:10.5281/zenodo.24624865](https://doi.org/10.5281/zenodo.24624865)
+**7 Dec 2026** · Structured matrix multiplication · category B · 15 pages ·
+[v1.9.0, doi:10.5281/zenodo.24919568](https://doi.org/10.5281/zenodo.24919568)
 
-A cubic bipartite counterexample needs at least **90** vertices (previously 60
-and 70). Graphs with a 6-cycle go through Tranquilli's triangle-rooted search
-at a larger cap; graphs of girth at least 10 go through a new search from a
-forced 15-block root, which also shows that every cubic bipartite graph of
-girth ≥ 10 on at most 88 vertices has a 16-cycle.
+Machine-checked tensor rank lower bounds across all 19 structured matrix
+multiplication families of Khoruzhii–Gelß–Pokutta at **n = 2, 3, 4**: all
+**19/19** families closed over ℤ and ℚ at n = 2, **13/19** over ℤ (**9/19**
+over ℚ) at n = 3, and **2/19** closed at n = 4 (`uu₄` = `ut₄` = **19**) with
+SAT/LRAT certifying R_{F₂}(`kt₄`) ≥ **12**. We certify strict characteristic-2
+separations (necessary denominator 1/2) on `ss₂`/`sw₂`/`ww₂` (**6** > **5**),
+`uk₃` (**11** > **10**), and `st₃` (**11** > **10**), plus the all-fields
+dichotomy R_K(`kk₃`) = **8** (char 2) vs. **9** (char ≠ 2).
 
-About 8·10¹⁰ candidate blocks at the largest cap; every rejection carries a witness cycle checked
-separately. The counters match Tranquilli's original program and an
-independent Python implementation; the case split and witness soundness are
-proved in Lean.
+In core Lean 4.36.0 without Mathlib (120 audited theorems, zero
+`native_decide`), the kernel proves zero-garbage corner peeling, F₂ CNF/cube
+soundness, all 19 n = 2 lower bounds, and exact char ≠ 2 closures (`kt₃` = 6,
+`kk₃` = 9, `uk₃` = 10, `kg₃` = 14). The remaining bounds are backed by 46
+serialized algebraic certificates and a 27.14 GB `lrat-check`-verified LRAT
+archive on Zenodo (1,747 proofs, 444,069,562 conflicts).
 
-[PDF](results/cubic-bipartite-power-of-two-cycles/paper.pdf) ·
-[TeX](results/cubic-bipartite-power-of-two-cycles/paper.tex) ·
-[how it is checked](results/cubic-bipartite-power-of-two-cycles/README.md) ·
-[Lean](lean/ErdosGyarfas/CubicBipartite.lean) ·
-[C++](results/cubic-bipartite-power-of-two-cycles/src) ·
-[data](results/cubic-bipartite-power-of-two-cycles/data)
-
-</td>
-</tr>
-<tr>
-<td width="42%" valign="top"><a href="results/cubic-census-power-of-two-cycles/paper.pdf"><img src="assets/cubic-census-power-of-two-cycles/page1.png" alt="First page of the paper"></a></td>
-<td valign="top">
-
-### [Cycles of length 4, 8, 16 and 32 in censuses of cubic graphs](results/cubic-census-power-of-two-cycles/paper.pdf)
-
-Erdős–Gyárfás conjecture · category C · 6 pages ·
-[v1.2.0, doi:10.5281/zenodo.24624865](https://doi.org/10.5281/zenodo.24624865)
-
-All **1,436,474** connected cubic graphs of girth ≥ 9 on 58–64 vertices have a
-16-cycle. Every graph in the census of cubic vertex-transitive graphs up to
-1280 vertices (**111,360** graphs) and in Conder's list of cubic symmetric
-graphs up to 10,000 vertices (**3,815** graphs) has a cycle of length 4, 8, 16
-or 32.
-
-A 32-cycle is needed by 100 vertex-transitive graphs (smallest: 180 vertices)
-and by 689 symmetric graphs (smallest: C1050.1). Among symmetric graphs this
-share grows from 1% below 1280 vertices to 25% near 10,000. Every cycle is
-checked by a separate program that reads the census files itself.
-
-[PDF](results/cubic-census-power-of-two-cycles/paper.pdf) ·
-[TeX](results/cubic-census-power-of-two-cycles/paper.tex) ·
-[how it is checked](results/cubic-census-power-of-two-cycles/README.md) ·
-[C++](results/cubic-census-power-of-two-cycles/src) ·
-[data](results/cubic-census-power-of-two-cycles/data)
-
-</td>
-</tr>
-<tr>
-<td width="42%" valign="top"><a href="results/tutte-coxeter-lifts-without-32-cycles/paper.pdf"><img src="assets/tutte-coxeter-lifts-without-32-cycles/page1.png" alt="First page of the paper"></a></td>
-<td valign="top">
-
-### [The smallest Tutte–Coxeter lifts without cycles of length 32](results/tutte-coxeter-lifts-without-32-cycles/paper.pdf)
-
-Erdős–Gyárfás conjecture · category B · 6 pages ·
-[v1.2.0, doi:10.5281/zenodo.24624865](https://doi.org/10.5281/zenodo.24624865)
-
-The graphs behind f_δ≥3(5) ≤ 345 and f_cubic(5) ≤ 370 replace each vertex of
-the Tutte–Coxeter graph by a small gadget. Among all **18³⁰** such lifts with
-the gadgets H7, H8\*, H15, none without a 32-cycle has fewer than **345**
-vertices, and none of the cubic ones fewer than **370**: both constructions are
-optimal in their family.
-
-A double-counting identity over the 90 eight-cycles (proved in Lean) leaves
-three cases; CaDiCaL refutes them in 58 formulas, and drat-trim checks every
-proof. An independent test suite compares the encoding with 300 lifts built as
-graphs.
-
-[PDF](results/tutte-coxeter-lifts-without-32-cycles/paper.pdf) ·
-[TeX](results/tutte-coxeter-lifts-without-32-cycles/paper.tex) ·
-[how it is checked](results/tutte-coxeter-lifts-without-32-cycles/README.md) ·
-[Python](results/tutte-coxeter-lifts-without-32-cycles) ·
-[results](results/tutte-coxeter-lifts-without-32-cycles/data/results.json)
-
-</td>
-</tr>
-<tr>
-<td width="42%" valign="top"><a href="results/structured-matrix-products-n6/paper.pdf"><img src="assets/structured-matrix-products-n6/page1.png" alt="First page of the paper"></a></td>
-<td valign="top">
-
-### [Bilinear algorithms for structured 6×6 matrix products, with Lean certificates](results/structured-matrix-products-n6/paper.pdf)
-
-Structured matrix multiplication · category A (upper bounds) · 5 pages ·
-[v1.3.0, doi:10.5281/zenodo.24662710](https://doi.org/10.5281/zenodo.24662710)
-
-The product of two symmetric 6×6 matrices (upper triangle of the result) needs
-at most **56 = C(8,3)** multiplications, continuing the published values
-4, 10, 20, 35 = C(n+2,3) for n = 2…5. Five more bounds: **49** (U Vᵀ, U, V upper
-triangular), **50** (upper triangular algebra), **57** (skew-symmetric),
-**68** (wt6) and **41** for integer wt5 (previously 44). The published catalog
-stops at n = 5.
-
-The schemes were found by flip-graph search on a GPU over F₂, F₃ and
-{−1, 0, 1} and lifted to ℤ or ℚ. Each is a theorem of the Lean kernel, checked
-entry by entry against a tensor defined from the matrix definition alone.
-Koszul–Young flattenings give lower bounds 26–36 (not formalized).
-
-[PDF](results/structured-matrix-products-n6/paper.pdf) ·
-[TeX](results/structured-matrix-products-n6/paper.tex) ·
-[how it is checked](results/structured-matrix-products-n6/README.md) ·
-[Lean](lean/StructuredMM) ·
-[Rust/CUDA](results/structured-matrix-products-n6/src) ·
-[data](results/structured-matrix-products-n6/data)
-
-</td>
-</tr>
-<tr>
-<td width="42%" valign="top"><a href="results/octonion-multiplication-rank-25/paper.pdf"><img src="assets/octonion-multiplication-rank-25/page1.png" alt="First page of the paper"></a></td>
-<td valign="top">
-
-### [An explicit rank-25 algorithm for octonion multiplication, with a Lean certificate](results/octonion-multiplication-rank-25/paper.pdf)
-
-Octonion multiplication · category A · 6 pages ·
-[v1.5.1, doi:10.5281/zenodo.24688614](https://doi.org/10.5281/zenodo.24688614)
-
-The product of two octonions needs at most **25** real multiplications with an
-explicit algorithm whose coefficients are 0, ±½, ±1, ±2; it is exact over
-ℤ[1/2], so it works over ℝ, ℂ and every commutative ring in which 2 is
-invertible. Jain (2026) proved 18 ≤ R(T_O) ≤ 25 over ℝ, but the rank-25
-decomposition there is known only to exist near a numerical one; the best
-explicit algorithm used 30. Also: **30** with coefficients 0, ±1 over every
-commutative ring, and **21** over F₃. Version 1.5.0 adds a section showing
-that the octonions split over ℚ_ℓ for every prime ℓ, so ℓ-adic lifting cannot
-tell them from the split octonions; only the real place can.
-
-The schemes were found by flip-graph search on a GPU over {−1, 0, 1} and F₃
-with 3-adic Hensel lifting. Each bound is a theorem of the Lean kernel, with
-the octonion product defined by Cayley–Dickson doubling.
-
-[PDF](results/octonion-multiplication-rank-25/paper.pdf) ·
-[TeX](results/octonion-multiplication-rank-25/paper.tex) ·
-[how it is checked](results/octonion-multiplication-rank-25/README.md) ·
-[Lean](lean/OctonionMM) ·
-[Rust/CUDA](results/octonion-multiplication-rank-25/src) ·
-[data](results/octonion-multiplication-rank-25/data)
+[PDF](results/structured-matrix-products-lower-bounds/paper.pdf) ·
+[TeX](results/structured-matrix-products-lower-bounds/paper.tex) ·
+[how it is checked](results/structured-matrix-products-lower-bounds/README.md) ·
+[Lean](lean/StructuredMM/LowerBounds) ·
+[Python](results/structured-matrix-products-lower-bounds/src) ·
+[data](results/structured-matrix-products-lower-bounds/data) ·
+[Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754)
 
 </td>
 </tr>
@@ -225,7 +124,7 @@ the octonion product defined by Cayley–Dickson doubling.
 
 ### [Bilinear algorithms for structured matrix products of sizes 4 to 10, with Lean certificates](results/structured-matrix-products-n4-10/paper.pdf)
 
-Structured matrix multiplication · category A (Table 1) · 9 pages ·
+**2 Dec 2026** · Structured matrix multiplication · category A (Table 1) · 9 pages ·
 [v1.8.0, doi:10.5281/zenodo.24760753](https://doi.org/10.5281/zenodo.24760753)
 (replaces [v1.6.0, doi:10.5281/zenodo.24688884](https://doi.org/10.5281/zenodo.24688884))
 
@@ -259,7 +158,7 @@ exact programs (Rust and dependency-free Python).
 
 ### [Octonion multiplication has real tensor rank at most 24](results/octonion-multiplication-rank-24/paper.pdf)
 
-Octonion multiplication · category B · 11 pages ·
+**2 Dec 2026** · Octonion multiplication · category B · 11 pages ·
 [v1.7.0, doi:10.5281/zenodo.24750948](https://doi.org/10.5281/zenodo.24750948)
 
 The product of two octonions needs at most **24** real multiplications, one
@@ -278,7 +177,7 @@ commutative ring and evaluates the certificate inequalities exactly, in
 checker repeats every step and checks that the Lean module holds this
 certificate.
 
-**Category-A upgrade staged for v1.10.0 (DOI pending tag cut):**
+**Category-A upgrade in v1.11.0**
 [`OctR24Exact.lean`](lean/OctonionMM/OctR24Exact.lean) strengthens the v1.7.0
 Category-B bound to a fully explicit, kernel-checked **Category-A** algebraic
 rank-24 decomposition over **ℤ[1/6]** (`D = 24`, `max|U, V| = 3`, `max|D·W| = 8`,
@@ -301,75 +200,177 @@ reproducibility.
 </td>
 </tr>
 <tr>
-<td width="42%" valign="top"><a href="results/structured-matrix-products-lower-bounds/paper.pdf"><img src="assets/structured-matrix-products-lower-bounds/page1.png" alt="First page of the paper"></a></td>
+<td width="42%" valign="top"><a href="results/octonion-multiplication-rank-25/paper.pdf"><img src="assets/octonion-multiplication-rank-25/page1.png" alt="First page of the paper"></a></td>
 <td valign="top">
 
-### [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/paper.pdf)
+### [An explicit rank-25 algorithm for octonion multiplication, with a Lean certificate](results/octonion-multiplication-rank-25/paper.pdf)
 
-Structured matrix multiplication · category B · 15 pages ·
-[v1.9.0, doi:10.5281/zenodo.24919568](https://doi.org/10.5281/zenodo.24919568)
+**30 Nov 2026** · Octonion multiplication · category A · 6 pages ·
+[v1.5.1, doi:10.5281/zenodo.24688614](https://doi.org/10.5281/zenodo.24688614)
 
-Machine-checked tensor rank lower bounds across all 19 structured matrix
-multiplication families of Khoruzhii–Gelß–Pokutta at **n = 2, 3, 4**: all
-**19/19** families closed over ℤ and ℚ at n = 2, **13/19** over ℤ (**9/19**
-over ℚ) at n = 3, and **2/19** closed at n = 4 (`uu₄` = `ut₄` = **19**) with
-SAT/LRAT certifying R_{F₂}(`kt₄`) ≥ **12**. We certify strict characteristic-2
-separations (necessary denominator 1/2) on `ss₂`/`sw₂`/`ww₂` (**6** > **5**),
-`uk₃` (**11** > **10**), and `st₃` (**11** > **10**), plus the all-fields
-dichotomy R_K(`kk₃`) = **8** (char 2) vs. **9** (char ≠ 2).
+The product of two octonions needs at most **25** real multiplications with an
+explicit algorithm whose coefficients are 0, ±½, ±1, ±2; it is exact over
+ℤ[1/2], so it works over ℝ, ℂ and every commutative ring in which 2 is
+invertible. Jain (2026) proved 18 ≤ R(T_O) ≤ 25 over ℝ, but the rank-25
+decomposition there is known only to exist near a numerical one; the best
+explicit algorithm used 30. Also: **30** with coefficients 0, ±1 over every
+commutative ring, and **21** over F₃. Version 1.5.0 adds a section showing
+that the octonions split over ℚ_ℓ for every prime ℓ, so ℓ-adic lifting cannot
+tell them from the split octonions; only the real place can.
 
-In core Lean 4.36.0 without Mathlib (120 audited theorems, zero
-`native_decide`), the kernel proves zero-garbage corner peeling, F₂ CNF/cube
-soundness, all 19 n = 2 lower bounds, and exact char ≠ 2 closures (`kt₃` = 6,
-`kk₃` = 9, `uk₃` = 10, `kg₃` = 14). The remaining bounds are backed by 46
-serialized algebraic certificates and a 27.14 GB `lrat-check`-verified LRAT
-archive on Zenodo (1,747 proofs, 444,069,562 conflicts).
+The schemes were found by flip-graph search on a GPU over {−1, 0, 1} and F₃
+with 3-adic Hensel lifting. Each bound is a theorem of the Lean kernel, with
+the octonion product defined by Cayley–Dickson doubling.
 
-[PDF](results/structured-matrix-products-lower-bounds/paper.pdf) ·
-[TeX](results/structured-matrix-products-lower-bounds/paper.tex) ·
-[how it is checked](results/structured-matrix-products-lower-bounds/README.md) ·
-[Lean](lean/StructuredMM/LowerBounds) ·
-[Python](results/structured-matrix-products-lower-bounds/src) ·
-[data](results/structured-matrix-products-lower-bounds/data) ·
-[Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754)
+[PDF](results/octonion-multiplication-rank-25/paper.pdf) ·
+[TeX](results/octonion-multiplication-rank-25/paper.tex) ·
+[how it is checked](results/octonion-multiplication-rank-25/README.md) ·
+[Lean](lean/OctonionMM) ·
+[Rust/CUDA](results/octonion-multiplication-rank-25/src) ·
+[data](results/octonion-multiplication-rank-25/data)
 
 </td>
 </tr>
 <tr>
-<td width="42%" valign="top"><a href="results/structured-matrix-products-char2-separations/paper.pdf"><img src="assets/structured-matrix-products-char2-separations/page1.png" alt="First page of the paper"></a></td>
+<td width="42%" valign="top"><a href="results/structured-matrix-products-n6/paper.pdf"><img src="assets/structured-matrix-products-n6/page1.png" alt="First page of the paper"></a></td>
 <td valign="top">
 
-### [Certified tensor rank lower bounds, exact ranks, and field separations for small structured matrix products](results/structured-matrix-products-char2-separations/paper.pdf)
+### [Bilinear algorithms for structured 6×6 matrix products, with Lean certificates](results/structured-matrix-products-n6/paper.pdf)
 
-Structured matrix multiplication · category B · 25 pages ·
-preprint, staged for v1.11.0 (DOI pending tag cut)
+**29 Nov 2026** · Structured matrix multiplication · category A (upper bounds) · 5 pages ·
+[v1.3.0, doi:10.5281/zenodo.24662710](https://doi.org/10.5281/zenodo.24662710)
 
-Resolves seven headline structured matrix multiplication frontiers at **n = 3, 4**.
-We certify the exact characteristic-2 and ring separation R_{F₂}(`kg₃`) = R_ℤ(`kg₃`) = **15** >
-**14** = R_{ℤ[1/2]}(`kg₃`) = R_K(`kg₃`) (every field of char ≠ 2), strict
-necessary-1/2 separations R_{ℤ[1/2]}(`ss₃`), R_{ℤ[1/2]}(`sw₃`) ≤ **14** <
-**15** = R_ℤ = R_{F₂} together with R_{F₂}(`ww₃`) = R_ℤ(`ww₃`) = **15**,
-SAT-free odd-characteristic bounds R_K(`st₃`) = **10**, R_K(`wt₃`) ≥ **10**
-(char ≠ 2) and R_{F₃}(`ss₃`, `sw₃`, `ww₃`) ≥ **13** (plus a classical paper
-proof of R_K(`ss₃`, `sw₃`) ≥ **13** for all char ≠ 2), and the depth-0
-zero-peeling bound R_{F₂}(`kt₄`) ≥ **14**.
+The product of two symmetric 6×6 matrices (upper triangle of the result) needs
+at most **56 = C(8,3)** multiplications, continuing the published values
+4, 10, 20, 35 = C(n+2,3) for n = 2…5. Five more bounds: **49** (U Vᵀ, U, V upper
+triangular), **50** (upper triangular algebra), **57** (skew-symmetric),
+**68** (wt6) and **41** for integer wt5 (previously 44). The published catalog
+stops at n = 5.
 
-Core Lean 4.36.0 without Mathlib (75 publication theorems in `AxiomAudit.lean`,
-all covered within the 264 audited theorems in `lean/Audit.lean`, zero
-`native_decide`) proves `kg₃` = 14, `st₃` = 10, `wt₃` ≥ 10,
-R_{F₃}(`ss₃`, `sw₃`, `ww₃`) ≥ 13, formalized scaled-2T and integral witnesses,
-and Sylvester contraction / stabilizer soundness. The F₂ lower bounds are
-certified by a zero-Python Rust strict verifier (`frontier-orch`) with pinned
-external C `lrat-check-frontier` and `zstd` binaries replaying 1,236 ordinary +
-163 residual = 1,399 LRAT proofs across 385 roots in 13 archives (34.6 GiB
-external bundle) through acyclic `m0 → m1` grounding chains.
+The schemes were found by flip-graph search on a GPU over F₂, F₃ and
+{−1, 0, 1} and lifted to ℤ or ℚ. Each is a theorem of the Lean kernel, checked
+entry by entry against a tensor defined from the matrix definition alone.
+Koszul–Young flattenings give lower bounds 26–36 (not formalized).
 
-[PDF](results/structured-matrix-products-char2-separations/paper.pdf) ·
-[TeX](results/structured-matrix-products-char2-separations/paper.tex) ·
-[how it is checked](results/structured-matrix-products-char2-separations/README.md) ·
-[Lean](lean/StructuredMM/LowerBounds) ·
-[Rust](results/structured-matrix-products-char2-separations/src) ·
-[data](results/structured-matrix-products-char2-separations/data)
+[PDF](results/structured-matrix-products-n6/paper.pdf) ·
+[TeX](results/structured-matrix-products-n6/paper.tex) ·
+[how it is checked](results/structured-matrix-products-n6/README.md) ·
+[Lean](lean/StructuredMM) ·
+[Rust/CUDA](results/structured-matrix-products-n6/src) ·
+[data](results/structured-matrix-products-n6/data)
+
+</td>
+</tr>
+<tr>
+<td width="42%" valign="top"><a href="results/cubic-bipartite-power-of-two-cycles/paper.pdf"><img src="assets/cubic-bipartite-power-of-two-cycles/page1.png" alt="First page of the paper"></a></td>
+<td valign="top">
+
+### [Every cubic bipartite graph on at most 88 vertices has a cycle of length 4, 8 or 16](results/cubic-bipartite-power-of-two-cycles/paper.pdf)
+
+**28 Nov 2026** · Erdős–Gyárfás conjecture · category B · 8 pages ·
+[v1.2.0, doi:10.5281/zenodo.24624865](https://doi.org/10.5281/zenodo.24624865)
+
+A cubic bipartite counterexample needs at least **90** vertices (previously 60
+and 70). Graphs with a 6-cycle go through Tranquilli's triangle-rooted search
+at a larger cap; graphs of girth at least 10 go through a new search from a
+forced 15-block root, which also shows that every cubic bipartite graph of
+girth ≥ 10 on at most 88 vertices has a 16-cycle.
+
+About 8·10¹⁰ candidate blocks at the largest cap; every rejection carries a witness cycle checked
+separately. The counters match Tranquilli's original program and an
+independent Python implementation; the case split and witness soundness are
+proved in Lean.
+
+[PDF](results/cubic-bipartite-power-of-two-cycles/paper.pdf) ·
+[TeX](results/cubic-bipartite-power-of-two-cycles/paper.tex) ·
+[how it is checked](results/cubic-bipartite-power-of-two-cycles/README.md) ·
+[Lean](lean/ErdosGyarfas/CubicBipartite.lean) ·
+[C++](results/cubic-bipartite-power-of-two-cycles/src) ·
+[data](results/cubic-bipartite-power-of-two-cycles/data)
+
+</td>
+</tr>
+<tr>
+<td width="42%" valign="top"><a href="results/cubic-census-power-of-two-cycles/paper.pdf"><img src="assets/cubic-census-power-of-two-cycles/page1.png" alt="First page of the paper"></a></td>
+<td valign="top">
+
+### [Cycles of length 4, 8, 16 and 32 in censuses of cubic graphs](results/cubic-census-power-of-two-cycles/paper.pdf)
+
+**28 Nov 2026** · Erdős–Gyárfás conjecture · category C · 6 pages ·
+[v1.2.0, doi:10.5281/zenodo.24624865](https://doi.org/10.5281/zenodo.24624865)
+
+All **1,436,474** connected cubic graphs of girth ≥ 9 on 58–64 vertices have a
+16-cycle. Every graph in the census of cubic vertex-transitive graphs up to
+1280 vertices (**111,360** graphs) and in Conder's list of cubic symmetric
+graphs up to 10,000 vertices (**3,815** graphs) has a cycle of length 4, 8, 16
+or 32.
+
+A 32-cycle is needed by 100 vertex-transitive graphs (smallest: 180 vertices)
+and by 689 symmetric graphs (smallest: C1050.1). Among symmetric graphs this
+share grows from 1% below 1280 vertices to 25% near 10,000. Every cycle is
+checked by a separate program that reads the census files itself.
+
+[PDF](results/cubic-census-power-of-two-cycles/paper.pdf) ·
+[TeX](results/cubic-census-power-of-two-cycles/paper.tex) ·
+[how it is checked](results/cubic-census-power-of-two-cycles/README.md) ·
+[C++](results/cubic-census-power-of-two-cycles/src) ·
+[data](results/cubic-census-power-of-two-cycles/data)
+
+</td>
+</tr>
+<tr>
+<td width="42%" valign="top"><a href="results/tutte-coxeter-lifts-without-32-cycles/paper.pdf"><img src="assets/tutte-coxeter-lifts-without-32-cycles/page1.png" alt="First page of the paper"></a></td>
+<td valign="top">
+
+### [The smallest Tutte–Coxeter lifts without cycles of length 32](results/tutte-coxeter-lifts-without-32-cycles/paper.pdf)
+
+**28 Nov 2026** · Erdős–Gyárfás conjecture · category B · 6 pages ·
+[v1.2.0, doi:10.5281/zenodo.24624865](https://doi.org/10.5281/zenodo.24624865)
+
+The graphs behind f_δ≥3(5) ≤ 345 and f_cubic(5) ≤ 370 replace each vertex of
+the Tutte–Coxeter graph by a small gadget. Among all **18³⁰** such lifts with
+the gadgets H7, H8\*, H15, none without a 32-cycle has fewer than **345**
+vertices, and none of the cubic ones fewer than **370**: both constructions are
+optimal in their family.
+
+A double-counting identity over the 90 eight-cycles (proved in Lean) leaves
+three cases; CaDiCaL refutes them in 58 formulas, and drat-trim checks every
+proof. An independent test suite compares the encoding with 300 lifts built as
+graphs.
+
+[PDF](results/tutte-coxeter-lifts-without-32-cycles/paper.pdf) ·
+[TeX](results/tutte-coxeter-lifts-without-32-cycles/paper.tex) ·
+[how it is checked](results/tutte-coxeter-lifts-without-32-cycles/README.md) ·
+[Python](results/tutte-coxeter-lifts-without-32-cycles) ·
+[results](results/tutte-coxeter-lifts-without-32-cycles/data/results.json)
+
+</td>
+</tr>
+<tr>
+<td width="42%" valign="top"><a href="results/small-graphs-power-of-two-cycles/paper.pdf"><img src="assets/small-graphs-power-of-two-cycles/page1.png" alt="First page of the paper"></a></td>
+<td valign="top">
+
+### [Small graphs without cycles of length a power of two](results/small-graphs-power-of-two-cycles/paper.pdf)
+
+**27 Nov 2026** · Erdős–Gyárfás conjecture · category A · 9 pages ·
+[v1.0.0, doi:10.5281/zenodo.24588313](https://doi.org/10.5281/zenodo.24588313)
+
+A new eight-vertex gadget gives graphs of minimum degree 3 on **73** vertices
+without cycles of length 4, 8, 16, and on **345** vertices without cycles of
+length 4, 8, 16, 32 (the best cubic graphs have 78 and 370). A source-packing
+theorem applied to Poláček's 702-vertex cubic graph of girth 16 gives a cubic
+graph on **10,498** vertices without cycles of length 4, 8, 16, 32, 64.
+
+Every statement, including the girth of the 702-vertex graph, is a theorem of
+the Lean kernel; `#print axioms` shows only `propext`, `Classical.choice`,
+`Quot.sound`.
+
+[PDF](results/small-graphs-power-of-two-cycles/paper.pdf) ·
+[TeX](results/small-graphs-power-of-two-cycles/paper.tex) ·
+[Lean](lean/ErdosGyarfas) ·
+[checker](results/small-graphs-power-of-two-cycles/verify.py) ·
+[data](results/small-graphs-power-of-two-cycles/data) ·
+[certificates](results/small-graphs-power-of-two-cycles/certificates)
 
 </td>
 </tr>
@@ -466,15 +467,22 @@ LRAT proofs across 1,747 checked proofs and 444,069,562 conflicts at
 | R_{F₂}(`us₃`) = R_{F₂}(`uw₃`) = **14**, R_{F₂}(`uk₃`) = **11**, R_{F₂}(`sk₃`) = **11**, R_{F₂}(`st₃`) = R_{F₂}(`wt₃`) = **11** | F₂ (lifts to ℤ) | Lean peeling/CNF soundness + `G5`–`G8` LRAT | 13/19 families at n = 3 closed over ℤ (9/19 over ℚ); char-2 separations `uk₃` (11 > 10) and `st₃` (11 > 10) |
 | R(`uu₄`) = R(`ut₄`) = **19**; R_{F₂}(`kt₄`) ≥ **12**; 7 further n = 4 families beat Koszul (e.g. `uk₄` ≥ **20**, `ul₄` ≥ **21**) | arbitrary field / F₂ / ℚ | `uu4_rank_ge_of_mm222`, `ut4_rank_ge_of_mm222`, `kt4_peel_to_kt4_d2_f2` + `G1`/`G2`/`G9` LRAT + Py certs | 2/19 closed at n = 4 over every field; `G9` (1,648,732 conflicts) recovers `kt₄` ≥ 12 over F₂ |
 
-Certified characteristic-2 separations, SAT-free odd-characteristic ranks, and depth-0 `kt₄` lower bound (category B, staged for v1.11.0; `lean/StructuredMM/LowerBounds/{TriangularCores,F3Rank13,ContractionSoundness,Certificates}.lean` + Rust `frontier-orch` strict replay with pinned external C `lrat-check-frontier` and `zstd` across 13 archives, 385/385 roots, 1,236 ordinary + 163 residual = 1,399 verified LRAT proofs, 0 failed/missing):
+[Tensor rank of structured matrix products with and without division by two](results/structured-matrix-products-char2-separations/)
+appears in v1.11.0 (category B). Here K denotes any field of characteristic
+different from two, including characteristic zero, and D denotes ℤ[1/2].
 
-| Result | Field / Ring | Proof provenance | Notes |
+| Product | Rank or bounds | Proof provenance | Notes |
 |---|---|---|---|
-| R_{F₂}(`kg₃`) = R_ℤ(`kg₃`) = **15** > **14** = R_{ℤ[1/2]}(`kg₃`) = R_K(`kg₃`) | char ≠ 2 vs. F₂ / ℤ | Lean (`kg3_charNe2_exact_rank_14`) + LRAT (`kg3_f2_r13_m0 → r14_m1`) + paper deduction (`ℤ[1/2]`) | exact characteristic-2 / ring separation; classical complex border rank 14 in paper |
-| R_{ℤ[1/2]}(`ss₃`), R_{ℤ[1/2]}(`sw₃`) ≤ **14** < **15** = R_ℤ = R_{F₂}; R_{F₂}(`ww₃`) = R_ℤ(`ww₃`) = **15** | ℤ[1/2] vs. F₂ / ℤ | LRAT (`ss3_f2_r12_m0 → r13_m1 → r14_m1`) + Lean witnesses | strict necessary-1/2 separations on `ss₃`/`sw₃`; mod-2 congruence covers `ww₃` |
-| R_K(`st₃''`) = R_K(`wt₃''`) = **8**; R_K(`st₃`) = **10**, R_K(`wt₃`) ≥ **10** (and R_ℤ(`st₃`), R_ℤ(`wt₃`) ≥ **10**; exact R_ℤ = **11** via v1.9.0 `G8`) | every field K (char ≠ 2) | Lean (`TriangularCores.lean`) + F₃ LRAT corroboration | SAT-free kernel proofs via cost-2 peeling + rank-8 core theorem |
-| R_{F₃}(`ss₃`), R_{F₃}(`sw₃`), R_{F₃}(`ww₃`) ≥ **13** (and R_K(`ss₃`, `sw₃`) ≥ **13**, char ≠ 2) | F₃ / ℤ (Lean); ℤ[1/2] (paper deduction); all char ≠ 2 (paper) | Lean (`F3Rank13.lean`) + classical exchange proof in §3.4 | zero-table algebraic slice classification + 9-into-7 projective pigeonhole |
-| R_ℤ(`kt₄`) ≥ R_{F₂}(`kt₄`) ≥ **14** | F₂ / ℤ | Depth-0 LRAT (`kt4_f2_r12_m0 → r13_m1`, `stab-h-v2`) | zero peeling; bypasses tested depth-2 (12) and depth-1 (13) peeling ceilings |
+| `kg₃` | **15** over ℤ and 𝔽₂, **14** over D and K | Lean (`kg3_charNe2_exact_rank_14`), LRAT (`kg3_f2_r13_m0 → r14_m1`), integral formula checked outside Lean | The complex border rank is also 14 (Remark 3.2). |
+| `ss₃`, `sw₃` | **15** over ℤ and 𝔽₂, **13–14** over D and K | LRAT (`ss3_f2_r12_m0 → r13_m1 → r14_m1`), Lean witnesses and the exchange proof in §3.4 | Every optimal rational formula needs an even denominator (Corollary 2.2). |
+| `ww₃` | **15** over ℤ and 𝔽₂, **13–15** over D and 𝔽₃, **12–15** over K | Binary reduction to `ss₃`, Lean integral witness and the pencil bound in §3.3 | Lean (`F3Rank13.lean`) proves the lower bound of 13 over 𝔽₃ for `ss₃`, `sw₃` and `ww₃`. It transfers to D by reduction. |
+| `st₃`, `wt₃` | Both **11** over ℤ and 𝔽₂. Over D and K, **10** for `st₃` and **10–11** for `wt₃`. | Lean (`TriangularCores.lean`), 𝔽₃ LRAT corroboration, v1.9.0 group `G8` and integral formulas | Two corner peels leave cores of rank 8 over K. |
+| `kt₄` | **14–15** over ℤ and 𝔽₂ | Unpeeled LRAT (`kt4_f2_r12_m0 → r13_m1`, `stab-h-v2`) and integral formula | The tested two-step and one-step peeling arguments reach at most 12 and 13, respectively. |
+
+The [verification guide](results/structured-matrix-products-char2-separations/README.md)
+documents the Lean declarations, the Rust verifier and its external C checker
+and `zstd`. The 13 archive reports record 385/385 closed roots, 1,236 ordinary
+and 163 residual proofs (1,399 total), with no failed or missing proofs.
 
 ---
 
@@ -490,7 +498,7 @@ Certified characteristic-2 separations, SAT-free odd-characteristic ranks, and d
 | R(T_O)&nbsp;≤&nbsp;**25** over ℤ[1/2] | 25 over ℝ, not explicit (Jain); 30 explicit (Cariow–Cariowa) | `oct_rank_le_25` | coefficients 0, ±½, ±1, ±2 |
 | R(T_O)&nbsp;≤&nbsp;**30** over ℤ | 30 (Cariow–Cariowa) | `oct_rank_le_30` | coefficients 0, ±1; every commutative ring |
 | R(T_O)&nbsp;≤&nbsp;**21** over F₃ | — | `oct_rank_le_21_mod3` | split octonions; does not lift to ℤ₃ |
-| R(T_O)&nbsp;≤&nbsp;**24** over ℤ[1/6] | 24 over ℝ, Krawczyk (v1.7.0) | `OctR24Exact.oct_bilinear_rank_le_24` (**category A**, staged for v1.10.0) | explicit rational scheme (`D = 24`, `max\|U,V\| = 3`, `max\|D·W\| = 8`, `nnz = 338`); holds over every `ℤ[1/6]`-algebra (`ℚ`, `ℝ`, `ℂ`) with no analytic theorem |
+| R(T_O)&nbsp;≤&nbsp;**24** over ℤ[1/6] | 24 over ℝ, Krawczyk (v1.7.0) | `OctR24Exact.oct_bilinear_rank_le_24` (**category A**, in v1.11.0) | explicit rational scheme (`D = 24`, `max\|U,V\| = 3`, `max\|D·W\| = 8`, `nnz = 338`); holds over every `ℤ[1/6]`-algebra (`ℚ`, `ℝ`, `ℂ`) with no analytic theorem |
 | R(T_O)&nbsp;≤&nbsp;**24** over ℝ | 25 over ℝ (Jain) | `oct_r24_certificate` (category B, v1.7.0) | S₃-symmetric; real algebraic coefficients; Krawczyk certificate, theorem proved in the paper; the ansatz needs 1/2 (`oct_r24_two_unit`); preserved for v1.7.0 reproducibility |
 
 Lower bounds: 18 over ℝ (Jain, formalized in Lean with Mathlib); over ℂ,
@@ -547,7 +555,7 @@ python3 results/small-graphs-power-of-two-cycles/verify.py
 ## Use of AI
 
 These results were obtained with substantial help from AI systems, mainly
-Gemini (Google, via Google Antigravity and Antigravity CLI), Codex (OpenAI),
+Gemini (Google, via Antigravity CLI), Codex (OpenAI),
 and (for earlier v1.0–v1.9 releases) Claude (Anthropic, via Claude Code). AI
 systems are not authors. Category-A statements are checked by the Lean kernel.
 The author takes responsibility for the statements, their attribution, and
