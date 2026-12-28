@@ -7,7 +7,7 @@ Full compressed LRAT proof archive (`34.6 GiB`, `1,236` ordinary + `163` residua
 
 > **Main Results.** Across seven headline $3 \times 3$ and $4 \times 4$ structured matrix multiplication tensors ($\mathsf{kg}_3, \mathsf{ss}_3, \mathsf{sw}_3, \mathsf{ww}_3, \mathsf{st}_3, \mathsf{wt}_3, \mathsf{kt}_4$):
 > - **Exact characteristic-2 and ring separation for $\mathsf{kg}_3$:** $\operatorname{R}_{\mathbb{F}_2}(\mathsf{kg}_3) = \operatorname{R}_{\mathbb{Z}}(\mathsf{kg}_3) = \operatorname{R}_{\mathbb{Z}_T}(\mathsf{kg}_3) = 15 > 14 = \operatorname{R}_{\mathbb{Z}[1/2]}(\mathsf{kg}_3) = \operatorname{R}_K(\mathsf{kg}_3)$ for every field $K$ with $\operatorname{char}(K) \neq 2$ (exact rank $14$ over fields of $\operatorname{char} \neq 2$ and scaled-$2T$ witness in Lean 4, with $D = \mathbb{Z}[1/2]$ deduced in the paper; $\ge 15$ over $\mathbb{F}_2$ LRAT-certified; integral/ternary rank-$15$ witness verified outside Lean).
-> - **Necessary-denominator-$1/2$ separations for $\mathsf{ss}_3, \mathsf{sw}_3$ and exact $\mathbb{F}_2/\mathbb{Z}$ rank for $\mathsf{ww}_3$:** $\operatorname{R}_{\mathbb{Z}[1/2]}(\mathsf{ss}_3) \le 14 < 15 = \operatorname{R}_{\mathbb{Z}}(\mathsf{ss}_3) = \operatorname{R}_{\mathbb{F}_2}(\mathsf{ss}_3)$, identically for $\mathsf{sw}_3$, and $\operatorname{R}_{\mathbb{F}_2}(\mathsf{ww}_3) = \operatorname{R}_{\mathbb{Z}}(\mathsf{ww}_3) = \operatorname{R}_{\mathbb{Z}_T}(\mathsf{ww}_3) = 15$ (LRAT $\ge 15$ over $\mathbb{F}_2$ + Lean-formalized integral rank-$15$ and scaled-$2T$ rank-$14$ witnesses).
+> - **Necessary-denominator-$1/2$ separations for $\mathsf{ss}_3, \mathsf{sw}_3$ and exact $\mathbb{F}_2/\mathbb{Z}$ rank for $\mathsf{ww}_3$:** $\operatorname{R}_{\mathbb{Z}[1/2]}(\mathsf{ss}_3) \le 14 < 15 = \operatorname{R}_{\mathbb{Z}}(\mathsf{ss}_3) = \operatorname{R}_{\mathbb{F}_2}(\mathsf{ss}_3)$, identically for $\mathsf{sw}_3$, and $\operatorname{R}_{\mathbb{F}_2}(\mathsf{ww}_3) = \operatorname{R}_{\mathbb{Z}}(\mathsf{ww}_3) = \operatorname{R}_{\mathbb{Z}_T}(\mathsf{ww}_3) = 15$ (LRAT $\ge 15$ over $\mathbb{F}_2$ + Lean-formalized integral rank-$15$ witnesses for all three and scaled-$2T$ rank-$14$ witnesses for $\mathsf{ss}_3$ and $\mathsf{sw}_3$ only).
 > - **SAT-free odd-characteristic bounds (Lean 4):** $\operatorname{R}_K(\mathsf{st}_3'') = \operatorname{R}_K(\mathsf{wt}_3'') = 8$, $\operatorname{R}_K(\mathsf{st}_3) = 10$, and $\operatorname{R}_K(\mathsf{wt}_3) \ge 10$ for every field $K$ with $\operatorname{char}(K) \neq 2$ (`TriangularCores.lean`, corroborated over $\mathbb{F}_3$ by unconditional LRAT replay; combined with v1.9.0 group `G8`, $\operatorname{R}_{\mathbb{F}_2}(\mathsf{st}_3) = \operatorname{R}_{\mathbb{F}_2}(\mathsf{wt}_3) = 11$); and $\operatorname{R}_{\mathbb{F}_3}(\mathsf{ss}_3), \operatorname{R}_{\mathbb{F}_3}(\mathsf{sw}_3), \operatorname{R}_{\mathbb{F}_3}(\mathsf{ww}_3) \ge 13$ (hence $\operatorname{R}_{\mathbb{Z}[1/2]} \ge 13$ and $\operatorname{R}_{\mathbb{Z}} \ge 13$, `F3Rank13.lean`).
 > - **Classical general-field theorem (Section 3.4 of paper):** $\operatorname{R}_K(\mathsf{ss}_3), \operatorname{R}_K(\mathsf{sw}_3) \ge 13$ for every field $K$ with $\operatorname{char}(K) \neq 2$.
 > - **Depth-$0$ certified bound for $\mathsf{kt}_4$:** $\operatorname{R}_{\mathbb{Z}}(\mathsf{kt}_4) \ge \operatorname{R}_{\mathbb{F}_2}(\mathsf{kt}_4) \ge 14$ (zero peeling, bypassing the tested depth-$2$ and depth-$1$ peeling ceilings).
@@ -52,21 +52,22 @@ python3 results/structured-matrix-products-char2-separations/src/check_manifests
 Download and extract the `34.6 GiB` external archive (`<PENDING_ZENODO_LRAT_DOI>`) to `$ARCHIVE_DIR` (layout `$ARCHIVE_DIR/2026-12-28__<TARGET>__certified/{run,lrat}/`), build `lrat-check-frontier` and `frontier-orch`, verify `SHA256SUMS.txt` on every link in the chain, and replay (example for `ss3_f2_r14_m1` with its full `m0 -> m1` predecessor chain):
 
 ```bash
-export MM_ROOT="$(pwd)"
+export MM_ROOT="${MM_ROOT:-$(pwd)}"
 export RES_DIR="$MM_ROOT/results/structured-matrix-products-char2-separations"
 export ARCHIVE_DIR="/abs/path/to/external-archives"
 
 # Build/verify strict LRAT checker (creates $MM_ROOT/work/bin automatically) and Rust verifier
 "$RES_DIR/src/ensure_frontier_checker.sh"
 CHK_SHA=$(sha256sum "$MM_ROOT/work/bin/lrat-check-frontier" | awk '{print $1}')
-ZST_SHA=$(sha256sum "$(command -v zstd)" | awk '{print $1}')
+ZST_BIN=/usr/bin/zstd; [ -x "$ZST_BIN" ] || ZST_BIN="$(command -v zstd)"
+ZST_SHA=$(sha256sum "$ZST_BIN" | awk '{print $1}')
 cargo build --release --locked --manifest-path "$RES_DIR/src/Cargo.toml" --bin frontier-orch
 
 # Verify every archive file across the entire predecessor chain against Git-tracked SHA256SUMS.txt
-for T in ss3_f2_r12_m0 ss3_f2_r13_m1 ss3_f2_r14_m1; do
+(set -euo pipefail; for T in ss3_f2_r12_m0 ss3_f2_r13_m1 ss3_f2_r14_m1; do
   (cd "$ARCHIVE_DIR/2026-12-28__${T}__certified" \
     && grep -E '  (lrat|run)/' "$RES_DIR/data/certificates-2026-12-28/$T/SHA256SUMS.txt" | sha256sum -c -)
-done
+done)
 
 # Replay 100% of ordinary and residual leaves with freshly regenerated CNFs
 R12="$ARCHIVE_DIR/2026-12-28__ss3_f2_r12_m0__certified"
@@ -87,4 +88,4 @@ Always supply a fresh, non-existent `--out` path under a protected directory. A 
 
 ## License and attribution
 
-All original code, Lean 4 proofs, data, and manuscript files are released into the public domain under **CC0 1.0**. Published upper-bound schemes incorporated in `witnesses/` and `lean/StructuredMM/LowerBounds/Certificates.lean` originate from [khoruzhii/flip-cpd](https://github.com/khoruzhii/flip-cpd) (commit `9eeb17f4`, **MIT license**) and retain their MIT license notice alongside the CC0 1.0 release.
+All original code, Lean 4 proofs, data, and manuscript files are released into the public domain under **CC0 1.0**. Published upper-bound schemes incorporated in `witnesses/` and `lean/StructuredMM/LowerBounds/Certificates.lean` originate from [khoruzhii/flip-cpd](https://github.com/khoruzhii/flip-cpd) (commit `9eeb17f4`, **MIT license**) and retain the verbatim MIT license notice in [`data/certificates-2026-12-28/witnesses/LICENSE-MIT-flip-cpd`](data/certificates-2026-12-28/witnesses/LICENSE-MIT-flip-cpd) and in the header of [`lean/StructuredMM/LowerBounds/Certificates.lean`](../../lean/StructuredMM/LowerBounds/Certificates.lean) alongside the CC0 1.0 release.

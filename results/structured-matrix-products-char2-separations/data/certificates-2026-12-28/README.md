@@ -88,7 +88,7 @@ Every `.lrat.zst` file AND every `run/state.json`, `run/verified_<TARGET>.jsonl`
 ### 4.3 End-to-End Clean-Checkout Reproduction & Digest Comparison
 
 ```bash
-export MM_ROOT="/abs/path/to/machina-mundi"
+export MM_ROOT="${MM_ROOT:-$(pwd)}"
 export RES_DIR="$MM_ROOT/results/structured-matrix-products-char2-separations"
 export ARCHIVE_DIR="/abs/path/to/external-archives"
 export TARGET="ss3_f2_r14_m1"
@@ -97,16 +97,17 @@ export TARGET="ss3_f2_r14_m1"
 #    runs positive + vacuous-SAT negative controls)
 "$RES_DIR/src/ensure_frontier_checker.sh"
 CHK_SHA=$(sha256sum "$MM_ROOT/work/bin/lrat-check-frontier" | awk '{print $1}')
-ZST_SHA=$(sha256sum "$(command -v zstd)" | awk '{print $1}')
+ZST_BIN=/usr/bin/zstd; [ -x "$ZST_BIN" ] || ZST_BIN="$(command -v zstd)"
+ZST_SHA=$(sha256sum "$ZST_BIN" | awk '{print $1}')
 
 # 2. Verify EVERY .lrat.zst proof AND run/{state.json,verified_*.jsonl,recube_trees_*.jsonl}
 #    across the full predecessor chain against Git-tracked SHA256SUMS.txt
-for T in ss3_f2_r12_m0 ss3_f2_r13_m1 ss3_f2_r14_m1; do
+(set -euo pipefail; for T in ss3_f2_r12_m0 ss3_f2_r13_m1 ss3_f2_r14_m1; do
   (cd "$ARCHIVE_DIR/2026-12-28__${T}__certified" \
     && grep -E '  (lrat|run)/' "$RES_DIR/data/certificates-2026-12-28/$T/SHA256SUMS.txt" | sha256sum -c -)
   (cd "$RES_DIR/data/certificates-2026-12-28/$T" \
     && grep '  strict_closure.json$' SHA256SUMS.txt | sha256sum -c -)
-done
+done)
 
 # 3. Build the Rust verifier (zero Python required)
 cargo build --release --locked \

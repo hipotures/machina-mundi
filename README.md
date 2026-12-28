@@ -472,7 +472,7 @@ Certified characteristic-2 separations, SAT-free odd-characteristic ranks, and d
 |---|---|---|---|
 | R_{F₂}(`kg₃`) = R_ℤ(`kg₃`) = **15** > **14** = R_{ℤ[1/2]}(`kg₃`) = R_K(`kg₃`) | char ≠ 2 vs. F₂ / ℤ | Lean (`kg3_charNe2_exact_rank_14`) + LRAT (`kg3_f2_r13_m0 → r14_m1`) + paper deduction (`ℤ[1/2]`) | exact characteristic-2 / ring separation; classical complex border rank 14 in paper |
 | R_{ℤ[1/2]}(`ss₃`), R_{ℤ[1/2]}(`sw₃`) ≤ **14** < **15** = R_ℤ = R_{F₂}; R_{F₂}(`ww₃`) = R_ℤ(`ww₃`) = **15** | ℤ[1/2] vs. F₂ / ℤ | LRAT (`ss3_f2_r12_m0 → r13_m1 → r14_m1`) + Lean witnesses | strict necessary-1/2 separations on `ss₃`/`sw₃`; mod-2 congruence covers `ww₃` |
-| R_K(`st₃''`) = R_K(`wt₃''`) = **8**; R_K(`st₃`) = **10**, R_K(`wt₃`) ≥ **10** | every field K (char ≠ 2), ℤ | Lean (`TriangularCores.lean`) + F₃ LRAT corroboration | SAT-free kernel proofs via cost-2 peeling + rank-8 core theorem |
+| R_K(`st₃''`) = R_K(`wt₃''`) = **8**; R_K(`st₃`) = **10**, R_K(`wt₃`) ≥ **10** (and R_ℤ(`st₃`), R_ℤ(`wt₃`) ≥ **10**; exact R_ℤ = **11** via v1.9.0 `G8`) | every field K (char ≠ 2) | Lean (`TriangularCores.lean`) + F₃ LRAT corroboration | SAT-free kernel proofs via cost-2 peeling + rank-8 core theorem |
 | R_{F₃}(`ss₃`), R_{F₃}(`sw₃`), R_{F₃}(`ww₃`) ≥ **13** (and R_K(`ss₃`, `sw₃`) ≥ **13**, char ≠ 2) | F₃ / ℤ (Lean); ℤ[1/2] (paper deduction); all char ≠ 2 (paper) | Lean (`F3Rank13.lean`) + classical exchange proof in §3.4 | zero-table algebraic slice classification + 9-into-7 projective pigeonhole |
 | R_ℤ(`kt₄`) ≥ R_{F₂}(`kt₄`) ≥ **14** | F₂ / ℤ | Depth-0 LRAT (`kt4_f2_r12_m0 → r13_m1`, `stab-h-v2`) | zero peeling; bypasses tested depth-2 (12) and depth-1 (13) peeling ceilings |
 
