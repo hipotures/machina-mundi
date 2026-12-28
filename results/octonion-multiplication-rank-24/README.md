@@ -96,7 +96,7 @@ that found the certificate and runs in 2 s. CI runs it on every push.
 
 | Path | Contents |
 |---|---|
-| [`data/octonion_r24_d8_Z1_6_D24.txt`](data/octonion_r24_d8_Z1_6_D24.txt) | explicit rank-24 scheme over `ℤ[1/6]` (`D = 24`, `max|U, V| = 3`, `max|D·W| = 8`, `nnz = 338`, `<M_e1>` symmetry), formalized in `lean/OctonionMM/OctR24Exact.lean` (Category A, staged for v1.10.0) |
+| [`data/octonion_r24_d8_Z1_6_D24.txt`](data/octonion_r24_d8_Z1_6_D24.txt) | explicit rank-24 scheme over `ℤ[1/6]` (`D = 24`, `max|U, V| = 3`, `max|D·W| = 8`, `nnz = 338`, `<M_e1>` symmetry), formalized in `lean/OctonionMM/OctR24Exact.lean` (Category A, v1.11.0) |
 | [`data/oct_r24_s3_krawczyk.cert.txt`](data/oct_r24_s3_krawczyk.cert.txt) | the v1.7.0 Krawczyk certificate. `FREE_MASK` lists the 88 free parameters among the 108, `X0_NUM` holds X (x₀ = X/2²⁶), and `Y0` … `Y87` are the rows of Y′ (Y = Y′/2¹⁶). |
 | [`data/oct_r24_xstar.txt`](data/oct_r24_xstar.txt) | the zero x\* and the 24 terms, to 60 digits |
 | [`verify.py`](verify.py) | independent exact checker, steps 1–7 |
