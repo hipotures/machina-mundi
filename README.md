@@ -17,7 +17,7 @@ Papers released on the same day are ordered by release time.
 
 | Problem | Result | Date and release | Category | Artifacts |
 |---|---|---|:-:|---|
-| [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor rank of structured matrix products with and without division by two](results/structured-matrix-products-char2-separations/) | **28 Dec 2026**<br>[v1.11.0](https://github.com/hipotures/machina-mundi/releases/tag/v1.11.0) | B | [PDF](results/structured-matrix-products-char2-separations/paper.pdf) · [TeX](results/structured-matrix-products-char2-separations/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Rust](results/structured-matrix-products-char2-separations/src) · [Data](results/structured-matrix-products-char2-separations/data) · [LRAT dataset](https://doi.org/10.5281/zenodo.25730204) |
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor rank of structured matrix products with and without division by two](results/structured-matrix-products-char2-separations/) | **29 Dec 2026**<br>[v1.11.1](https://github.com/hipotures/machina-mundi/releases/tag/v1.11.1) | B | [PDF](results/structured-matrix-products-char2-separations/paper.pdf) · [TeX](results/structured-matrix-products-char2-separations/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Rust](results/structured-matrix-products-char2-separations/src) · [Data](results/structured-matrix-products-char2-separations/data) · [LRAT dataset](https://doi.org/10.5281/zenodo.25730204) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/) | **7 Dec 2026**<br>v1.9.0 | B | [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) · [TeX](results/structured-matrix-products-lower-bounds/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Python](results/structured-matrix-products-lower-bounds/src/verify_proof_bundle.py) · [Data](results/structured-matrix-products-lower-bounds/data) · [Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured matrix products of sizes 4 to 10, with Lean certificates](results/structured-matrix-products-n4-10/) | **2 Dec 2026**<br>v1.8.0 | A (Table 1) | [PDF](results/structured-matrix-products-n4-10/paper.pdf) · [TeX](results/structured-matrix-products-n4-10/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n4-10/src) · [Python](results/structured-matrix-products-n4-10/verify.py) · [Data](results/structured-matrix-products-n4-10/data) |
 | [Octonion multiplication](#octonion-multiplication) | [Octonion multiplication has real tensor rank at most 24](results/octonion-multiplication-rank-24/) | **2 Dec 2026**<br>v1.7.0 · Category A upgrade over `ℤ[1/6]` in v1.11.0 | A / B | [PDF](results/octonion-multiplication-rank-24/paper.pdf) · [TeX](results/octonion-multiplication-rank-24/paper.tex) · [Lean (A: `ℤ[1/6]`)](lean/OctonionMM/OctR24Exact.lean) · [Lean (B: `ℝ`)](lean/OctonionMM/OctR24.lean) · [Rust](results/octonion-multiplication-rank-24/src) · [Python](results/octonion-multiplication-rank-24/verify.py) · [Data](results/octonion-multiplication-rank-24/data) |
@@ -55,8 +55,8 @@ Newest first · [Back to the catalog](#catalog)
 
 ### [Tensor rank of structured matrix products with and without division by two](results/structured-matrix-products-char2-separations/paper.pdf)
 
-**28 Dec 2026** · Structured matrix multiplication · category B · 24 pages ·
-[v1.11.0](https://github.com/hipotures/machina-mundi/releases/tag/v1.11.0)
+**29 Dec 2026** · Structured matrix multiplication · category B · 25 pages ·
+[v1.11.1](https://github.com/hipotures/machina-mundi/releases/tag/v1.11.1)
 
 Computing three cross products with a common vector (`kg₃`) takes
 **14 bilinear multiplications** over ℤ[1/2] and every field of characteristic
@@ -64,9 +64,11 @@ different from two. It takes **15** over ℤ and 𝔽₂. Every optimal rational
 formula therefore uses a coefficient with an even denominator in lowest
 terms (Corollary 2.2).
 
-Table 1 compares seven products. For `ss₃` and `sw₃`, the rank drops from
-15 over ℤ to either 13 or 14 over ℤ[1/2]. For the upper triangle of a
-product of two symmetric matrices (`st₃`), it drops from 11 to 10.
+For `ss₃` and `sw₃`, Table 1 gives the paper's bounds of 15 over ℤ
+and 13–14 over ℤ[1/2]. For `ss₃`, [Reed's result over 𝔽₃](https://doi.org/10.5281/zenodo.25469924)
+and the dyadic formula give the exact rank **14** over ℤ[1/2].
+For the upper triangle of a product of two symmetric matrices (`st₃`),
+inverting two lowers the rank from 11 to 10.
 
 Section 1.3 distinguishes the Lean proofs, the arguments on paper and the
 binary lower bounds certified by SAT refutations. The new archives cover
@@ -468,13 +470,14 @@ LRAT proofs across 1,747 checked proofs and 444,069,562 conflicts at
 | R(`uu₄`) = R(`ut₄`) = **19**; R_{F₂}(`kt₄`) ≥ **12**; 7 further n = 4 families beat Koszul (e.g. `uk₄` ≥ **20**, `ul₄` ≥ **21**) | arbitrary field / F₂ / ℚ | `uu4_rank_ge_of_mm222`, `ut4_rank_ge_of_mm222`, `kt4_peel_to_kt4_d2_f2` + `G1`/`G2`/`G9` LRAT + Py certs | 2/19 closed at n = 4 over every field; `G9` (1,648,732 conflicts) recovers `kt₄` ≥ 12 over F₂ |
 
 [Tensor rank of structured matrix products with and without division by two](results/structured-matrix-products-char2-separations/)
-appears in v1.11.0 (category B). Here K denotes any field of characteristic
+first appeared in v1.11.0 and was revised in v1.11.1 (category B).
+Here K denotes any field of characteristic
 different from two, including characteristic zero, and D denotes ℤ[1/2].
 
 | Product | Rank or bounds | Proof provenance | Notes |
 |---|---|---|---|
 | `kg₃` | **15** over ℤ and 𝔽₂, **14** over D and K | Lean (`kg3_charNe2_exact_rank_14`), LRAT (`kg3_f2_r13_m0 → r14_m1`), integral formula checked outside Lean | The complex border rank is also 14 (Remark 3.2). |
-| `ss₃`, `sw₃` | **15** over ℤ and 𝔽₂, **13–14** over D and K | LRAT (`ss3_f2_r12_m0 → r13_m1 → r14_m1`), Lean witnesses and the exchange proof in §3.4 | Every optimal rational formula needs an even denominator (Corollary 2.2). |
+| `ss₃`, `sw₃` | Paper bounds of **15** over ℤ and 𝔽₂, **13–14** over D and K | LRAT (`ss3_f2_r12_m0 → r13_m1 → r14_m1`), Lean witnesses and the exchange proof in §3.4 | [Reed](https://doi.org/10.5281/zenodo.25469924) gives 14 for `ss₃` over K, hence also over D using the dyadic witness. Every optimal rational formula needs an even denominator (Corollary 2.2). |
 | `ww₃` | **15** over ℤ and 𝔽₂, **13–15** over D and 𝔽₃, **12–15** over K | Binary reduction to `ss₃`, Lean integral witness and the pencil bound in §3.3 | Lean (`F3Rank13.lean`) proves the lower bound of 13 over 𝔽₃ for `ss₃`, `sw₃` and `ww₃`. It transfers to D by reduction. |
 | `st₃`, `wt₃` | Both **11** over ℤ and 𝔽₂. Over D and K, **10** for `st₃` and **10–11** for `wt₃`. | Lean (`TriangularCores.lean`), 𝔽₃ LRAT corroboration, v1.9.0 group `G8` and integral formulas | Two corner peels leave cores of rank 8 over K. |
 | `kt₄` | **14–15** over ℤ and 𝔽₂ | Unpeeled LRAT (`kt4_f2_r12_m0 → r13_m1`, `stab-h-v2`) and integral formula | The tested two-step and one-step peeling arguments reach at most 12 and 13, respectively. |

@@ -12,8 +12,13 @@ even denominator in lowest terms (Corollary 2.2).
 ## Ranks by coefficient domain
 
 Here $D = \mathbb{Z}[1/2]$ and $K$ is any field of characteristic different
-from two, including characteristic zero. Intervals give inclusive bounds.
-A dash means the paper makes no claim in that column.
+from two, including characteristic zero. The intervals give inclusive bounds
+proved in the paper. A dash indicates no claim in that column.
+
+For `ss₃`, [Reed's Theorems 1.1–1.3](https://doi.org/10.5281/zenodo.25469924)
+give the exact rank **14** over $K$, including 𝔽₃. Reduction modulo three
+and the matching length-14 witness give the same rank over $D$. The LRAT
+proof of the binary lower bound is independent of Reed's argument.
 
 | Tensor | Operation | ℤ and 𝔽₂ | D | 𝔽₃ | K |
 |---|---|---:|---:|---:|---:|
@@ -69,7 +74,7 @@ journals, totaling 34.6 GiB.
 
 ## Contents
 
-- [`paper.pdf`](paper.pdf), [`paper.tex`](paper.tex), [`references.bib`](references.bib) — 24-page preprint.
+- [`paper.pdf`](paper.pdf), [`paper.tex`](paper.tex), [`references.bib`](references.bib) — 25-page preprint, revised 29 December 2026 (v1.11.1).
 - [`data/certificates-2026-12-28/`](data/certificates-2026-12-28/) — all `13` curated manifest directories (`strict_closure.json` + `SHA256SUMS.txt`), `11` upper-bound witness files (`witnesses/`), and `README.md` (zero `.lrat.zst` blobs committed in Git).
 - [`src/`](src/) — standalone Rust workspace (`Cargo.toml`, `Cargo.lock`, `frontier-orch/`), `ensure_frontier_checker.sh`, and offline manifest consistency checker `check_manifests.py`.
 

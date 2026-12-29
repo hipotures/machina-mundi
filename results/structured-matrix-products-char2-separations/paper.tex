@@ -93,7 +93,7 @@
 \subjclass[2020]{68Q17, 15A69, 68W30, 68V15}
 \keywords{bilinear complexity, tensor rank, structured matrix multiplication, characteristic-2 separation, corner peeling, Koszul flattening, Lean 4, SAT, LRAT}
 
-\date{28 December 2026}
+\date{29 December 2026}
 
 \begin{document}
 
@@ -105,11 +105,12 @@ and over every field of characteristic different from two.
 We prove that it takes $15$ over both $\ZZ$ and $\FF_2$.
 Consequently, every optimal rational formula contains a coefficient
 with an even denominator in lowest terms.
-We obtain a similar separation when a symmetric $3\times3$ matrix
-multiplies either a symmetric matrix or one that is skew-symmetric
-off the diagonal. Both products have rank $15$ over $\ZZ$ and $\FF_2$.
-Over $\ZZ[1/2]$ and fields of characteristic different from two,
-their ranks lie between $13$ and $14$.
+For a symmetric $3\times3$ matrix times a symmetric matrix or one
+skew-symmetric off the diagonal, we prove rank $15$ over $\ZZ$ and
+$\FF_2$ and bounds of $13$ to $14$ over $\ZZ[1/2]$ and fields of
+characteristic different from two. For two symmetric inputs,
+Reed's field result and our dyadic upper bound give rank $14$ in
+these latter domains.
 Independently checked LRAT refutations give the binary lower bounds.
 To exclude length $12$ in characteristic different from two, we factor
 the determinant of an output slice and derive an obstruction to
@@ -147,9 +148,21 @@ reduces modulo two without increasing its length. Hence every optimal
 rational algorithm uses a coefficient with an even denominator
 (\cref{cor:denominators}).
 
-The products $\fm{ss}_3$ and $\fm{sw}_3$ with a symmetric first
-input have the same obstruction. Their rational ranks are $13$ or
-$14$. We also study the upper triangle of $AB^T$ for independent inputs~\cite{YL18,SD21},
+The same obstruction holds for the symmetric product $\fm{ss}_3$
+and the mixed product $\fm{sw}_3$. For $\fm{ss}_3$,
+Reed~\cite{Ree26Exact} (Theorems~1.1--1.3 and
+Corollary~1.7) gives geometric border rank $14$ in all characteristics
+and ordinary rank $14$ over every field with at least three elements.
+Reduction modulo three and the dyadic witness give
+\[
+  14=\R_{\FF_3}(\fm{ss}_3)\le\R_{\ZZ[1/2]}(\fm{ss}_3)\le14.
+\]
+Our LRAT proof independently
+recovers his binary lower bound, giving rank $15$ over $\FF_2$ and $\ZZ$.
+In characteristic two the two products coincide. For the field-size
+distinction in order two see Stapleton~\cite{Sta26Card} and Reed~\cite{Ree26Upper}.
+
+We also study the upper triangle of $AB^T$ for independent inputs~\cite{YL18,SD21},
 a bilinear problem distinct from computing $AA^T$~\cite{DPS20}.
 For symmetric inputs of size three, inverting two lowers the rank
 from $11$ to $10$.
@@ -174,8 +187,8 @@ triangle of $AB^T$ for two independent inputs of the same kind.
 
 \begin{table}[htbp]
 \centering
-\caption{Tensor ranks by coefficient domain. Intervals give inclusive
-bounds. A dash indicates that we make no claim.}
+\caption{Bounds proved here. Intervals are inclusive. A dash indicates
+no claim. For the exact rank of $\fm{ss}_3$, see Section~1.1.}
 \label{tab:main-results}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccccc@{}}
@@ -1319,16 +1332,14 @@ bound $14$ of \cref{thm:kt4}.
 \section{Open questions}\label{sec:open}
 
 Inverting two saves one multiplication for $\fm{kg}_3$ and $\fm{st}_3$.
-For $\fm{ss}_3$ and $\fm{sw}_3$ the saving is either one or two.
+For $\fm{ss}_3$, Reed's result~\cite{Ree26Exact} and the dyadic witness
+give the same saving. For $\fm{sw}_3$, our bounds allow a saving of one or two.
 \begin{enumerate}[leftmargin=2em]
-\item \textbf{Can $13$ multiplications suffice?}
-  For $T\in\{\fm{ss}_3,\fm{sw}_3\}$ we have
-  \[
-    13\le \R_\QQ(T)\le\R_D(T)\le14.
-  \]
-  A length-$13$ formula over $D$ would give one over both $\QQ$ and
-  $\FF_3$. A lower bound of $14$ over $\FF_3$ would settle the rank
-  over $D$ but leave the rational rank open.
+\item \textbf{Can incidence counting alone exclude length $13$ over $\FF_3$?}
+  We ask for a direct proof from the slice constraints for
+  $T\in\{\fm{ss}_3,\fm{sw}_3\}$. Such an exclusion would give
+  $\R_D(T)=14$ by reduction modulo three and the matching upper bound.
+  The reduction alone gives no lower bound over $\QQ$.
 
   In a length-$13$ decomposition over $\FF_3$, the $4\times 13$
   parity-check matrix $P$ defines $13$ distinct points in $\PG(3,\FF_3)$ with
@@ -1907,7 +1918,8 @@ the digest while preserving the verified bound.
 
 \clearpage
 \begingroup
-\renewcommand{\bibliofont}{\fontsize{8.9}{10}\selectfont}
+\raggedbottom
+\renewcommand{\bibliofont}{\normalsize}
 \raggedright
 \bibliographystyle{amsplain}
 \bibliography{references}

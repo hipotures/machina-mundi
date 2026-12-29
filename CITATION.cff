@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use these results, formal proofs, or certificates, please cite them as below."
 title: "Machina Mundi: computer-assisted and formally verified results on open problems in mathematics"
 type: software
-version: "1.11.0"
-date-released: "2026-12-28"
+version: "1.11.1"
+date-released: "2026-12-29"
 doi: "10.5281/zenodo.24588312"
 authors:
   - family-names: "Marszałek"
@@ -41,8 +41,9 @@ abstract: >-
   open problems in mathematics. Current problems: the Erdős–Gyárfás conjecture
   (graphs without cycles whose length is a power of two), the rank of
   structured matrix multiplication and the rank of octonion multiplication.
-  Version 1.11.0 includes Tensor Rank of Structured Matrix Products with and
-  without Division by Two and a Lean certificate for octonion multiplication
-  over Z[1/6]. The companion LRAT dataset is available at
+  Version 1.11.1 revises Tensor Rank of Structured Matrix Products with and
+  without Division by Two to credit the prior results of Reed and Stapleton.
+  The LRAT certificates and the Lean proofs are unchanged from v1.11.0.
+  The companion LRAT dataset is available at
   https://doi.org/10.5281/zenodo.25730204. Adapted graph code and published
   flip-cpd schemes retain their MIT licenses.
