@@ -204,6 +204,9 @@ def affine(p):
 
 
 def verify(mats,known,stats,depth=0,table=None):
+    # At every node, including after substitutions, check the constant guards.
+    assert ONE in known and () not in known
+    assert all(g == ONE or any(m for m, _ in g) for g in known)
     stats['nodes']+=1
     stats['depth'] = max(stats['depth'],depth)
     if table is None:
@@ -222,6 +225,7 @@ def verify(mats,known,stats,depth=0,table=None):
         raise ValueError(f'Unresolved cell, rank lower bound {lower}')
     f = min(freq,key=lambda p:(-freq[p],len(p),p))
     assert f not in known
+    assert all(abs(c) == 1 for _, c in f)
     stats['splits']+=1
     verify(mats,known|{f},stats,depth+1,table)   # f != 0
 
@@ -270,6 +274,7 @@ def main():
     assert stats==Counter(cells=3093,nodes=3907,leaves=3500,splits=407,depth=6)
     assert stats['nodes']==stats['cells']+2*stats['splits']-stats['empty']
     print('4986 assignments, 866 orbits. Independent minor check:',dict(stats))
+    print('All nonzero split coefficients are +1 or -1. The only constant guard is 1.')
     print('PASS. Each consistent leaf certifies rank >= 14 away from characteristic 2.')
 
 

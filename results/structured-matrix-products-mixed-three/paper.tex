@@ -79,7 +79,7 @@
 
 \subjclass[2020]{15A69, 68Q17, 14N07}
 \keywords{tensor rank, border rank, bilinear complexity, structured matrix multiplication, border apolarity}
-\date{29 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25737939}{doi:10.5281/zenodo.25737939}}
+\date{Version 2 \enspace\textperiodcentered\enspace 29 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25738820}{doi:10.5281/zenodo.25738820}}
 
 \begin{document}
 \begin{abstract}
@@ -93,7 +93,9 @@ In all other characteristics we exclude border rank $13$ by comparing
 two bounds on the dimension of a space of polynomials of bidegree $(1,2)$.
 A symmetric matrix identity gives an upper bound of $109$. A
 computer-assisted calculation of minors of order at most three gives
-a lower bound of $110$.
+a lower bound of $110$. We prove that $110$ is the minimum when the
+space in bidegree $(1,1)$ varies freely among the $23$-dimensional
+subspaces of the kernel of multiplication.
 \end{abstract}
 \maketitle
 
@@ -125,23 +127,22 @@ tensor after extension to $\overline K$ belongs to the Zariski closure
 of the tensors of rank at most $r$.
 
 \begin{theorem}\label{thm:main}
-For every field $K$, the mixed product satisfies
+For every field $K$ of characteristic different from two,
 \[
- \bR_{\overline K}(\sw)=14,\qquad
- \R_K(\sw)=
- \begin{cases}
- 15 &\text{if } K\cong\FF_2,\\
- 14 &\text{if } |K|\ge3.
- \end{cases}
+ \bR_{\overline K}(\sw)=\R_K(\sw)=14 .
 \]
-Moreover, $\R_{\ZZ}(\sw)=15$ and $\R_{\ZZ[1/2]}(\sw)=14$.
 \end{theorem}
 
-For two symmetric inputs, denoted by $\ssym$, Reed
-\cite[Theorems 1.1--1.3]{Ree26Exact} gives the same field
-classification. This settles the mixed problem in characteristic two,
-where $W_3=S_3$. In all other characteristics, changing the off-diagonal signs alters
-the available symmetries.
+\begin{corollary}\label{cor:all}
+Over every field $K$ the geometric border rank is $14$. The ordinary
+rank is $14$ if $|K|\ge3$ and $15$ if $K\cong\FF_2$.
+Moreover, $\R_{\ZZ}(\sw)=15$ and $\R_{\ZZ[1/2]}(\sw)=14$.
+\end{corollary}
+
+In characteristic two, $W_3=S_3$, so Reed's results for two symmetric
+inputs $\ssym$ \cite[Theorems 1.1--1.3]{Ree26Exact} supply the remaining
+field cases of \cref{cor:all}. In other characteristics, changing the
+off-diagonal signs alters the available symmetries.
 For the mixed product the earlier bounds were $13\le\R_K(\sw)\le14$
 in these characteristics \cite{MM}. See also \cite{MM,Data} for the binary and integral ranks.
 The upper bounds use formulas from the structured matrix multiplication
@@ -228,10 +229,13 @@ The fibre is $\TT$-stable by \eqref{eq:action}. In Pl\"ucker
 coordinates choose a one-parameter subgroup separating the distinct
 weights in each factor. Its integer exponents need only avoid
 finitely many proper hyperplanes. Apply it to a point of the fibre.
-Divide each projective vector by its lowest power of the parameter
-and set the parameter to zero. Each surviving vector has a single
-weight. The limit belongs to the closed fibre, and its three lines
-are fixed by $\TT$. Hence all three subspaces are $\TT$-stable.
+Dividing each Pl\"ucker vector by its lowest power of the parameter
+$t$ gives polynomial coordinates, at least one of which is nonzero
+at $t=0$ in each factor. They define a morphism from $\mathbb A^1$
+to the product of projective spaces. Its image for $t\ne0$ lies in
+the closed fibre, so the value at zero lies there as well. Each
+surviving vector has a single weight. Thus all three Pl\"ucker
+lines are fixed by $\TT$, and the three subspaces are $\TT$-stable.
 \end{proof}
 
 \section{An upper bound from symmetric matrices}\label{sec:upper}
@@ -336,7 +340,8 @@ give the required upper bound
 
 \section{A lower bound from an exterior product}\label{sec:dual}
 
-We next show that $I_{110}$ alone forces $\dim(B\cdot I_{110})\ge110$.
+We now retain only $I_{110}\subseteq\ker\mu$ and $\dim I_{110}=23$.
+We determine the minimum of $\dim(B\cdot I_{110})$ under these two conditions.
 The product map $\mu$ is surjective, since $E_{ii}Y$ realizes any
 prescribed row $i$ with all other rows zero. In dual coordinates put
 \[
@@ -344,7 +349,7 @@ prescribed row $i$ with all other rows zero. In dual coordinates put
  D=(A^*\otimes B^*)/P,\qquad E=\widehat E/P.
 \]
 The incidence $I_{110}\subseteq\ker\mu$ gives $P\subseteq\widehat E$,
-with respective dimensions $9$ and $13$. Hence $E$ is a $\TT$-stable
+with respective dimensions $9$ and $13$. Hence $E$ is a
 four-dimensional subspace of the $27$-dimensional space $D$.
 Conversely $\widehat E$ is determined as the inverse image of $E$.
 
@@ -372,10 +377,17 @@ equality gives $\dim Q=6\binom62-48=42$, while
 $\dim(E\otimes B^*)=24$.
 
 \begin{proposition}\label{prop:lower}
-Under the hypotheses of \cref{lem:limit},
+For every $23$-dimensional subspace $I_{110}\subseteq\ker\mu$,
 $\dim(B\cdot I_{110})\ge110$.
 \end{proposition}
 \begin{proof}
+First, $\rk\BL_E\ge14$ for \emph{every} four-plane $E\subset D$.
+Indeed, the locus $\rk\BL_E\le13$ in $\Gr(4,D)$ is closed, since
+on each Grassmannian chart it is cut out by minors. It is
+$\TT$-stable by equivariance of $\Lambda$ and stability of $P$.
+If nonempty it would contain a $\TT$-fixed point by the Pl\"ucker
+coordinate argument of \cref{lem:limit}, contradicting \cref{lem:finite}.
+
 Consider multiplication $m:I_{110}\otimes B\to A\otimes\Sym^2 B$.
 A functional on the target is a tensor in $A^*\otimes B^*\otimes B^*$
 symmetric in the last two factors. It lies in $\ker m^*$ precisely
@@ -399,6 +411,34 @@ Subtracting from the dimension of the target of $m$ yields
 
 The contradiction between \eqref{eq:upper} and \eqref{eq:lower}
 excludes border rank at most thirteen once \cref{lem:finite} is proved.
+
+\begin{corollary}[Sharpness]\label{cor:sharp}
+The minima of $\rk\BL_E$ over $\Gr(4,D)$ and of $\dim(B\cdot I_{110})$
+over $\Gr(23,\ker\mu)$ are $14$ and $110$, respectively.
+\end{corollary}
+\begin{proof}
+Let $\alpha(X)=X_{00}$. We claim that $P\cap(\alpha\otimes B^*)=0$.
+A linear combination of the entries of $XY$ in this intersection
+vanishes whenever $X_{00}=0$. Taking $X=E_{11}$ and then $X=E_{22}$
+forces all coefficients in rows $1$ and $2$ to vanish, since either
+row of $Y$ can be prescribed arbitrarily. Taking $X=E_{01}+E_{10}$
+then eliminates row $0$.
+
+For any four-plane $U\subset B^*$, the image of $\alpha\otimes U$ in
+$D$ is therefore a four-plane $E$. The image of $\BL_E$ is the
+projection of $\alpha\otimes(U\wedge B^*)$ to $Q$. Extend a basis
+of $U$ to a basis of $B^*$. Only the wedge of the last two basis
+vectors is missing from $U\wedge B^*$, so
+\[
+  \rk\BL_E\le\dim(U\wedge B^*)=\binom62-\binom22=14.
+\]
+Equality follows from the proof of \cref{prop:lower}. Taking
+$I_{110}=\ann(P+\alpha\otimes U)$ in \eqref{eq:lower} gives $110$.
+\end{proof}
+
+The $\binom64=15$ choices of a coordinate four-plane $U$ already
+give $\TT$-stable examples. None can be completed to a triple as in
+\cref{lem:limit}, since that would also impose \eqref{eq:upper}.
 
 \section{Proof of the finite calculation}\label{sec:finite}
 
@@ -580,6 +620,10 @@ Total&3093&407&3500&6\\
 
 The calculation in \cref{tab:cases} visits $3093+2\cdot407=3907$
 nodes. It encounters no empty branch and no unresolved case.
+All nonzero coefficients of the $407$ chosen normalized splitting
+polynomials are $\pm1$. The only constant that occurs in $G$ is $1$.
+These checks concern the branch conditions. Normalizing other minors
+can still require division by two.
 The cell cover and the exhaustive splits prove $\rk\BL_E\ge14$ for every $\TT$-stable four-plane.
 This completes the proof of \cref{lem:finite}.
 
@@ -593,8 +637,13 @@ from \cite{flipcpd} gives the reverse bound by base change. Indeed
 \[
  14\le\bR_{\overline K}(\mu)\le\R_{\overline K}(\mu)
        \le\R_K(\mu)\le14.
+ \qedhere
 \]
+\end{proof}
 
+\begin{proof}[Proof of \cref{cor:all}]
+By \cref{thm:main} only the fields of characteristic two remain
+for the field classification.
 In characteristic two, $W_3=S_3$. Reed's geometric lower and upper
 bounds \cite[Theorem 1.2]{Ree26Exact} give border rank $14$.
 The parametric construction in \cite[Proposition 2.1]{Ree26Exact}
@@ -642,7 +691,8 @@ geometric reduction is a written proof.
 Gemini (Google, via Antigravity CLI) proposed the border-apolarity
 argument for the mixed product and carried out the initial computations.
 Codex (OpenAI) reconstructed the argument, developed the independent
-verification by minors and assisted in writing and revising the text.
+verification by minors and assisted in writing and revising the text,
+including the sharpness argument in \cref{cor:sharp}.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

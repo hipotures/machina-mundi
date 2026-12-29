@@ -16,7 +16,7 @@ Use the preprint DOI to cite an individual paper.
 
 | Problem | Result | Date and release | Category | Artifacts |
 |---|---|---|:-:|---|
-| [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three](results/structured-matrix-products-mixed-three/) | **29 Dec 2026**<br>[Preprint · DOI](https://doi.org/10.5281/zenodo.25737939) | Proof + Python | [PDF](results/structured-matrix-products-mixed-three/paper.pdf) · [TeX](results/structured-matrix-products-mixed-three/paper.tex) · [Python](results/structured-matrix-products-mixed-three/verify_mixed_standalone.py) · [Checks](results/structured-matrix-products-mixed-three/README.md#verification) |
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three](results/structured-matrix-products-mixed-three/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25738820) | Proof + Python | [PDF](results/structured-matrix-products-mixed-three/paper.pdf) · [TeX](results/structured-matrix-products-mixed-three/paper.tex) · [Python](results/structured-matrix-products-mixed-three/verify_mixed_standalone.py) · [Checks](results/structured-matrix-products-mixed-three/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products](results/structured-matrix-products-uniform-bounds/) | **29 Dec 2026**<br>[Preprint · DOI](https://doi.org/10.5281/zenodo.25737935) | Proof | [PDF](results/structured-matrix-products-uniform-bounds/paper.pdf) · [TeX](results/structured-matrix-products-uniform-bounds/paper.tex) · [Python](results/structured-matrix-products-uniform-bounds/check_patterns.py) · [Checks](results/structured-matrix-products-uniform-bounds/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings](results/symmetric-matrix-products-semilocal/) | **29 Dec 2026**<br>[Preprint · DOI](https://doi.org/10.5281/zenodo.25737947) | Proof | [PDF](results/symmetric-matrix-products-semilocal/paper.pdf) · [TeX](results/symmetric-matrix-products-semilocal/paper.tex) · [Python](results/symmetric-matrix-products-semilocal/check_hyperplanes.py) · [Checks](results/symmetric-matrix-products-semilocal/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor rank of structured matrix products with and without division by two](results/structured-matrix-products-char2-separations/) | **29 Dec 2026**<br>[v1.11.1](https://github.com/hipotures/machina-mundi/releases/tag/v1.11.1) · [Zenodo](https://doi.org/10.5281/zenodo.25737575) | B | [PDF](results/structured-matrix-products-char2-separations/paper.pdf) · [TeX](results/structured-matrix-products-char2-separations/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Rust](results/structured-matrix-products-char2-separations/src) · [Data](results/structured-matrix-products-char2-separations/data) · [LRAT dataset](https://doi.org/10.5281/zenodo.25730204) |
@@ -61,11 +61,11 @@ Newest first · [Back to the catalog](#catalog)
 ### [Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three](results/structured-matrix-products-mixed-three/paper.pdf)
 
 **29 Dec 2026** · Structured matrix multiplication · Proof + Python · 8 pages ·
-[Zenodo preprint, DOI 10.5281/zenodo.25737939](https://doi.org/10.5281/zenodo.25737939)
+[Zenodo preprint v2, DOI 10.5281/zenodo.25738820](https://doi.org/10.5281/zenodo.25738820)
 
 For a symmetric 3 × 3 matrix times a matrix with free diagonal and opposite off-diagonal entries, the geometric border rank is **14** over every field. The ordinary rank is **14** over fields with at least three elements and **15** over 𝔽₂.
 
-Outside characteristic two, a rank-13 degeneration would force the same polynomial space to have dimension at most 109 and at least 110. The second inequality uses an exact Python check of minors on 3,093 parameter cells. In characteristic two the two input spaces coincide, and [Reed’s symmetric result](https://doi.org/10.5281/zenodo.25469924) applies.
+Outside characteristic two, a rank-13 degeneration would force the same polynomial space to have dimension at most 109 and at least 110. The second inequality uses an exact Python check of minors on 3,093 parameter cells. Version 2 shows that 110 is the exact minimum when only the 23-dimensional subspace of the multiplication kernel is constrained. In characteristic two the two input spaces coincide, and [Reed’s symmetric result](https://doi.org/10.5281/zenodo.25469924) applies.
 
 [PDF](results/structured-matrix-products-mixed-three/paper.pdf) · [TeX](results/structured-matrix-products-mixed-three/paper.tex) · [References](results/structured-matrix-products-mixed-three/references.bib) · [Verification](results/structured-matrix-products-mixed-three/README.md#verification)
 
@@ -123,7 +123,7 @@ terms (Corollary 2.2).
 For `ss₃` and `sw₃`, Table 1 gives the paper's bounds of 15 over ℤ
 and 13–14 over ℤ[1/2]. For `ss₃`, [Reed's result over 𝔽₃](https://doi.org/10.5281/zenodo.25469924)
 and the dyadic formula give the exact rank **14** over ℤ[1/2].
-The later [mixed-product preprint](https://doi.org/10.5281/zenodo.25737939) establishes the same exact value for `sw₃`.
+The later [mixed-product preprint](https://doi.org/10.5281/zenodo.25738820) establishes the same exact value for `sw₃`.
 For the upper triangle of a product of two symmetric matrices (`st₃`),
 inverting two lowers the rank from 11 to 10.
 
@@ -479,7 +479,7 @@ category-A witnesses are proved 2-connected.
 **Standalone preprints, 29 December 2026**
 
 - [General lower bounds](https://doi.org/10.5281/zenodo.25737935) cover all dimensions n ≥ 2 and every field, including characteristic two.
-- [The mixed product of order three](https://doi.org/10.5281/zenodo.25737939) closes the earlier 13–14 interval for `sw₃` at 14 over ℤ[1/2] and all fields of characteristic different from two.
+- [The mixed product of order three](https://doi.org/10.5281/zenodo.25738820) closes the earlier 13–14 interval for `sw₃` at 14 over ℤ[1/2] and all fields of characteristic different from two.
 - [One linear constraint](https://doi.org/10.5281/zenodo.25737947) gives the exact cost of symmetric left multiplication at width m over semilocal rings.
 
 **Earlier results by release**
