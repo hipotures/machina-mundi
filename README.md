@@ -16,9 +16,9 @@ Use the preprint DOI to cite an individual paper.
 
 | Problem | Result | Date and release | Category | Artifacts |
 |---|---|---|:-:|---|
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings](results/symmetric-matrix-products-semilocal/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25739725) | Proof | [PDF](results/symmetric-matrix-products-semilocal/paper.pdf) · [TeX](results/symmetric-matrix-products-semilocal/paper.tex) · [Python](results/symmetric-matrix-products-semilocal/check_hyperplanes.py) · [Checks](results/symmetric-matrix-products-semilocal/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products](results/structured-matrix-products-uniform-bounds/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25739178) | Proof | [PDF](results/structured-matrix-products-uniform-bounds/paper.pdf) · [TeX](results/structured-matrix-products-uniform-bounds/paper.tex) · [Python](results/structured-matrix-products-uniform-bounds/check_patterns.py) · [Checks](results/structured-matrix-products-uniform-bounds/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three](results/structured-matrix-products-mixed-three/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25738820) | Proof + Python | [PDF](results/structured-matrix-products-mixed-three/paper.pdf) · [TeX](results/structured-matrix-products-mixed-three/paper.tex) · [Python](results/structured-matrix-products-mixed-three/verify_mixed_standalone.py) · [Checks](results/structured-matrix-products-mixed-three/README.md#verification) |
-| [Structured matrix multiplication](#structured-matrix-multiplication) | [Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings](results/symmetric-matrix-products-semilocal/) | **29 Dec 2026**<br>[Preprint · DOI](https://doi.org/10.5281/zenodo.25737947) | Proof | [PDF](results/symmetric-matrix-products-semilocal/paper.pdf) · [TeX](results/symmetric-matrix-products-semilocal/paper.tex) · [Python](results/symmetric-matrix-products-semilocal/check_hyperplanes.py) · [Checks](results/symmetric-matrix-products-semilocal/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor rank of structured matrix products with and without division by two](results/structured-matrix-products-char2-separations/) | **29 Dec 2026**<br>[v1.11.1](https://github.com/hipotures/machina-mundi/releases/tag/v1.11.1) · [Zenodo](https://doi.org/10.5281/zenodo.25737575) | B | [PDF](results/structured-matrix-products-char2-separations/paper.pdf) · [TeX](results/structured-matrix-products-char2-separations/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Rust](results/structured-matrix-products-char2-separations/src) · [Data](results/structured-matrix-products-char2-separations/data) · [LRAT dataset](https://doi.org/10.5281/zenodo.25730204) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/) | **7 Dec 2026**<br>v1.9.0 | B | [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) · [TeX](results/structured-matrix-products-lower-bounds/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Python](results/structured-matrix-products-lower-bounds/src/verify_proof_bundle.py) · [Data](results/structured-matrix-products-lower-bounds/data) · [Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured matrix products of sizes 4 to 10, with Lean certificates](results/structured-matrix-products-n4-10/) | **2 Dec 2026**<br>v1.8.0 | A (Table 1) | [PDF](results/structured-matrix-products-n4-10/paper.pdf) · [TeX](results/structured-matrix-products-n4-10/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n4-10/src) · [Python](results/structured-matrix-products-n4-10/verify.py) · [Data](results/structured-matrix-products-n4-10/data) |
@@ -55,6 +55,25 @@ Newest first · [Back to the catalog](#catalog)
 
 <table>
 <tr>
+<td width="42%" valign="top"><a href="results/symmetric-matrix-products-semilocal/paper.pdf"><img src="assets/symmetric-matrix-products-semilocal/page1.png" alt="First page of Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings"></a></td>
+<td valign="top">
+
+### [Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings](results/symmetric-matrix-products-semilocal/paper.pdf)
+
+**29 Dec 2026** · Structured matrix multiplication · Proof · 9 pages ·
+[Zenodo preprint v2, DOI 10.5281/zenodo.25739725](https://doi.org/10.5281/zenodo.25739725)
+
+A symmetric 2 × 2 matrix multiplies a 2 × m matrix subject to one primitive linear equation. Over a nonzero commutative semilocal ring the exact cost is **3m − 1** products, except when the equation has a rank-two coefficient matrix over some two-element residue field. The cost then remains **3m**.
+
+Version 2 proves the same classification over local-global rings, the integers and K[x] for every field K. For a primitive integer constraint, the only test is whether its coefficient matrix has rank two modulo two.
+
+Over every field the geometric border rank is **3m − 1**. For an arbitrary right input space over a field, the ordinary rank is at least **d + q**, where d is the dimension of the space and q is the dimension spanned by its rows.
+
+[PDF](results/symmetric-matrix-products-semilocal/paper.pdf) · [TeX](results/symmetric-matrix-products-semilocal/paper.tex) · [References](results/symmetric-matrix-products-semilocal/references.bib) · [Verification](results/symmetric-matrix-products-semilocal/README.md#verification)
+
+</td>
+</tr>
+<tr>
 <td width="42%" valign="top"><a href="results/structured-matrix-products-uniform-bounds/paper.pdf"><img src="assets/structured-matrix-products-uniform-bounds/page1.png" alt="First page of Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products"></a></td>
 <td valign="top">
 
@@ -87,23 +106,6 @@ For a symmetric 3 × 3 matrix times a matrix with free diagonal and opposite off
 Outside characteristic two, a rank-13 degeneration would force the same polynomial space to have dimension at most 109 and at least 110. The second inequality uses an exact Python check of minors on 3,093 parameter cells. Version 2 shows that 110 is the exact minimum when only the 23-dimensional subspace of the multiplication kernel is constrained. In characteristic two the two input spaces coincide, and [Reed’s symmetric result](https://doi.org/10.5281/zenodo.25469924) applies.
 
 [PDF](results/structured-matrix-products-mixed-three/paper.pdf) · [TeX](results/structured-matrix-products-mixed-three/paper.tex) · [References](results/structured-matrix-products-mixed-three/references.bib) · [Verification](results/structured-matrix-products-mixed-three/README.md#verification)
-
-</td>
-</tr>
-<tr>
-<td width="42%" valign="top"><a href="results/symmetric-matrix-products-semilocal/paper.pdf"><img src="assets/symmetric-matrix-products-semilocal/page1.png" alt="First page of Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings"></a></td>
-<td valign="top">
-
-### [Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings](results/symmetric-matrix-products-semilocal/paper.pdf)
-
-**29 Dec 2026** · Structured matrix multiplication · Proof · 7 pages ·
-[Zenodo preprint, DOI 10.5281/zenodo.25737947](https://doi.org/10.5281/zenodo.25737947)
-
-A symmetric 2 × 2 matrix multiplies a 2 × m matrix subject to one primitive linear equation. Over a nonzero commutative semilocal ring the exact cost is **3m − 1** products, except when the equation has a rank-two coefficient matrix over some two-element residue field. The cost then remains **3m**.
-
-In particular, making the first two columns a symmetric block saves one product over 𝔽₄ and none over 𝔽₂, even with arbitrarily many free columns. The geometric border rank over every field is **3m − 1**.
-
-[PDF](results/symmetric-matrix-products-semilocal/paper.pdf) · [TeX](results/symmetric-matrix-products-semilocal/paper.tex) · [References](results/symmetric-matrix-products-semilocal/references.bib) · [Verification](results/symmetric-matrix-products-semilocal/README.md#verification)
 
 </td>
 </tr>
@@ -480,9 +482,9 @@ category-A witnesses are proved 2-connected.
 
 **Standalone preprints, 29 December 2026**
 
+- [One linear constraint](https://doi.org/10.5281/zenodo.25739725) gives the exact cost of symmetric left multiplication at width m over semilocal and local-global rings, ℤ and K[x].
 - [General lower bounds](https://doi.org/10.5281/zenodo.25739178) cover all dimensions n ≥ 2 and every field, including characteristic two.
 - [The mixed product of order three](https://doi.org/10.5281/zenodo.25738820) closes the earlier 13–14 interval for `sw₃` at 14 over ℤ[1/2] and all fields of characteristic different from two.
-- [One linear constraint](https://doi.org/10.5281/zenodo.25737947) gives the exact cost of symmetric left multiplication at width m over semilocal rings.
 
 **Earlier results by release**
 

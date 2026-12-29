@@ -40,7 +40,7 @@ def koszul(X):
     return tuple(matmul(D[i], X[j]) ^ matmul(D[j], X[i]) for i, j in pairs)
 
 
-# Construct the inverse from the original definition, without formula (1).
+# Construct the inverse from the original definition, without the coordinate formula for Phi.
 phi = {}
 for X in product(range(16), repeat=3):
     key = koszul(X)

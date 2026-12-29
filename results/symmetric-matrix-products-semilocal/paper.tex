@@ -23,7 +23,7 @@
 \hypersetup{
   pdftitle={Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings},
   pdfauthor={Andrzej Marszałek},
-  pdfkeywords={bilinear complexity, tensor rank, semilocal rings, matrix multiplication}
+  pdfkeywords={bilinear complexity, tensor rank, semilocal rings, local-global rings, matrix multiplication}
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -51,23 +51,25 @@
 \urladdr{https://github.com/hipotures/machina-mundi}
 
 \subjclass[2020]{15A69, 68Q17, 13H99}
-\keywords{bilinear complexity, matrix multiplication, tensor rank, border rank, semilocal ring, finite field}
-\date{29 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25737947}{doi:10.5281/zenodo.25737947}}
+\keywords{bilinear complexity, matrix multiplication, tensor rank, border rank, semilocal ring, local-global ring}
+\date{Version 2 \enspace\textperiodcentered\enspace 29 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25739725}{doi:10.5281/zenodo.25739725}}
 
 \begin{document}
 \begin{abstract}
-Let a symmetric two-by-two matrix multiply a $2\times m$ matrix subject to
-one primitive linear equation. Over a nonzero commutative semilocal ring
-the product requires exactly $3m-1$ bilinear multiplications, with one
-exception. If the coefficient matrix of the equation has rank two over
-some residue field of order two, the cost is $3m$, the same as for an
-unrestricted right input. The $3m-1$ formula uses two products shared by
-all the columns and allows nonprincipal coefficient ideals after a unit
-pivot. For the exceptional lower bound, a Koszul flattening confines
-all summands to a common line after projection. This forces six
-independent contributions on the first two columns and rules out any
-saving through the remaining columns. Over every field the geometric
-border rank is $3m-1$.
+Let a symmetric two-by-two matrix multiply a $2\times m$ matrix
+subject to one primitive linear equation. Over a nonzero commutative
+semilocal ring the exact bilinear rank is $3m-1$, except when the
+coefficient matrix has rank two over some two-element residue field.
+In that case the rank is $3m$. We prove the same classification over
+local-global rings, the integers and univariate polynomial rings over
+fields. One formula with two shared products attains $3m-1$ whenever
+a saving is possible. In the exceptional binary case, a Koszul
+flattening shows that a putative saving would force six independent
+contributions on the first two columns, leaving too few products for
+the remaining columns. Over every field the geometric border rank is
+$3m-1$. For an arbitrary right input space over a field, we also prove
+the sharp lower bound $d+q$ for ordinary rank, where $d$ is the dimension
+of the space and $q$ is the dimension spanned by its rows.
 \end{abstract}
 
 \maketitle
@@ -107,8 +109,8 @@ linear combinations, including multiplication by fixed scalars, is
 excluded.
 
 A ring is \emph{semilocal} if it has finitely many maximal ideals.
-For a maximal ideal $\mm$ let $k_\mm=R/\mm$ and let $H_\mm$ denote the
-image of $H$ over $k_\mm$.
+For a maximal ideal $\mm$ let $k_\mm=R/\mm$ and write $H_\mm$ for
+the reduction of $H$ over $k_\mm$.
 
 \begin{theorem}\label{main}
 Let $R$ be semilocal and $H$ primitive. Then
@@ -132,6 +134,29 @@ For instance, take $m\ge2$ and impose $B_{12}=B_{21}$. The exact cost
 drops from $3m$ to $3m-1$ when the field is extended from $\F_2$ to
 $\F_4$. Thus the size of the field matters even within characteristic two.
 
+A ring is \emph{local-global} (an LG-ring) if a polynomial over it
+in finitely many variables takes a unit value whenever its reduction
+takes a nonzero value over each residue field
+\cite[\S1.1(ii)]{GN25}. Every semilocal ring has this property.
+Indeed, one can lift the finitely many tuples simultaneously by the
+Chinese remainder theorem. The resulting value lies outside every
+maximal ideal.
+
+\begin{theorem}\label{extension}
+The formula in Theorem~\ref{main}, including the equality with the
+maximum of the residue-field ranks, also holds for primitive $H$ over
+any LG-ring, over $\Z$ and over $K[x]$ for every field $K$.
+\end{theorem}
+
+For example, an arbitrary nonempty product of local rings is an
+LG-ring. The residue field of each factor is a residue field of the
+product by projection. For a polynomial satisfying the hypothesis,
+lift a tuple giving a nonzero value in each such field to its local
+factor. Assemble these lifts coordinatewise to obtain a unit value
+in the product. For infinitely many nonzero
+factors the kernels of the maps to their residue fields give infinitely
+many distinct maximal ideals.
+
 \subsection{Related results and the two issues at arbitrary width}
 For one unrestricted column over $\mathbb C$, the rank is the
 order-two case of the symmetric matrix--vector result of Ye and
@@ -149,8 +174,10 @@ The lower bound six on the first block alone does not preclude such
 sharing. We prove that any putative saving would force six independent
 maps on that block, all of which can be eliminated from the computation
 on the free columns. Second, over a ring, a single pivot can leave
-several coefficients generating a nonprincipal ideal. We give one
-formula that uses all these coefficients simultaneously.
+several coefficients generating a nonprincipal ideal. Our formula uses
+all these coefficients simultaneously.
+An additional parameter lets us handle $\Z$ and $K[x]$ even when the
+units required by the semilocal construction are unavailable.
 
 \section{Constructing the algorithm over a ring}\label{upper}
 
@@ -165,9 +192,9 @@ $A'B'=P^{-\trans}ABQ$. All changes are invertible. Thus any invertible
 row and column operations on $H$ preserve the bilinear rank.
 
 \begin{lemma}\label{normalize}
-Assume the hypotheses of Theorem~\ref{main} and that no binary residue
-field gives a rank-two reduction of $H$. After the changes~\eqref{transforms},
-the right input has the form
+Let $R$ be an LG-ring and $H$ primitive. Suppose that no two-element
+residue field gives a rank-two reduction of $H$. After the
+changes~\eqref{transforms}, the right input has the form
 \begin{equation}\label{normal}
  B=\begin{pmatrix}
   u & v_2 & \cdots & v_m\\
@@ -180,63 +207,100 @@ where $u,v_j,w_j$ are free.
 
 \begin{proof}
 Over each residue field $H_\mm$ has rank one or two by primitivity.
-Use row and column operations over $k_\mm$ to put a $1$ in position
-$(2,1)$. In rank one take every other entry zero. In rank two
-take the only other nonzero entry to be $-\ell_\mm$ in position
-$(1,2)$, where $\ell_\mm\notin\{0,1\}$. This choice is possible by
-the hypothesis on the binary residue fields.
+When $m=1$ only rank one occurs. Use row and column operations over
+$k_\mm$ to put a $1$ in position $(2,1)$. In rank one take every other
+entry zero. In rank two take the only other nonzero entry to be
+$-\ell_\mm$ in position $(1,2)$, with $\ell_\mm\notin\{0,1\}$.
+The hypothesis on two-element residue fields permits this choice.
 
-Distinct maximal ideals are comaximal. By the Chinese remainder theorem
-we can lift the row and column transformations entry by entry,
-simultaneously for all the maximal ideals. Each lifted determinant is
-nonzero modulo every maximal ideal and hence a unit. Apply these
-invertible transformations over $R$.
+We encode all the unit conditions in one polynomial. For variable
+square matrices $L,N$ of sizes $2,m$ respectively put
+\[
+ X=LHN,\quad d=X_{21},\quad
+ \Delta_j=dX_{1j}-X_{11}X_{2j},\quad
+ f(L,N)=\det(L)\det(N)\,d\prod_{j=2}^m(d+\Delta_j).
+\]
+The transformations just chosen give a nonzero value of $f$ in each
+residue field. Indeed $d=1$, and the factors in the product are $1$
+or $1-\ell_\mm$. The LG property gives $L,N$ over $R$ with $f(L,N)$
+a unit. In particular both matrices are invertible, and $d$ and each
+$d+\Delta_j$ are units.
 
-The entry in position $(2,1)$ now reduces to $1$ everywhere. Scale it
-to $1$, clear the other entry in its column by a row operation, then
-clear the rest of its row by column operations. These steps reduce to
-the identity in every residue field. Write the remaining entries of
-the first row as $-\lambda_j$ for $j\ge2$. Each $\lambda_j$ reduces
-to zero or to the chosen $\ell_\mm$, so $1-\lambda_j$ is a unit.
-The resulting equation is precisely~\eqref{normal}.
+In $X$ subtract $X_{11}/d$ times row two from row one. Scale row two
+by $d^{-1}$ and use the first column to clear the rest of that row.
+The remaining entries of row one are $\Delta_j/d$. The equation now
+has the form~\eqref{normal} with $\lambda_j=-\Delta_j/d$, since
+$1-\lambda_j=(d+\Delta_j)/d$.
 \end{proof}
 
 \subsection{Two shared products}
-We describe the calculation in normalized coordinates. It works over
-any commutative ring whenever~\eqref{normal} holds. With all sums below
-over $2\le j\le m$, form
-\begin{equation}\label{shared}
- F=(a-b)\Big(u+\sum_j v_j\Big),\qquad
- G=b\Big(u+\sum_j\big((1+\lambda_j)v_j+w_j\big)\Big).
+Over any commutative ring, keep the shape of $B$ in~\eqref{normal}
+and replace the unit condition on $1-\lambda_j$ by the following one.
+For one common $t\in R$ and elements $s_j,h_j\in R$ suppose that
+\begin{equation}\label{parameters}
+ \lambda_j=t s_j h_j,\qquad s_j-t\in R^\times\qquad(2\le j\le m).
 \end{equation}
-For each $j\ge2$, abbreviate $\lambda=\lambda_j$, $v=v_j$ and $w=w_j$.
-Compute
+In Lemma~\ref{normalize} take $t=1$, $s_j=\lambda_j$ and $h_j=1$.
+Neither $t$ nor $s_j$ needs to be a unit in~\eqref{parameters}.
+
+With all sums over $2\le j\le m$, form the two products
+\begin{equation}\label{shared}
+ F=(a-tb)\Big(u+\sum_j th_jv_j\Big),\qquad
+ G=b\Big(u+\sum_j h_j\big((t+s_j)v_j+w_j\big)\Big).
+\end{equation}
+For each $j\ge2$ write $s=s_j$, $v=v_j$, $w=w_j$. Compute
 \begin{equation}\label{column}
  \begin{aligned}
- p_j&=\big(a-(1+\lambda)b+\lambda c\big)v,\\
- q_j&=\frac{c-b}{1-\lambda}(\lambda v+w),&
- r_j&=\frac{b-\lambda c}{1-\lambda}(v+w).
+ p_j&=\big(a-(t+s)b+tsc\big)v,\\
+ q_j&=\frac{sc-b}{s-t}(tv+w),&
+ r_j&=\frac{b-tc}{s-t}(sv+w).
  \end{aligned}
 \end{equation}
-The inverses in these expressions are fixed scalars. In particular
-$\lambda$ may be a zero divisor. Set $h_j=\lambda_j q_j+r_j$.
-Expanding the two numerators gives
+The inverses here are fixed scalars. Put $Y_j=tq_j+sr_j$.
+Expansion gives
 \[
  q_j+r_j=bv+cw,\qquad
- h_j=\big((1+\lambda)b-\lambda c\big)v+bw.
+ Y_j=\big((t+s)b-tsc\big)v+bw .
 \]
-Consequently $p_j+h_j=av+bw$. The output columns are
+Thus $p_j+Y_j=av+bw$. With $Z=G-\sum_j h_jY_j$, the outputs are
 \begin{equation}\label{output}
- (AB)_{\bullet j}=\binom{p_j+h_j}{q_j+r_j}\quad(j\ge2),\qquad
- (AB)_{\bullet 1}=
- \binom{F+G-\sum_j(p_j+h_j)}{G-\sum_j h_j}.
+ (AB)_{\bullet j}=\binom{p_j+Y_j}{q_j+r_j}\quad(j\ge2),\qquad
+ (AB)_{\bullet 1}=\binom{tZ+F-\sum_j th_jp_j}{Z}.
 \end{equation}
-Indeed, in the first component the subtractions leave
-$au+b\sum_j\lambda_jv_j$, and in the second they leave
-$bu+c\sum_j\lambda_jv_j$. When $m=1$ the sums are empty and the
-first column is $(au,bu)^\trans$. Thus the cost is $2+3(m-1)=3m-1$.
-In the exceptional case the unrestricted formula in Section~1 still
-costs $3m$. This proves both upper bounds.
+Indeed $Z=bu+c\sum_j\lambda_jv_j$. Substitution in the top entry
+cancels the terms in $c$ and leaves $au+b\sum_j\lambda_jv_j$.
+For $m=1$ the sums are empty and the first column is $(au,bu)^\trans$.
+The cost is $2+3(m-1)=3m-1$. In the exceptional case the unrestricted
+formula in Section~1 still costs $3m$.
+
+\subsection{Integers and polynomial rings}
+Suppose $R=\Z$ or $R=K[x]$. By Smith normal form, primitivity
+gives first invariant factor $1$. When $m=1$ this pivot suffices.
+For $m\ge2$ we may arrange the shape in~\eqref{normal} with
+$\lambda_2=D$ and $\lambda_j=0$ for $j>2$, without any unit condition
+on $1-D$. Here $D$ is the second invariant factor, taken to be zero
+in rank one.
+
+Indeed, over either Euclidean domain choose a nonzero entry of
+smallest Euclidean size among all equivalent matrices. Division with remainder shows it divides its row
+and column. After clearing them it divides every remaining entry as
+well, since adding a remaining row to the pivot row would otherwise
+permit a smaller remainder. It is therefore a unit. Column operations
+on the remaining row give $D$.
+
+Assume $m\ge2$ and no binary reduction has rank two. It suffices to find $t$
+with $D=t(t+1)h_2$ for some $h_2$, since we may then take $s_j=t+1$
+for every $j$ and $h_j=0$ for $j>2$ in~\eqref{parameters}.
+\begin{itemize}[leftmargin=*,nosep]
+\item Over $\Z$, reduction modulo two makes $D$ even. Take $t=1$.
+\item Over $K[x]$ with $|K|>2$, take $t\in K\setminus\{0,-1\}$.
+Then $t(t+1)$ is a unit.
+\item Over $\F_2[x]$ the maps to $\F_2$ are evaluation at $0$ and $1$.
+Thus $D(0)=D(1)=0$, so $x(x+1)$ divides $D$. Take $t=x$.
+\end{itemize}
+For example, $B_{21}=4B_{12}$ over $\Z$ admits the choice
+$(t,s_2,h_2)=(1,2,2)$ even though $1-4$ is not a unit.
+These choices complete the upper bounds.
 
 \section{A lower bound from three slices}\label{koszul}
 
@@ -290,12 +354,62 @@ $r$ by the same summand calculation. The bound is defined by
 vanishing minors, so it holds on the closure as well.
 \end{proof}
 
-In particular the unrestricted rank is $3m$. For a hyperplane
-the lower bound is $3m-1$. Over an algebraic closure the upper
-bound in Section~\ref{upper} attains $3m-1$ since the field is infinite.
-This proves the assertion about geometric border rank. For ordinary
-rank over a field the only remaining case is a rank-two normal over
-$\F_2$.
+In particular the unrestricted rank is $3m$. For a hyperplane the
+lower bound is $3m-1$. Over an algebraic closure the upper bound in
+Section~\ref{upper} attains $3m-1$ since the field is infinite. This
+proves the assertion about geometric border rank.
+
+\subsection{When is the rounded bound exact?}
+For ordinary rank a second estimate accounts for the rows of the
+right inputs. It uses the same idea of evaluating the left forms at
+a rank-one matrix as in~\cite[\S2]{Mar26Bounds}.
+
+\begin{proposition}\label{rowbound}
+Let $U\subseteq K^{2\times m}$ have dimension $d$ and let $q$ be the
+dimension of the span of all rows of members of $U$. The ordinary
+rank on $\Sym_2(K)\times U$ is at least $d+q$. This is the best lower
+bound depending only on $d$ and $q$.
+\end{proposition}
+
+\begin{proof}
+Take a shortest formula and extend scalars to an algebraic closure.
+The dimensions $d,q$ are unchanged and the formula still works.
+Choose $x\ne0$ such that all $\alpha_s(xx^\trans)$ are nonzero.
+This is possible since the three upper entries are the distinct monomials
+$x_1^2,x_1x_2,x_2^2$, each $\alpha_s$ is nonzero and the field is infinite.
+
+Fix a nonzero row $\ell$ with $\ell x=0$. Define
+$E(B)=(\beta_s(B))_s$ and $L(z)=\sum_s z_s\ell C_s$.
+The identity left input shows that $E$ is injective. The image of $L$
+contains $\ell AB$ for all symmetric $A$ and all $B\in U$.
+In fact $\ell A$ ranges over all rows of length two. For instance,
+if $\ell_1\ne0$, set $c=0$ and solve for $b$ and then $a$. The other
+case follows by exchanging the coordinates. Thus $\dim\im L\ge q$.
+But
+\[
+ L\,\operatorname{diag}\big(\alpha_s(xx^\trans)\big) E(B)
+   =\ell xx^\trans B=0.
+\]
+Thus $\ker L$ contains a $d$-dimensional space, giving $r\ge d+q$.
+
+To attain the bound, use $q$ columns and pad with zeros if necessary.
+We have $q\le2d$ and $d\le2q$. For $d\ge q$, take $d-q$ free columns
+and $2q-d$ columns of the form $(z,0)^\trans$. Their costs are three
+and two per column, respectively. For $d<q$, take $q-d$ blocks $zI_2$
+and $2d-q$ columns $(z,0)^\trans$, with a fresh parameter $z$ in
+each block and column. Each block costs three products, one for each
+independent entry of $A$. In either case the dimension is $d$, the rows
+span $q$ dimensions and the cost is $d+q$.
+\end{proof}
+
+Since $d+q-\lceil3d/2\rceil=\lfloor(2q-d)/2\rfloor$, equality in
+Lemma~\ref{flatten} for ordinary rank requires $2q-d\le1$.
+Choose column coordinates that put the row span in the first $q$
+positions and discard the zero columns, a reversible operation.
+For $d=2q$ the resulting space is full and equality holds. For
+$d=2q-1$ it is a hyperplane. By Corollary~\ref{field}, equality
+holds in this case exactly outside the binary rank-two exception.
+We prove the exception next, independently of Proposition~\ref{rowbound}.
 
 \section{Why a binary rank-two constraint saves no product}\label{binary}
 
@@ -461,7 +575,7 @@ completes the proof of Corollary~\ref{field}.
 
 \section{Reduction to residue fields and examples}
 
-\begin{proof}[Proof of Theorem~\ref{main}]
+\begin{proof}[Proof of Theorems~\ref{main} and~\ref{extension}]
 Choose $B_*\in M$ with $h_H(B_*)=1$. The decomposition
 $M=U_H\oplus R B_*$ reduces modulo each maximal ideal $\mm$ to a
 direct sum with first summand $\ker h_{H_\mm}$. Indeed the projection
@@ -480,7 +594,8 @@ attains both bounds.
 The lower bound by every residue field holds over any nonzero
 commutative ring with primitive $H$. In particular, a binary
 rank-two reduction suffices for rank $3m$ even without semilocality.
-Finiteness of the set of maximal ideals enters in Lemma~\ref{normalize}.
+In the absence of this obstruction we have used the ring hypotheses
+only to arrange~\eqref{parameters}.
 
 \begin{example}
 Over $\Z/N\Z$ with $N\ge2$ and primitive $H$, the higher cost occurs
@@ -560,13 +675,18 @@ such polynomial formulas of this length, since order zero would
 yield an exact binary formula by evaluation at zero.
 
 \section*{Supplementary checks and use of AI tools}
-The proofs above are self-contained. The script
-\mbox{\nolinkurl{check_hyperplanes.py}} checks the binary flattening, all
-seven lines and the interpolation identity. The script \mbox{\nolinkurl{check_semilocal.py}} verifies the
-coefficient identities for the shared products and tests the example
-with nonprincipal ideal. The script \mbox{\nolinkurl{check_identities.py}}
-checks the polynomial degeneration and compares five-product
-formulas on the symmetric block over $\F_4$.
+The proofs are self-contained. From the directory containing
+\nolinkurl{paper.tex} in the source archive, run the following
+commands with Python 3.10 or later and its standard library.
+\begin{verbatim}
+python3 -IB check_hyperplanes.py
+python3 -IB check_semilocal.py
+python3 -IB check_identities.py
+\end{verbatim}
+The first script checks the binary flattening, all seven lines and
+the interpolation identity. The second checks the shared products,
+the normalization and examples over rings. The third checks the
+polynomial degeneration and compares five-product formulas over $\F_4$.
 
 OpenAI's Codex assisted substantially with the mathematical arguments,
 the verification scripts and the writing of this paper. Google's
