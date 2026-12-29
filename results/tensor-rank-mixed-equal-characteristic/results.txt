@@ -1,0 +1,54 @@
+
+## incidence.py
+short=False, p=2, incidence rank 20 -> 21, relation length 28, g(C)=1
+short=False, p=3, incidence rank 44 -> 45, relation length 32, g(C)=1
+short=False, p=5, incidence rank 116 -> 117, relation length 52, g(C)=1
+short=False, p=7, incidence rank 220 -> 221, relation length 72, g(C)=1
+short=False, p=11, incidence rank 524 -> 525, relation length 112, g(C)=1
+short=True, p=2, incidence rank 20 -> 21, relation length 28, g(C)=1
+short=True, p=3, incidence rank 32 -> 33, relation length 32, g(C)=1
+short=True, p=5, incidence rank 44 -> 45, relation length 48, g(C)=1
+short=True, p=7, incidence rank 56 -> 57, relation length 60, g(C)=1
+short=True, p=11, incidence rank 68 -> 69, relation length 73, g(C)=1
+short=True, p=101, incidence rank 116 -> 117, relation length 127, g(C)=1
+short=True, p=65537, incidence rank 212 -> 213, relation length 245, g(C)=1
+short=True, p=2147483647, incidence rank 728 -> 729, relation length 760, g(C)=1
+
+## circuit.py
+Horner tests including binary and small fields: 145
+negative     p=2, steps=4, |P|+|I|=28, length=28, g(C)=1
+negative     p=3, steps=5, |P|+|I|=40, length=32, g(C)=1
+negative     p=5, steps=8, |P|+|I|=64, length=47, g(C)=1
+negative     p=7, steps=8, |P|+|I|=60, length=60, g(C)=1
+negative     p=11, steps=9, |P|+|I|=80, length=80, g(C)=1
+Horner       p=65537, steps=11, |P|+|I|=133, length=133, g(C)=1
+Horner       p=2147483647, steps=32, |P|+|I|=348, length=348, g(C)=1
+power        p=17, steps=4, |P|+|I|=65, length=64, g(C)=1
+power        p=257, steps=5, |P|+|I|=80, length=79, g(C)=1
+power        p=65537, steps=6, |P|+|I|=95, length=94, g(C)=1
+power        p=31, steps=5, |P|+|I|=65, length=62, g(C)=1
+power        p=127, steps=6, |P|+|I|=75, length=73, g(C)=1
+power        p=2147483647, steps=10, |P|+|I|=125, length=123, g(C)=1
+power        p=2305843009213693951, steps=11, |P|+|I|=140, length=138, g(C)=1
+power        p=170141183460469231731687303715884105727, steps=14, |P|+|I|=175, length=173, g(C)=1
+same program p=23, steps=7, |P|+|I|=90, length=87, g(C)=1
+same program p=89, steps=7, |P|+|I|=90, length=88, g(C)=1
+
+## fano.py
+length 28 dimensions [3, 7, 7]
+deletion dimensions [25, 14, 14]
+rank J, augmented rank 146 147
+contraction with integer sum 18 divided by two mod 2 1
+
+## check_global.py
+b=1, t=42, flips=0, r=1852, N=56, pair ranks=[1796, 1796, 1796], mixed lower bound=5389
+b=1, t=42, flips=589, r=2441, N=56, pair ranks=[2385, 2385, 2385], mixed lower bound=7156
+b=1, t=44, flips=1232, r=3258, N=58, pair ranks=[3200, 3200, 3200], mixed lower bound=9601
+b=2, t=84, flips=4687, r=11919, N=112, pair ranks=[11807, 11807, 11807], mixed lower bound=35423
+b=1, t=151, flips=4228, r=27226, N=165, pair ranks=[27061, 27061, 27061], mixed lower bound=81184
+
+## check_dual.py
+Binary constructions at N = 1 through 20 passed
+N = 165, length = 27226, pair dimensions = 27061 each, sum = 81183
+
+PASS 5 scripts

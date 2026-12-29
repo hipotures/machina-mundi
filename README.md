@@ -16,6 +16,7 @@ Use the preprint DOI to cite an individual paper.
 
 | Problem | Result | Date and release | Category | Artifacts |
 |---|---|---|:-:|---|
+| [Tensor rank over local rings](#tensor-rank-over-local-rings) | [An Unbounded Tensor Rank Separation Between Mixed and Equal Characteristic](results/tensor-rank-mixed-equal-characteristic/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25753711) | Proof | [PDF](results/tensor-rank-mixed-equal-characteristic/paper.pdf) · [TeX](results/tensor-rank-mixed-equal-characteristic/paper.tex) · [Python](results/tensor-rank-mixed-equal-characteristic/run.py) · [Checks](results/tensor-rank-mixed-equal-characteristic/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings](results/symmetric-matrix-products-semilocal/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25739725) | Proof | [PDF](results/symmetric-matrix-products-semilocal/paper.pdf) · [TeX](results/symmetric-matrix-products-semilocal/paper.tex) · [Python](results/symmetric-matrix-products-semilocal/check_hyperplanes.py) · [Checks](results/symmetric-matrix-products-semilocal/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products](results/structured-matrix-products-uniform-bounds/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25739178) | Proof | [PDF](results/structured-matrix-products-uniform-bounds/paper.pdf) · [TeX](results/structured-matrix-products-uniform-bounds/paper.tex) · [Python](results/structured-matrix-products-uniform-bounds/check_patterns.py) · [Checks](results/structured-matrix-products-uniform-bounds/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three](results/structured-matrix-products-mixed-three/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25738820) | Proof + Python | [PDF](results/structured-matrix-products-mixed-three/paper.pdf) · [TeX](results/structured-matrix-products-mixed-three/paper.tex) · [Python](results/structured-matrix-products-mixed-three/verify_mixed_standalone.py) · [Checks](results/structured-matrix-products-mixed-three/README.md#verification) |
@@ -38,7 +39,7 @@ as a tree, and figures from the collection.
 
 **Proof** indicates a written proof with optional computational checks.
 **Proof + Python** indicates a written argument that depends on a reproducible exact Python calculation.
-These three standalone preprints have no Lean formalization.
+These four standalone preprints have no Lean formalization.
 
 **Categories.** **A**: every claim is proved by the Lean kernel; no external
 computation is trusted. **B**: computer-assisted; Lean proves the reductions
@@ -54,6 +55,25 @@ Each result has a folder under `results/`. Formalized results have corresponding
 Newest first · [Back to the catalog](#catalog)
 
 <table>
+<tr>
+<td width="42%" valign="top"><a href="results/tensor-rank-mixed-equal-characteristic/paper.pdf"><img src="assets/tensor-rank-mixed-equal-characteristic/page1.png" alt="First page of An Unbounded Tensor Rank Separation Between Mixed and Equal Characteristic"></a></td>
+<td valign="top">
+
+### [An Unbounded Tensor Rank Separation Between Mixed and Equal Characteristic](results/tensor-rank-mixed-equal-characteristic/paper.pdf)
+
+**29 Dec 2026** · Tensor rank over local rings · Proof · 11 pages ·
+[Zenodo preprint v1, DOI 10.5281/zenodo.25753711](https://doi.org/10.5281/zenodo.25753711)
+
+Place a binary tensor T in the maximal ideal of either ℤ/4ℤ or the dual numbers over 𝔽₂. If the resulting tensor is a sum of at most 27,226 simple tensors, how large can the binary rank of T be?
+
+The maximum is **at least 81,184** over ℤ/4ℤ and **exactly 81,183** over the binary dual numbers. A relation from the Fano plane accounts for the extra unit in the lower bound.
+
+For each prime p, the difference grows at least as fast as **cₚ√r** for all sufficiently large lengths r. The proof uses point-line incidences and a quotient of a matrix flattening. Five optional Python checks reproduce the finite examples.
+
+[PDF](results/tensor-rank-mixed-equal-characteristic/paper.pdf) · [TeX](results/tensor-rank-mixed-equal-characteristic/paper.tex) · [References](results/tensor-rank-mixed-equal-characteristic/references.bib) · [Verification](results/tensor-rank-mixed-equal-characteristic/README.md#verification)
+
+</td>
+</tr>
 <tr>
 <td width="42%" valign="top"><a href="results/symmetric-matrix-products-semilocal/paper.pdf"><img src="assets/symmetric-matrix-products-semilocal/page1.png" alt="First page of Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings"></a></td>
 <td valign="top">
@@ -441,6 +461,16 @@ the Lean kernel; `#print axioms` shows only `propext`, `Classical.choice`,
 
 ---
 
+## Tensor rank over local rings
+
+Let R be a commutative local ring of length two with residue field k and maximal ideal generated by π. Among tensors T over k for which πT has rank at most r over R, what is the largest possible rank of T over k?
+
+[The preprint](https://doi.org/10.5281/zenodo.25753711) expresses this maximum for any number of factors d ≥ 3 in terms of zero-sum relations and their obstructions to lifting. For three factors and each prime p, the maximum in characteristic p² exceeds that for k[ε]/(ε²) by at least cₚ√r for all sufficiently large r. Here cₚ is positive and independent of k.
+
+The [verification scripts](results/tensor-rank-mixed-equal-characteristic/README.md#verification) check both constructions at length 27,226, including all three pair dimensions. The rank comparison follows from the written proof.
+
+---
+
 ## Erdős–Gyárfás conjecture
 
 > **Conjecture (Erdős–Gyárfás, 1995).** Every finite simple graph with minimum
@@ -615,7 +645,7 @@ Every push runs [`verify.yml`](.github/workflows/verify.yml):
    all 13 strict-closure JSON manifests, acyclic `m0 → m1` predecessor chains,
    and 11 witness SHA-256 digests offline via `check_manifests.py`.
 5. **Standalone preprints.** The `preprints` job checks the file digests and runs
-   the seven Python scripts, including the exact minor calculation for `sw₃`.
+   twelve Python checks, including the five local-ring checks and the exact minor calculation for `sw₃`.
    The verification sections in the individual folders describe the scope of each check.
 
 To reproduce locally:

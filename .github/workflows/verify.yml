@@ -11,6 +11,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: An Unbounded Tensor Rank Separation Between Mixed and Equal Characteristic
+        working-directory: results/tensor-rank-mixed-equal-characteristic
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          python3 -IB run.py
       - name: Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products
         working-directory: results/structured-matrix-products-uniform-bounds
         run: |

@@ -1,0 +1,973 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{lmodern}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{164968}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={An Unbounded Tensor Rank Separation Between Mixed and Equal Characteristic},
+pdfauthor={Andrzej Marszałek},pdfsubject={First-order tensor decompositions over local rings of length two}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Dk}{D_k}
+\newcommand{\gap}{\Delta_R}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\title[Tensor rank in mixed and equal characteristic]{An unbounded tensor rank separation\\ between mixed and equal characteristic}
+\author[A. Marszałek]{Andrzej Marszałek}
+\address{Independent Researcher}
+\urladdr{\url{https://github.com/hipotures/machina-mundi}}
+\date{Version 1 \enspace\textperiodcentered\enspace 29 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25753711}{doi:10.5281/zenodo.25753711}}
+\subjclass[2020]{15A69, 68Q17, 13H99, 51E20}
+\keywords{Tensor rank, first-order degeneration, local ring, lifting obstruction, projective incidence}
+\begin{abstract}
+Let $R$ be a commutative local ring of length two with residue field $k$
+and maximal ideal $(\pi)$. How large can the tensor rank of $T$ over $k$
+be if $\pi T$ is a sum of $r$ simple tensors over $R$?
+For three factors and every prime $p$, we prove that the maximum for
+$R$ of characteristic $p^2$ exceeds that for $k[\eps]/(\eps^2)$
+by at least $c_p\sqrt r$ for all sufficiently large $r$, with $c_p>0$
+independent of $k$.
+At length $27\,226$ the maximum is at least $81\,184$ over $\Z/4\Z$
+and exactly $81\,183$ over the binary dual numbers.
+For $d\ge3$ we express the $d$-factor maximum in terms of relations
+over $k$ and the minimum tensor rank in an affine space measuring their
+failure to lift. We construct such relations from point-line incidences
+and amplify the obstruction using a quotient of a matrix flattening.
+\end{abstract}
+\maketitle
+
+\section{Two rings with the same residue field}
+
+Consider the two rings $\Z/4\Z$ and $\F_2[\eps]/(\eps^2)$. In each ring
+the maximal ideal has two elements and square zero. A binary tensor $T$
+can be placed in this ideal entry by entry, giving $2T$ in the first
+ring and $\eps T$ in the second. In either case, a decomposition into
+$r$ simple tensors reduces to a sum of $r$ simple tensors equal to zero
+over $\F_2$. How much can the choice of ring affect the largest possible
+binary rank of $T$?
+
+Let $R$ be a commutative local ring with identity and length two as a
+module over itself. Its maximal ideal $P$ is simple, so each
+$0\ne\pi\in P$ generates it and
+$\operatorname{Ann}_R(\pi)=P$. In particular $P^2=0$.
+Multiplication by $\pi$ identifies the residue field $k=R/P$
+with $P$ as an $R$-module. Thus $\pi T$ is well defined by
+lifting the entries of $T$ arbitrarily and multiplying by $\pi$.
+Changing the generator scales this tensor by a unit.
+
+Write $\rk_R$ for the least number of simple tensors in a sum over $R$,
+using finite free modules. For $d\ge3$ and $r\ge0$ put
+\begin{equation}\label{eq:max}
+ M_R(d,r)=\max\bigl\{\rk_k T\ \big|\ \rk_R(\pi T)\le r\bigr\},
+ \qquad \Dk=k[\eps]/(\eps^2).
+\end{equation}
+The maximum ranges over all finite formats with $d$ factors.
+Theorem~\ref{thm:variational} shows that dimensions at most $r$ suffice
+when $r>0$. We call $T$ the \emph{leading tensor} and allow zero terms
+when specifying the length of a sum.
+
+\begin{theorem}\label{thm:main}
+For every prime $p$ there exist $c_p>0$ and $r_p$ with the following
+property. For every $R$ as above of characteristic $p^2$ and every
+integer $r\ge r_p$,
+\begin{equation}\label{eq:main}
+ \gap(r):= M_R(3,r)-M_{\Dk}(3,r) \ \ge\ c_p\sqrt r .
+\end{equation}
+If a straight-line program starting from $0,1$ uses $a$ operations
+from $\{+,-,\times\}$ to compute an integer divisible by $p$ but not
+by $p^2$, one may take
+\[
+ L=15a+13,\qquad c_p=\frac{1}{16L^2},\qquad r_p=6400L^4 .
+\]
+In particular, for large $p$ one may choose
+$c_p\gg(\log\log p/\log p)^2$ with an absolute implied constant.
+\end{theorem}
+
+We use \emph{mixed characteristic} for the pair of characteristics
+$(p^2,p)$ of $R$ and $k$. Here we take $\pi=p$ since $0\ne p\in P$.
+The constants are uniform in $k$, which may be infinite.
+
+\begin{theorem}\label{thm:binary}
+For every commutative local ring $R$ of length two and characteristic four,
+\[
+ M_R(3,27\,226)\ \ge\ 81\,184
+ \ >\ 81\,183\ =\ M_{\Dk}(3,27\,226).
+\]
+\end{theorem}
+Corollary~\ref{cor:binaryconstant} gives an explicit asymptotic bound in characteristic four.
+
+\subsection{First-order decompositions}
+Over $\Dk$ a length-$r$ formula for $\eps T$ is equivalent to an identity
+\[
+ \sum_{\ell=1}^r a_{1\ell}(z)\otimes\cdots\otimes a_{d\ell}(z)
+       = z T+z^2 E(z)
+\]
+with polynomial vectors over $k$ and a polynomial tensor $E(z)$.
+Reduce modulo $z^2$ in one direction and take linear representatives in
+the other. This is approximation degree one in the terminology of
+Christandl, Jensen and Zuiddam \cite[\S2]{christandl2018tensor}, applied to the diagonal tensor
+of size $r$. The error degree is unrestricted. Our comparison only concerns this first-order problem.
+
+\subsection{Why a single obstruction is insufficient}
+Over $\Dk$ any sum of simple tensors equal to zero over $k$
+remains zero under the inclusion of constants. Over $\Z/4\Z$ a binary cancellation
+can instead contribute a multiple of two. Corrections to the individual
+vectors may absorb this contribution. Section~\ref{sec:formula}
+measures the part that survives by the minimum rank in an affine space.
+For three factors the rank identity used there is Shitov's lemma on
+adjoining slices \cite[Lemma~3]{shitov2019counterexamples}.
+
+The Fano plane gives a length-$28$ relation for which the largest
+leading rank rises from $53$ to $54$ when the reduction is fixed.
+Other relations of the same length can do better even over the dual
+numbers. The goal is to exceed the maximum over all reductions.
+We first construct obstructed relations in every prime characteristic
+(Section~\ref{sec:incidence}). We then combine copies and enlarge all
+three spaces of pairs while retaining the obstruction
+(Sections~\ref{sec:preserve} and~\ref{sec:padding}). Sections~\ref{sec:asymptotic} and~\ref{sec:fano} give
+the asymptotic and finite comparisons, respectively.
+
+\section{The rank attainable from a fixed relation}\label{sec:formula}
+
+A \emph{relation} $F$ of length $r$ is a list of $d$-tuples of vectors
+over $k$ satisfying
+\begin{equation}\label{eq:relation}
+ \sum_{\ell=1}^r a_{1\ell}\otimes\cdots\otimes a_{d\ell}=0 .
+\end{equation}
+For each position $i$ define
+\[
+ V_i=\Span_k\{a_{i\ell}\}_{\ell=1}^r,\qquad
+ w_{i\ell}=\bigotimes_{j\ne i}a_{j\ell},\qquad
+ W_i=\Span_k\{w_{i\ell}\}_{\ell=1}^r .
+\]
+Write $n_i=\dim V_i$ and $m_i=\dim W_i$. For three factors we call the
+$W_i$ the \emph{pair spaces}. Contraction of \eqref{eq:relation} in
+position $i$ embeds $V_i^*$ in the kernel of $k^r\to W_i$ taking the
+$\ell$th coordinate vector to $w_{i\ell}$. Hence
+\begin{equation}\label{eq:capacity}
+ n_i+m_i\le r .
+\end{equation}
+
+\subsection{The obstruction to lifting}
+Choose bases of the $V_i$ and lift each vector to
+$\widetilde a_{i\ell}\in R^{n_i}$. Define $C_F$ using these lifts and
+put
+\begin{equation}\label{eq:carry}
+ \pi C_F=\sum_{\ell=1}^r\bigotimes_i\widetilde a_{i\ell},
+ \qquad J_F=\sum_i V_i\otimes W_i\ \subseteq\ \bigotimes_i V_i .
+\end{equation}
+Here and below we insert the distinguished factor in its original
+position. Replacing $\widetilde a_{i\ell}$ by
+$\widetilde a_{i\ell}+\pi b_{i\ell}$ adds
+$b_{i\ell}\otimes w_{i\ell}$ to $C_F$, where $b_{i\ell}\in V_i$.
+All products of two corrections vanish. Varying the corrections
+independently gives precisely the affine space $C_F+J_F$.
+A change of basis over $k$ lifts to an invertible matrix over $R$
+because the lifted determinant is a unit. Thus
+\begin{equation}\label{eq:delta}
+ \delta_R(F)=\min_{C\in C_F+J_F}\rk_k C
+\end{equation}
+is intrinsic. It is zero precisely when the given relation lifts to a
+relation over $R$.
+
+\pagebreak[3]
+The space $J_F$ is the image of the differential of the sum of simple
+tensors at $F$. The linear correction step also occurs in the lifting
+of matrix multiplication formulas by Kauers and Moosbauer
+\cite[pp.~9--10 of the preprint]{kauers2023flip}. Here the reduced
+target is zero, and we optimize the rank of the resulting leading
+tensor.
+
+\begin{theorem}\label{thm:variational}
+Fix $F$ and allow embeddings $V_i\subseteq U_i$ into arbitrary finite-dimensional
+spaces. Among sums of $r$ simple tensors over $R$ whose
+lists of factors reduce to $F$, the largest leading rank is
+$\sum_i m_i+\delta_R(F)$. Maximizing over the relations of
+length $r$ gives
+\begin{equation}\label{eq:formula}
+ M_R(d,r)=\max_F
+       \left(\sum_i m_i+\delta_R(F)\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose lifts in the $V_i$ giving a representative $C$ of minimum rank.
+Extend the chosen bases to the $U_i$ and lift the bases. Every other
+choice of lifts in the larger spaces gives a leading tensor
+\[
+ T=C+\sum_i D_i,\qquad D_i\in U_i\otimes W_i .
+\]
+A basis of $W_i$ chosen from the $w_{i\ell}$ consists of simple tensors.
+Expansion in that basis gives $\rk_k D_i\le m_i$. This proves the upper
+bound.
+
+For attainment take $U_i=V_i\oplus H_i$ with basis
+$h_{i1},\ldots,h_{im_i}$ of $H_i$. Choose indices $\ell(i,s)$ such that
+$w_{i,\ell(i,s)}$, denoted by $w_{is}'$, form a basis of $W_i$.
+Add $\pi h_{is}$ to the factor in position $i$ of term $\ell(i,s)$.
+Corrections in different positions of the same term do not interfere.
+The leading tensor becomes
+\begin{equation}\label{eq:adjoin}
+ T=C+\sum_i\sum_{s=1}^{m_i} h_{is}\otimes w_{is}' .
+\end{equation}
+
+For $d=3$ the rank of \eqref{eq:adjoin} is given by
+\cite[\S1.2, Lemma~3, p.~367]{shitov2019counterexamples}. We give
+the elimination for general $d$. In any simple decomposition, the
+factors in position $i$ project onto a spanning set of $H_i$, since
+the $w_{is}'$ are independent. Choose $m_i$ terms giving a basis after
+projection. The span of their factors in position $i$ complements
+$V_i$ in $U_i$. Project onto $V_i$ along this complement.
+At least $m_i$ terms disappear. In \eqref{eq:adjoin} this changes
+$C$ by an element of $V_i\otimes W_i$ and leaves every term with a
+factor in some other $H_j$ unchanged. Repeating the operation in all
+positions leaves a tensor in $C_F+J_F$. Its rank is at least
+$\delta_R(F)$, proving the claimed equality.
+
+Every formula for $\pi T$ reduces to a relation after padding with
+zeros. By \eqref{eq:capacity}, construction \eqref{eq:adjoin} uses
+at most $r$ coordinates in each position. This bounds all attainable
+ranks by a finite integer, so the maximum exists even over an infinite
+field. For $r=0$ it is zero.
+\end{proof}
+
+\begin{cor}\label{cor:dual}
+For every $R$ as above,
+\[
+ M_R(d,r)\ \ge\ M_{\Dk}(d,r)=\max_F\sum_i m_i .
+\]
+Equality holds if $R\to k$ admits a ring section. Moreover
+\begin{equation}\label{eq:dualbound}
+ M_{\Dk}(3,r)\le 3r-3\left(\sqrt{r+1/4}-1/2\right).
+\end{equation}
+\end{cor}
+\begin{proof}
+A section lifts every relation to zero, and $\Dk$ has such a section.
+For $d=3$ write $s=n_1+n_2+n_3$. By \eqref{eq:capacity} and the
+dimensions of the ambient pair spaces,
+\[
+ \sum_i m_i\le \min\{3r-s,\ n_1n_2+n_1n_3+n_2n_3\}
+             \le \min\{3r-s,\ s^2/3\}.
+\]
+The two functions in the last minimum meet at
+$s=3(\sqrt{r+1/4}-1/2)$, proving \eqref{eq:dualbound}.
+\end{proof}
+
+\section{From point-line incidences to obstructed relations}\label{sec:incidence}
+
+In this section $R$ has characteristic $p^2$. We construct a
+three-factor relation $F$ with no zero factors and $\delta_R(F)\ge1$.
+We write $xyz$ for $x\otimes y\otimes z$ and use the same convention
+for pairs, retaining the positions of their factors.
+
+\subsection{An incidence obstruction}
+Choose finitely many distinct points and lines of the projective plane
+over $\F_p$, represented by nonzero columns $x$ and nonzero rows
+$\lambda$ of length three. Mark a set $I$ of incident pairs.
+A lift consists of lifts of the representative vectors to $\Z/p^2\Z$
+satisfying $\widetilde\lambda\widetilde x=0$ on $I$.
+There are no conditions on the other pairs.
+
+\begin{prop}\label{prop:incidence}
+If the marked incidences admit no lift, there is a relation $F$ over
+$k$ with all factors nonzero, of length at most the number of points
+plus $|I|$, for which $\delta_R(F)\ge1$.
+\end{prop}
+
+\begin{proof}
+For arbitrary integer representatives put
+$d_{x\lambda}=(\widetilde\lambda\widetilde x)/p\bmod p$ on $I$.
+Changing the representatives by $p$ times corrections changes $d$ by
+the image of the linear map over $\F_p$ given by
+\[
+ ((u_x)_x,(v_\lambda)_\lambda)
+       \longmapsto(\lambda u_x+v_\lambda x)_{(x,\lambda)\in I}.
+\]
+Since $-d$ is outside the image, a linear functional annihilates the
+image and takes value one on $d$. Its coefficients satisfy
+\begin{equation}\label{eq:stress}
+ \sum_{\lambda\ni x}\alpha_{x\lambda}\lambda=0,\qquad
+ \sum_{x\in\lambda}\alpha_{x\lambda}x=0,\qquad
+ \sum_{(x,\lambda)\in I}\alpha_{x\lambda}d_{x\lambda}=1 .
+\end{equation}
+The first two equations are the equilibrium stress equations for
+point-line configurations, here over a finite field
+\cite[eq.~(6)]{berman2024projective}. The last equation measures the
+failure to lift. Discard zero weights and all points and lines left
+with no incident pair. Each remaining point or line has at least three
+marked neighbors, since two distinct projective representatives of
+the same type are linearly independent. All incidence sums below use
+only the retained pairs.
+
+Let $B$ and $C$ be two copies of the coordinate space over $k$ indexed
+by the remaining lines, with basis vectors denoted by $e_\lambda$
+in either copy. Set
+\[
+ y_x=\sum_{\lambda\ni x}\alpha_{x\lambda}e_\lambda,\qquad
+ z_x=\sum_{\lambda\ni x}e_\lambda .
+\]
+In $k^3,B,C$ take one triple for each point and one for each marked pair,
+respectively,
+\begin{equation}\label{eq:triple}
+ (x,y_x,z_x),\qquad (x,\alpha_{x\lambda}e_\lambda-y_x,e_\lambda).
+\end{equation}
+Every factor is nonzero. On summing the products, the terms with
+$y_x$ cancel, leaving
+$\sum_\lambda(\sum_{x\in\lambda}\alpha_{x\lambda}x)e_\lambda e_\lambda=0$.
+
+Consider the trilinear form
+\begin{equation}\label{eq:g}
+ g(X,Y,Z)=\sum_\lambda(\lambda X)Y_\lambda Z_\lambda .
+\end{equation}
+It vanishes if one arbitrary factor in any triple of \eqref{eq:triple}
+is varied and the other two are kept fixed. For variation in the first
+position use the first equation of \eqref{eq:stress} on a point triple
+and disjoint supports on an incidence triple. For either other position
+use $\lambda x=0$ on the support of the unchanged factor in $B$ or $C$.
+Thus $g$ annihilates $J_F$, even with variations in the full ambient
+spaces.
+
+Lift the data through the prime subring $\Z/p^2\Z\subseteq R$.
+Take integer representatives for $x,\lambda,\alpha_{x\lambda}$,
+use the indicated sums for $y_x,z_x$ and keep the cancelled coordinate
+of $\alpha_{x\lambda}e_\lambda-y_x$ exactly zero. The lifted form on
+each incidence triple is zero. On the sum of the point triples its
+value is
+\[
+ \sum_{(x,\lambda)\in I}
+      \widetilde\alpha_{x\lambda}\widetilde\lambda\widetilde x
+     \equiv p \pmod {p^2}.
+\]
+It follows that $g(C_F)=1$. If the factors span proper subspaces,
+choose lifts in bases adapted to those spans. The change in the leading
+tensor is a sum of the ambient variations just considered, so the
+same evaluation holds in the spans. The affine space in
+\eqref{eq:delta} therefore avoids zero.
+\end{proof}
+
+\subsection{Encoding arithmetic with a small set of incidences}
+Encoding arithmetic by incidences is classical. See, for instance,
+Lee and Vakil \cite[\S\S2--4]{lee2013mnev} for a construction in
+universality theory. Here only marked incidences matter, so repeated
+residues can share the same points and lines. This gives a direct
+count of the length in Proposition~\ref{prop:incidence}.
+
+\begin{lemma}\label{lem:program}
+Suppose an integer $m$ with $p\mid m$ and $p^2\nmid m$ is obtained
+from $0,1$ in $a$ steps using addition, subtraction and multiplication.
+There is a marked configuration over $\F_p$ with no lift to
+$\Z/p^2\Z$ in which the number of points plus the number of marked
+incidences is at most $15a+13$.
+\end{lemma}
+
+\begin{proof}
+Stop at the chosen output. Let $S$ consist of all residues used,
+including $0,1$. Then $h=|S|\le a+1$ because the last output repeats
+the residue $0$. We describe the configuration in affine coordinates
+$(X,Y)$ and mark the following three points at infinity
+\[
+ P=(1,0,0),\qquad Q=(0,1,0),\qquad U=(1,1,0)
+\]
+on the line at infinity. Mark $U$ on the diagonal $L_0$ given by
+$Y=X$. For each $i\in S$ mark $Q$ on the vertical $V_i$ given by $X=i$
+and $P$ on the horizontal $H_i$ given by $Y=i$.
+Mark $(i,i)$ on $V_i,H_i,L_0$.
+
+Suppose a lift exists. A projective change of coordinates and unit
+rescalings put $O=(0,0,1)$, $P,Q$ and $(1,1,1)$ in the displayed
+standard coordinates. Indeed the first three lifted vectors are a
+basis and the fourth has unit coordinates in this basis. The
+normalization reduces to the identity projectively. Two points distinct
+after reduction determine their line up to a unit, since their columns
+have a unit minor of order two. The dual assertion holds for two lines.
+Thus the line at infinity, the diagonal and their intersection $U$ are
+fixed. It follows from the marked diagonal points that the lifted lines
+$V_i,H_i$ have equations $X=b_i$ and $Y=b_i$ for a common list of
+values with $b_0=0$ and $b_1=1$.
+
+For each operation add the following incidences, writing $i,j,\nu$
+for residues of integers.
+\begin{itemize}
+\item For $i+j=\nu$ mark $U$ on the line $L_j$ given by $Y=X+j$.
+Mark $(0,j)$ on $V_0,H_j,L_j$ and $(i,\nu)$ on $V_i,H_\nu,L_j$.
+The lifted line has equation $Y=X+b_j$, forcing $b_i+b_j=b_\nu$.
+Use $\nu+j=i$ for a subtraction $i-j=\nu$.
+\item For $ij=\nu$ mark $O$ on the line $S_j$ given by $Y=jX$.
+Mark $(1,j)$ on $V_1,H_j,S_j$ and $(i,\nu)$ on $V_i,H_\nu,S_j$.
+The first point and $O$ determine the lifted line $Y=b_jX$ even
+when $j=0$. Hence $b_i b_j=b_\nu$.
+\end{itemize}
+Merge coincident points and coincident lines, retaining the union of
+their marked incidences. In particular $S_0=H_0$ and $S_1=L_0$.
+All the equations survive merging. If step $t$ computes the integer
+$m_t$, induction on $t$ gives $b_{m_t\bmod p}\equiv m_t\pmod{p^2}$.
+Thus two steps with the same residue must agree modulo $p^2$.
+At the output we get $0=b_0\equiv m\pmod{p^2}$, a contradiction.
+
+The three points at infinity with their four marks contribute seven.
+Each label adds one point and five marks. Each operation adds at most
+two points and seven marks. The total is at most
+$7+6h+9a\le15a+13$.
+\end{proof}
+
+\begin{cor}\label{cor:short}
+For any program as in Lemma~\ref{lem:program} there is a relation
+as in Proposition~\ref{prop:incidence} of length at most $L=15a+13$.
+One can achieve $L=O(\log p/\log\log p)$ as $p\to\infty$.
+\end{cor}
+\begin{proof}
+Apply the lemma and the proposition. For context on the arithmetic
+estimate see Moreira \cite{moreira1997asymptotic}. A direct bound
+suffices here. Generate the integers through $B$ by
+$B-1$ additions, then evaluate the base-$B$ expansion of $p$ by
+Horner's rule in at most $2\lfloor\log_B p\rfloor$ further steps.
+For large $p$ take $B=\lfloor\sqrt{\log_2 p}\rfloor$.
+\end{proof}
+
+The freedom to compute a multiple of $p$ can be useful. For example,
+the single computation of $2^{11}-1=23\cdot89$ gives configurations
+in two characteristics. For each prime we reduce the labels, merge coincidences and solve
+the resulting system for the weights.
+
+\section{Preserving and multiplying the obstruction}\label{sec:preserve}
+
+We now work with three factors over $k$. Write $A,B,C$ for the three spaces. We need to increase the sum of
+the pair dimensions in \eqref{eq:formula} without losing the contribution
+from $\delta_R$. First we record how this contribution behaves under
+projection and under repetition.
+
+\begin{lemma}\label{lem:projection}
+Let $F'$ and $F$ be relations. Suppose there are linear maps from the
+three factor spaces of $F'$ to those of $F$ that send a sublist of $F'$
+to $F$ term by term. Suppose that each remaining triple projects to a
+triple with a zero factor and that its three projected pairs belong to
+the corresponding pair spaces of $F$. Then $\delta_R(F')\ge\delta_R(F)$.
+\end{lemma}
+\begin{proof}
+Write $P$ for the tensor product of the three maps. The pair condition
+gives $P(J_{F'})\subseteq J_F$. Lift the three maps and apply them to
+a lifted relation for $F'$. For an extra term, a factor with zero
+reduction is divisible by $\pi$. Its contribution to the leading
+tensor therefore lies in $J_F$, and is zero if two factors reduce to
+zero. The retained terms give a lift of $F$. Thus
+$P(C_{F'}+J_{F'})\subseteq C_F+J_F$. Applying a tensor product of
+linear maps cannot increase tensor rank.
+\end{proof}
+
+\begin{lemma}\label{lem:copies}
+Let $F$ have $\delta_R(F)\ge1$. The relation $F^{\oplus b}$ obtained
+by placing $b$ copies in disjoint coordinates in all three positions
+satisfies $\delta_R(F^{\oplus b})\ge b$.
+\end{lemma}
+\begin{proof}
+Write $A_j,B_j,C_j$ for the spaces of copy $j$ and
+$W_{1,j}\subseteq B_j\otimes C_j$ for its first pair space.
+Choose lifts supported in the individual blocks. For any representative
+of the resulting affine space, contract in the first factor, discard
+$B_i\otimes C_j$ for $i\ne j$, and pass to the quotients. The map is
+\begin{equation}\label{eq:quotient}
+ \left(\bigoplus_{j=1}^b A_j\right)^*
+   \longrightarrow
+ \bigoplus_{j=1}^b (B_j\otimes C_j)/W_{1,j}.
+\end{equation}
+This map is block diagonal. Indeed, arbitrary changes of the first factor
+vanish in the quotients. When changing the second factor, the first and
+third still have matching block indices. Discarding the off-diagonal
+pairs retains only changes in that same block. Changes of the third
+factor obey the same rule.
+
+If a diagonal block were zero, the corresponding representative for
+that copy would lie in $A_j\otimes W_{1,j}\subseteq J_F$, with $J_F$
+identified in the copy. This would give $\delta_R(F)=0$.
+Hence \eqref{eq:quotient} has matrix rank at least $b$. Each simple
+tensor contributes a map of rank at most one, proving the bound.
+\end{proof}
+
+The quotient in \eqref{eq:quotient} prevents a change in a first
+factor from creating a map between different blocks. Thus the proof
+requires only additivity of matrix rank on block diagonal matrices.
+Tensor rank can fail to be additive on direct sums
+\cite{shitov2019counterexamples}.
+
+\subsection{Making all three dimension bounds tight}
+We call $\delta_R(F)$ the \emph{obstruction rank} of $F$.
+Call a relation \emph{saturated} if $n_i+m_i$ equals its length for
+all three positions. Call a set of indices a \emph{common basis set}
+if the corresponding factors form a basis in each position.
+We will need a saturated relation with a common basis set.
+
+\begin{lemma}\label{lem:balance}
+Suppose $F$ has length $l\ge1$ and no zero factor. There is a saturated
+relation of length $l_0\le4l$ with factor dimensions $(l,l,l)$,
+a common basis set of size $l$ and obstruction rank at least
+$\delta_R(F)$.
+\end{lemma}
+\begin{proof}
+In position $i$ form the matrix whose columns are the factors
+$a_{i\ell}$ in a basis of their span. Its rows are independent elements
+of the kernel of $k^l\to W_i$ used in \eqref{eq:capacity}. Append rows
+to complete a basis of this kernel. The enlarged list is still a
+relation and now $n_i=l-m_i$. Processing another position cannot
+decrease $m_i$ because projection recovers the old pairs. It cannot
+increase $m_i$ either, by \eqref{eq:capacity}. After three steps the
+relation is saturated. The old relation is its coordinate projection.
+
+Mark all $l$ terms. In the first position choose a basis among the
+marked factors. At each remaining marked index take a fresh
+coordinate vector $e$ and split the factor $x$ by
+\begin{equation}\label{eq:split}
+ xyz=(x+e)yz+(-e)yz .
+\end{equation}
+Keep the mark on the first term. The first span gains one dimension and the opposite
+pair space is unchanged. Each of the two remaining pair spaces gains
+exactly one dimension, since the old pair is recovered by addition
+and the fresh coordinate is paired with a nonzero vector. Thus
+saturation is preserved. The marked first factors now form a basis.
+
+Repeat in the other positions, always using the current marked terms.
+Earlier marked bases remain bases. Forgetting each fresh coordinate
+recovers the old list with one additional triple of the form $(0,y,z)$
+up to a permutation of the positions. Lemma~\ref{lem:projection}
+therefore applies at every step. There were at most $3l$ splits.
+\end{proof}
+
+\section{Increasing the length one term at a time}\label{sec:padding}
+
+Let $F_0$ be saturated of length $r_0$ with all three dimensions equal
+to $n\ge1$ and with a common basis set of size $n$. We assume that no
+factor is zero. Put $D=n(n+1)-r_0$. This is the codimension of each
+pair space in its ambient $n^2$-dimensional space.
+
+\begin{prop}\label{prop:padding}
+For every integer $t\ge3n$, put $N=n+t$. At every integer length in
+the interval
+\begin{equation}\label{eq:interval}
+ r_0+t(t+1)\ \le\ r\ \le\ r_0+t(t+1)+2nt=N(N+1)-D
+\end{equation}
+there is a saturated relation of factor dimensions $(N,N,N)$ with
+obstruction rank at least $\delta_R(F_0)$. In particular,
+\begin{equation}\label{eq:padded}
+ M_R(3,r)\ \ge\ 3(r-N)+\delta_R(F_0).
+\end{equation}
+\end{prop}
+
+\subsection{A relation with full pair spaces}
+Buczyński and Michałek \cite[Lemma~3.1]{buczynski2026asymptotics}
+give a relation of length $t(t+1)$ spanning all three pair spaces
+over fields with more than two elements. We use a construction indexed
+by directed edges. It also works over $\F_2$, and the indexing lets
+us select disjoint lists with prescribed bases.
+
+In three auxiliary copies of $k^t$ use the vectors
+\[
+ v_i=w_i=e_i\quad(1\le i\le t),\qquad
+ v_0=-\sum_{i=1}^t e_i,\qquad w_0=0 .
+\]
+For each arrow $i\to j$ on $\{0,\ldots,t\}$, $i\ne j$, take
+\begin{equation}\label{eq:aux}
+ (u,v,w)=(v_i,v_j,w_i-w_j).
+\end{equation}
+Their products sum to zero. Indeed, include the zero diagonal terms
+and separate the two sums using $\sum_i v_i=0$. Any $t$ distinct
+$v_i$ form a basis. For fixed $i$, the $t$ differences $w_i-w_j$
+with $j\ne i$ form a basis, and the same holds for fixed $j$.
+Thus every pair space is full. For example, fixing $i$ first gives
+$v_i\otimes k^t$ in each pair space involving the first factor.
+Fixing $j$ proves the assertion for the last two factors.
+Adding \eqref{eq:aux} in separate coordinates to $F_0$ yields a
+saturated relation at the left endpoint of \eqref{eq:interval}.
+
+\subsection{The two orders of the Plus operation}
+We use the Plus operation of Arai, Ichikawa and Hukushima
+\cite[Definition~4.1]{arai2024adaptive}, with a permutation of factors
+and changes of signs. Given a marked triple $(x,y,z)$ and an unused
+auxiliary triple $(u,v,w)$, the two orders give
+\begin{align}
+ xyz+uvw&=xy(z-w)+(x+u)yw+u(v-y)w,\label{eq:plus1}\\
+ uvw+xyz&=uv(w-z)+(u+x)vz+x(y-v)z.\label{eq:plus2}
+\end{align}
+Keep the mark on the first term of \eqref{eq:plus1} or the last term
+of \eqref{eq:plus2}. Each replacement increases the length by one.
+In each pair space the new span equals the old span plus the direction
+in Table~\ref{tab:directions}. For example, the first two factors in
+\eqref{eq:plus1} give $xy,(x+u)y,u(v-y)$, spanning exactly
+$xy,uv,uy$. The other entries follow by the same additions.
+
+\begin{table}[ht]
+\caption{Each step adds one candidate direction to each pair space.
+The required lists form bases within each group of steps.}\label{tab:directions}
+\centering
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Order & Retained product & $AB$ & $AC$ & $BC$ & Required lists\\
+\midrule
+\eqref{eq:plus1} & $xy(z-w)$ & $uy$ & $xw$ & $yw$ & $u,w$\\
+\eqref{eq:plus2} & $x(y-v)z$ & $xv$ & $uz$ & $vz$ & $u,v$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Choosing the arrows}
+We need $n$ groups of $t$ arrows for each order, all $2n$ groups
+pairwise disjoint. Compute arrow differences modulo $t+1$ using
+residues $0,\ldots,t$.
+
+For \eqref{eq:plus2} reserve one group for each $c=1,\ldots,n$,
+consisting of the arrows $i\to i+c$ with $1\le i\le t$.
+The sources are distinct, as are the targets, so both required lists
+are bases.
+
+For \eqref{eq:plus1} choose one group for each root $j=0,\ldots,n-1$.
+Start with all arrows $i\to j$ for $i\ne j$. If the difference $j-i$
+belongs to $\{1,\ldots,n\}$, redirect the arrow to $j+2n$.
+Its new difference lies in $\{2n+1,\ldots,3n\}$, so it avoids the
+reservation and cannot be a loop. The arrow from $j+2n$ still points
+to $j$ because its difference is $t+1-2n\ge n+1$. Thus every vertex
+has a path to $j$ and the underlying edges form a tree. The possible
+targets $\{j,j+2n\}$ are disjoint for different roots, so these groups
+are disjoint as well. The distinct sources give a basis of $u$'s.
+The edge differences give a basis of $w$'s because signed sums along
+paths to vertex zero recover every $w_i$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:padding}]
+Assign one group of each order to each marked term. Perform all steps
+of \eqref{eq:plus1} first and then those of \eqref{eq:plus2}, reusing
+the current marked triple each time. Its projection to the original
+$n$ coordinates stays unchanged in all three factors.
+
+Consider the first two positions, with original spaces $A,B$. The span already
+contains the entire auxiliary pair space. Modulo that space the first
+series adds $u\otimes y_0$, where $y_0$ denotes the original marked
+factor. For each fixed $y_0$ the vectors $u$ form a basis, and the
+$y_0$ form a basis as the mark varies. Thus the $nt$ directions form
+a basis of the auxiliary-by-original block. The second series adds
+a basis of the opposite block via $x_0\otimes v$. For $A,C$ and $B,C$,
+the first series adds $x_0w$ and $y_0w$. It changes the marked third
+factor to $z=z_0+z_{\mathrm{aux}}$. In the second series $uz$ and $vz$
+reduce to $uz_0$ and $vz_0$ modulo the full auxiliary pair spaces.
+Thus Table~\ref{tab:directions} gives bases in both orders. All these blocks
+are disjoint from the initial pair spaces. Consequently every prefix
+of the $2nt$ steps increases each pair dimension by exactly the length
+of the prefix. The individual factor spans stay full, since the pair
+spans contain all initial pairs and the initial factors are nonzero.
+
+Project back to the original coordinates. Besides the original marked
+triple, the two extra triples in \eqref{eq:plus1} project to
+$(x_0,y_0,0)$ and $(0,-y_0,0)$. In \eqref{eq:plus2} they project to
+$(0,0,-z_0)$ and $(x_0,0,z_0)$. Unused auxiliary triples project to
+zero. Hence Lemma~\ref{lem:projection} preserves the obstruction bound
+for every prefix. At length $r$ the three pair dimensions are $r-N$,
+so Theorem~\ref{thm:variational} gives \eqref{eq:padded}.
+\end{proof}
+
+\section{Separation at every sufficiently large length}\label{sec:asymptotic}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $F$ be the relation of length $l\le L$ from
+Corollary~\ref{cor:short}. Apply Lemma~\ref{lem:balance} and then take
+$b$ disjoint copies. By Lemma~\ref{lem:copies} the obstruction rank
+is at least $b$. The combined relation is saturated and has a common
+basis set, since all its factor and pair dimensions add in the separate
+coordinate blocks. Its parameters are
+\[
+             n=lb,\qquad r_0=l_0b,\qquad n\le r_0\le4n .
+\]
+The right endpoint of \eqref{eq:interval} falls short of $N(N+1)$
+by $D=n(n+1)-r_0$. For fixed $b$, this loss is independent of the
+number of auxiliary coordinates. Increasing $N$ to compensate costs
+about $D/(2\sqrt r)$ in dimension. We choose $b$ so that the resulting
+loss in the rank bound is smaller than the gain $b$.
+
+\par
+Set $x=\sqrt r$, $H=4L^2$ and $b=\lfloor x/H\rfloor$.
+The threshold gives $x\ge20H$, so $n\ge b\ge20$. Since $n\le r_0\le4n$,
+we have $0<n(n-3)\le D\le n^2\le L^2b^2$. Choose the least positive $N$ such that
+$r\le N(N+1)-D$. Then $N>x-1$ and
+$4n\le4Lx/H=x/L\le x/2$, using $L\ge2$.
+Thus $N\ge4n$ and $t=N-n\ge3n$. Minimality gives
+\[
+ 0\le N(N+1)-D-r<2N\le2nt ,
+\]
+where the last inequality follows from $n\ge2$ and $t\ge3n$.
+Consequently $r$ lies in \eqref{eq:interval}. We also have
+\[
+ N<1+\sqrt{r+D}\le1+x+\frac{D}{2x}.
+\]
+Using \eqref{eq:padded} and \eqref{eq:dualbound} now gives
+\begin{align*}
+ \gap(r)&\ge b-3\left(N-\sqrt{r+1/4}+1/2\right)\\
+        &> b-\frac92-\frac{3L^2b^2}{2x}
+         \ \ge\ \frac58 b-\frac92
+         \ \ge\ \frac{b+1}4
+         \ >\ \frac{x}{16L^2}.
+\end{align*}
+Indeed $x\ge4L^2 b$ bounds the quadratic loss by $3b/8$, and
+$5b/8-9/2\ge(b+1)/4$ for $b\ge20$. The dependence on $p$ follows from
+Corollary~\ref{cor:short}.
+\end{proof}
+
+\section{An explicit comparison in residue characteristic two}\label{sec:fano}
+
+The general proof trades a linear gain in the number of copies against
+a quadratic loss in pair dimensions. For a finite example we use one
+copy and reduce the loss by choosing fewer marked terms. First we
+compute the equal-characteristic maximum at the lengths we will use.
+
+\begin{prop}\label{prop:square}
+Over every field $k$, for every integer $N\ge1$ and $r=N^2+1$,
+\[
+                 M_{\Dk}(3,r)=3(r-N).
+\]
+\end{prop}
+\begin{proof}
+Put $s=n_1+n_2+n_3$ for an arbitrary relation. If $s\ge3N$,
+\eqref{eq:capacity} gives the upper bound. For $s\le3N-2$ we have
+$\sum_i m_i\le s^2/3<3(r-N)$. Suppose $s=3N-1$. If a factor span
+is zero then at most one pair space is nonzero and its dimension is
+at most $r\le3(r-N)$. Otherwise all three spans are positive, so
+$N\ge2$. Relabel to make $n_1=u$ the largest dimension.
+Then $N\le u\le3N-3$ and
+\[
+ u+m_1\le u+n_2n_3\le u+\frac{(3N-1-u)^2}{4}.
+\]
+The last function is convex in $u$, with endpoint values $N^2+1/4$
+and $3N-2$. Thus $u+m_1\le N^2=r-1$ by integrality. This saves the
+one unit needed when we sum \eqref{eq:capacity}.
+
+For attainment start with two opposite products $xyz$ and $(-x)yz$
+in three one-dimensional spaces. This is saturated, with either term
+a common basis set. For $N=1$ it suffices. Otherwise add
+\eqref{eq:aux} with $t=N-1$. Apply \eqref{eq:plus1} to the marked
+term successively with the $t$ arrows $i\to0$, $1\le i\le t$.
+Here $u=w=e_i$, so the three new lists of pairs in
+Table~\ref{tab:directions} are independent modulo the initial pair
+spaces. No second series is needed. The final length is
+$2+t(t+1)+t=N^2+1$, and all three pair spaces have dimension $r-N$.
+Apply Corollary~\ref{cor:dual}.
+\end{proof}
+
+\subsection{The Fano relation}
+Assume $\operatorname{char}R=4$. Use the seven nonzero binary
+columns $x$ of length three as points, and the seven nonzero binary
+rows $\lambda$ as lines. Take every pair with $\lambda x=0$ in
+$\F_2$ and weight it by one. In $k^3,k^7,k^7$ the relation
+\eqref{eq:triple} becomes
+\begin{equation}\label{eq:fano}
+ (x,z_x,z_x),\qquad (x,z_x+e_\lambda,e_\lambda)\quad(x\in\lambda),
+ \qquad z_x=\sum_{\lambda\ni x} e_\lambda .
+\end{equation}
+It has $7+21=28$ terms. The three points of each line sum to zero,
+as do the three lines through each point. To check the last equation
+of \eqref{eq:stress}, take the standard zero-one lifts. An incident
+dot product is zero or two as an integer. The value two occurs twice
+for each of the three lines of weight two and three times for the
+line of weight three. Thus the sum of these dot products is $18$
+and its half is odd. Hence $g(C_F)=1$ by Proposition~\ref{prop:incidence}.
+
+\pagebreak[3]
+\begin{lemma}\label{lem:fano}
+For \eqref{eq:fano} the factor dimensions are $(3,7,7)$, the pair
+dimensions are $(25,14,14)$ and $\delta_R(F)=1$.
+\end{lemma}
+\begin{proof}
+The last factors include every $e_\lambda$, and in the second
+position we recover $e_\lambda$ by subtracting two factors at the
+same point. The points span $k^3$. For the pairs in positions $A,C$
+the tensors $xe_\lambda$ with $x\in\lambda$ span two dimensions per
+line, and $xz_x$ is a sum of such tensors. The pairs in $A,B$ span
+the same space by subtraction at each point. This gives
+$m_2=m_3=14$.
+
+In $B,C$ the 21 incidence pairs have zero diagonal. At a fixed last
+coordinate $\lambda$ their three first vectors have disjoint nonempty
+supports, since two distinct lines meet in a unique point.
+They give 21 independent pairs. The diagonals of the seven point
+pairs are $z_x$, with entries $z_x(\lambda)=1+\lambda x$ in $k$.
+Their differences span all three linear coordinate functions on the
+lines, and the constant function one is independent of these.
+Thus $m_1\ge21+4=25$, with equality by \eqref{eq:capacity}.
+
+Let $h$ annihilate $J_F$. Varying the second factor in the incidence
+triples gives $h(x,-,e_\lambda)=0$ for $x\in\lambda$. Varying the last
+factor and subtracting the two conditions at $x$ gives
+$h(x,e_\lambda,-)=0$ for $x\in\lambda$. Hence
+$h(-,e_\lambda,e_\mu)$ is a multiple of both $\lambda$ and $\mu$.
+It vanishes off the diagonal, leaving forms $c_\lambda\lambda$ on
+the diagonal. The equation $h(-,z_x,z_x)=0$ forces
+$\sum_{\lambda\ni x} c_\lambda\lambda=0$.
+The three lines through $x$ have a unique relation up to scaling,
+with equal coefficients. Any two lines meet, so all $c_\lambda$
+are equal. We have proved $J_F^\perp=kg$. Since $g(C_F)=1$, the
+coset is the hyperplane $g=1$. It contains a simple tensor, obtained
+by choosing a coordinate on which $g$ is nonzero and rescaling.
+\end{proof}
+
+Thus Theorem~\ref{thm:variational} gives $54$ for this reduction over
+$R$ and $53$ over $\Dk$. The distinction between a fixed reduction and
+the global maximum is already visible at this length. Over $\Dk$,
+take \eqref{eq:aux} with $t=4$ and four disjoint copies of the
+two-term relation in Proposition~\ref{prop:square}. The length is
+$20+8=28$ and the sum of pair dimensions is $3(16+4)=60$.
+
+\subsection{Fourteen marked terms}
+Add seven coordinates to the second space, with basis vectors $f_x$.
+Add $f_x$ to the second factor of every triple belonging to $x$.
+This preserves the relation because the last factors at $x$ sum to
+$z_x+\sum_{\lambda\ni x}e_\lambda=0$. The second span now has
+dimension $14$. Subtraction recovers every $e_\lambda$, and then
+the first seven triples recover the $f_x$.
+
+The pair dimensions are now $(25,14,21)$. Projection onto the old
+coordinates gives $m_1\ge25$, and \eqref{eq:capacity} gives $m_1\le28-3$. The second pair space
+is unchanged. The third contains the original $14$-dimensional span
+of the $xe_\lambda$ for $x\in\lambda$, recovered by subtraction.
+Modulo this span we obtain the seven independent $xf_x$, which proves
+the assertion by \eqref{eq:capacity}. The relation is saturated.
+
+Mark the seven point triples and one incidence triple for each line.
+Their second factors form a basis, since subtracting the corresponding
+point factors recovers all seven $e_\lambda$. The point triples span
+$k^3$ in the first position, and the chosen incidence triples give
+every $e_\lambda$ in the third. Keeping a basis in each of
+these two positions, use \eqref{eq:split} at the other marked indices.
+This requires $14-3=11$ splits in the first position and $14-7=7$
+in the third. We obtain a saturated relation with a common basis set,
+$n=14$ and $r_0=28+11+7=46$. The obstruction rank is still at least
+one by Lemma~\ref{lem:projection}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+Here $D=14\cdot15-46=164$. Choose $N=D+1=165$ and $t=N-14=151$.
+At the right endpoint of \eqref{eq:interval} we have
+$r=N(N+1)-D=N^2+1=27\,226$.
+By Proposition~\ref{prop:padding} and Proposition~\ref{prop:square},
+\[
+ M_R(3,r)\ge3(r-N)+1=81\,184,\qquad
+ M_{\Dk}(3,r)=3(r-N)=81\,183 .\qedhere
+\]
+\end{proof}
+
+\begin{cor}\label{cor:binaryconstant}
+If $R$ has characteristic four, then
+$\gap(r)\ge\sqrt r/2560$ for all $r\ge12\,800^2$.
+\end{cor}
+\begin{proof}
+Use $b=\lfloor x/640\rfloor$ copies of the relation just constructed,
+where $x=\sqrt r$. We have $b\ge20$, $n=14b$, $r_0=46b$ and
+$D=196b^2-32b$. As in Section~\ref{sec:asymptotic}, the least $N$
+with $r\le N(N+1)-D$ satisfies $N>x-1\ge4n$ and
+$N<1+x+D/(2x)$. The interval argument there applies unchanged, giving
+\[
+ \gap(r)> b-\frac92-\frac{294b^2}{x}
+       \ge\frac{346}{640}b-\frac92
+       \ge\frac{b+1}4>\frac{x}{2560}.\qedhere
+\]
+\end{proof}
+
+\section{Further questions}
+The lower bound leaves open the order of growth of $\gap(r)$.
+One way to seek a matching upper bound is to control the minimum rank
+in $C_F+J_F$ in terms of the three pair dimensions. For instance, take $r=t(t+1)$ with $t\ge1$.
+The auxiliary relation \eqref{eq:aux} attains $3t^2$ in
+\eqref{eq:dualbound}. Equality in the two estimates in the proof of
+Corollary~\ref{cor:dual} forces $n_1=n_2=n_3=t$ and all three pair
+spaces to be full. Hence $J_F$ is the entire tensor space for every
+maximizing reduction over $\Dk$ at that length. Any strict improvement
+over $R$ must come from a relation with a smaller sum of pair dimensions.
+
+Even for $\Z/4\Z$ it would be interesting to determine the least
+length at which the two maxima differ. Theorem~\ref{thm:binary} bounds
+this least length from above.
+
+\subsection*{Supplementary checks}
+The proofs are independent of computation. In the accompanying
+source directory, run \texttt{python3 -IB run.py} with Python 3.10
+or later and the standard library. The scripts solve the incidence
+equations in sample characteristics, verify the resulting tensor
+identities and check the dimensions in Lemma~\ref{lem:fano}.
+For both constructions at length $27\,226$ the scripts build the
+triples in three spaces of dimension $165$ and compute all pair
+dimensions by binary elimination. Each is $27\,061$. The passage
+from these dimensions and the obstruction to ordinary tensor rank
+uses Theorem~\ref{thm:variational}.
+
+For two examples of Lemma~\ref{lem:program}, the script
+\texttt{checks/circuit.py} computes $2^{16}+1$ in six operations
+and $2^{31}-1$ in ten, using binary exponentiation.
+The respective counts of points plus marked incidences are $95$ and
+$125$. After removing the zero weights in the computed solutions of
+\eqref{eq:stress}, the resulting relations have lengths $94$ and $123$.
+These lengths depend on the choice of weights.
+
+\subsection*{Use of AI tools}
+The author used Codex (OpenAI) and Gemini (Google, via Antigravity CLI)
+extensively to develop and check the proofs, write and run the verification
+scripts, search the literature, and to draft and revise the
+manuscript.\footnote{No Anthropic models or tools were used in this work.}
+The author takes sole responsibility for the proofs, computations and
+attribution of prior work.
+
+\begin{thebibliography}{9}
+\bibitem{arai2024adaptive}
+Y.~Arai, Y.~Ichikawa and K.~Hukushima,
+\emph{Adaptive flip graph algorithm for matrix multiplication},
+Proc. ISSAC 2024, ACM, 2024, 292--298.
+\doi{10.1145/3666000.3669701}. \arxiv{2312.16960v2}.
+
+\bibitem{berman2024projective}
+L.~Berman, S.~Lundqvist, B.~Schulze, B.~Servatius, H.~Servatius,
+K.~Stokes and W.~Whiteley,
+\emph{Projective rigidity of point-line configurations in the plane},
+preprint, 2024. \arxiv{2407.17836}.
+
+\bibitem{buczynski2026asymptotics}
+J.~Buczyński and M.~Michałek,
+\emph{The asymptotics of maximal rank of three-way tensors},
+preprint, 2026. \arxiv{2611.34052v1}.
+
+\bibitem{christandl2018tensor}
+M.~Christandl, A.~K.~Jensen and J.~Zuiddam,
+\emph{Tensor rank is not multiplicative under the tensor product},
+Linear Algebra Appl. \textbf{543} (2018), 125--139.
+\doi{10.1016/j.laa.2017.12.020}.
+
+\bibitem{kauers2023flip}
+M.~Kauers and J.~Moosbauer,
+\emph{Flip graphs for matrix multiplication},
+Proc. ISSAC 2023, ACM, 2023, 381--388.
+\doi{10.1145/3597066.3597120}. \arxiv{2212.01175}.
+
+\bibitem{lee2013mnev}
+S.~H.~Lee and R.~Vakil,
+\emph{Mnëv--Sturmfels universality for schemes},
+in \emph{A Celebration of Algebraic Geometry},
+Clay Math. Proc. \textbf{18}, Amer. Math. Soc., 2013, 457--468.
+\arxiv{1202.3934}.
+
+\bibitem{moreira1997asymptotic}
+C.~G.~T. de~A.~Moreira,
+\emph{On asymptotic estimates for arithmetic cost functions},
+Proc. Amer. Math. Soc. \textbf{125} (1997), no.~2, 347--353.
+\doi{10.1090/S0002-9939-97-03583-1}.
+
+\bibitem{shitov2019counterexamples}
+Y.~Shitov,
+\emph{Counterexamples to Strassen's direct sum conjecture},
+Acta Math. \textbf{222} (2019), no.~2, 363--379.
+\doi{10.4310/ACTA.2019.v222.n2.a3}.
+\end{thebibliography}
+\end{document}

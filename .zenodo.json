@@ -71,6 +71,11 @@
       "identifier": "10.5281/zenodo.25739725",
       "relation": "hasPart",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25753711",
+      "relation": "hasPart",
+      "scheme": "doi"
     }
   ]
 }
