@@ -1,0 +1,579 @@
+\ifdefined\XeTeXrevision\else\pdfoutput=1\fi
+\documentclass[11pt]{amsart}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{aliascnt}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\usepackage{xurl}
+\usepackage{orcidlink}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=1.5em
+
+\hypersetup{
+  pdftitle={Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings},
+  pdfauthor={Andrzej Marszałek},
+  pdfkeywords={bilinear complexity, tensor rank, semilocal rings, matrix multiplication}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\K}{\mathcal K}
+\newcommand{\mm}{\mathcal{P}}
+\newcommand{\br}{\underline{\operatorname R}}
+\newcommand{\trans}{\mathsf T}
+
+\title[Symmetric left multiplication with one constraint]{Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings}
+
+\author[A. Marsza\l{}ek]{Andrzej Marsza\l{}ek\texorpdfstring{\,\orcidlink{0009-0006-6148-2965}}{}}
+\address{Independent Researcher}
+\urladdr{https://github.com/hipotures/machina-mundi}
+
+\subjclass[2020]{15A69, 68Q17, 13H99}
+\keywords{bilinear complexity, matrix multiplication, tensor rank, border rank, semilocal ring, finite field}
+\date{29 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25737947}{doi:10.5281/zenodo.25737947}}
+
+\begin{document}
+\begin{abstract}
+Let a symmetric two-by-two matrix multiply a $2\times m$ matrix subject to
+one primitive linear equation. Over a nonzero commutative semilocal ring
+the product requires exactly $3m-1$ bilinear multiplications, with one
+exception. If the coefficient matrix of the equation has rank two over
+some residue field of order two, the cost is $3m$, the same as for an
+unrestricted right input. The $3m-1$ formula uses two products shared by
+all the columns and allows nonprincipal coefficient ideals after a unit
+pivot. For the exceptional lower bound, a Koszul flattening confines
+all summands to a common line after projection. This forces six
+independent contributions on the first two columns and rules out any
+saving through the remaining columns. Over every field the geometric
+border rank is $3m-1$.
+\end{abstract}
+
+\maketitle
+
+\section{How much does one equation save?}
+
+For a symmetric two-by-two matrix $A$ over a commutative ring, the product
+with an unrestricted column takes three bilinear multiplications. Indeed,
+write
+\[
+ A=\begin{pmatrix}a&b\\ b&c\end{pmatrix},\qquad
+ A\binom{x}{y}
+ =\binom{(a-b)x}{(c-b)y}+b(x+y)\binom{1}{1}.
+\]
+Applying this identity to $m$ columns costs $3m$ multiplications.
+If the first entry of the first column is fixed to zero, two products
+suffice for that column. Which other linear constraints save a product?
+
+Throughout, $R$ is a nonzero commutative ring with identity, $m\ge1$,
+and $M=R^{2\times m}$. For $H\in M$ put
+\[
+ h_H(B)=\sum_{i,j}H_{ij}B_{ij},\qquad U_H=\ker h_H.
+\]
+We call $H$ \emph{primitive} if its entries generate the unit ideal,
+equivalently if $h_H$ is onto. Over a field this just means $H\ne0$.
+The two inputs of
+\[
+ T_H:\Sym_2(R)\times U_H\longrightarrow M,\qquad (A,B)\longmapsto AB
+\]
+vary independently. Its bilinear rank $r_R(H)$ is the least $r$ for which
+\begin{equation}\label{decomp}
+ AB=\sum_{s=1}^r\alpha_s(A)\beta_s(B)C_s
+\end{equation}
+with $R$-linear forms on the indicated inputs and fixed $C_s\in M$.
+Only the products of left and right forms are counted. The cost of
+linear combinations, including multiplication by fixed scalars, is
+excluded.
+
+A ring is \emph{semilocal} if it has finitely many maximal ideals.
+For a maximal ideal $\mm$ let $k_\mm=R/\mm$ and let $H_\mm$ denote the
+image of $H$ over $k_\mm$.
+
+\begin{theorem}\label{main}
+Let $R$ be semilocal and $H$ primitive. Then
+\[
+ r_R(H)=
+ \begin{cases}
+  3m &\text{if some $\mm$ satisfies $|k_\mm|=2$ and $\rank H_\mm=2$,}\\
+  3m-1 &\text{otherwise.}
+ \end{cases}
+\]
+In particular $r_R(H)=\max_{\mm} r_{k_\mm}(H_\mm)$.
+\end{theorem}
+
+\begin{corollary}\label{field}
+Over any field $K$ with $H\ne0$, one linear constraint saves exactly
+one product unless $K\cong\F_2$ and $\rank H=2$, in which case it saves
+none. The geometric border rank is always $3m-1$.
+\end{corollary}
+
+For instance, take $m\ge2$ and impose $B_{12}=B_{21}$. The exact cost
+drops from $3m$ to $3m-1$ when the field is extended from $\F_2$ to
+$\F_4$. Thus the size of the field matters even within characteristic two.
+
+\subsection{Related results and the two issues at arbitrary width}
+For one unrestricted column over $\mathbb C$, the rank is the
+order-two case of the symmetric matrix--vector result of Ye and
+Lim~\cite{YL18}. At $m=2$, a rank-two constraint over a field is
+equivalent to taking the second matrix symmetric. Stapleton~\cite{Sta26Card}
+(Theorems~1--3) gives the full field classification in this case,
+including rank five over $\F_4$ and $\F_8$ and rank six over $\F_2$.
+See also Reed~\cite{Ree26Upper} (Theorem~3.2 and the preceding
+discussion) for the order-two problem.
+
+Two questions arise when passing from this case to Theorem~\ref{main}.
+First, over a field a rank-two constraint can be concentrated on two
+columns, but an algorithm may mix those columns with every other column.
+The lower bound six on the first block alone does not preclude such
+sharing. We prove that any putative saving would force six independent
+maps on that block, all of which can be eliminated from the computation
+on the free columns. Second, over a ring, a single pivot can leave
+several coefficients generating a nonprincipal ideal. We give one
+formula that uses all these coefficients simultaneously.
+
+\section{Constructing the algorithm over a ring}\label{upper}
+
+\subsection{Normal form}
+For $P\in\operatorname{GL}_2(R)$ and $Q\in\operatorname{GL}_m(R)$
+make the changes
+\begin{equation}\label{transforms}
+ A'=P^{-\trans}AP^{-1},\qquad B'=PBQ,\qquad H'=P^{-\trans}HQ^{-\trans}.
+\end{equation}
+Then $A'$ is symmetric, $h_{H'}(B')=h_H(B)$ and
+$A'B'=P^{-\trans}ABQ$. All changes are invertible. Thus any invertible
+row and column operations on $H$ preserve the bilinear rank.
+
+\begin{lemma}\label{normalize}
+Assume the hypotheses of Theorem~\ref{main} and that no binary residue
+field gives a rank-two reduction of $H$. After the changes~\eqref{transforms},
+the right input has the form
+\begin{equation}\label{normal}
+ B=\begin{pmatrix}
+  u & v_2 & \cdots & v_m\\
+  \sum_{j=2}^m\lambda_j v_j & w_2 & \cdots & w_m
+ \end{pmatrix},
+ \qquad 1-\lambda_j\in R^\times\quad (2\le j\le m),
+\end{equation}
+where $u,v_j,w_j$ are free.
+\end{lemma}
+
+\begin{proof}
+Over each residue field $H_\mm$ has rank one or two by primitivity.
+Use row and column operations over $k_\mm$ to put a $1$ in position
+$(2,1)$. In rank one take every other entry zero. In rank two
+take the only other nonzero entry to be $-\ell_\mm$ in position
+$(1,2)$, where $\ell_\mm\notin\{0,1\}$. This choice is possible by
+the hypothesis on the binary residue fields.
+
+Distinct maximal ideals are comaximal. By the Chinese remainder theorem
+we can lift the row and column transformations entry by entry,
+simultaneously for all the maximal ideals. Each lifted determinant is
+nonzero modulo every maximal ideal and hence a unit. Apply these
+invertible transformations over $R$.
+
+The entry in position $(2,1)$ now reduces to $1$ everywhere. Scale it
+to $1$, clear the other entry in its column by a row operation, then
+clear the rest of its row by column operations. These steps reduce to
+the identity in every residue field. Write the remaining entries of
+the first row as $-\lambda_j$ for $j\ge2$. Each $\lambda_j$ reduces
+to zero or to the chosen $\ell_\mm$, so $1-\lambda_j$ is a unit.
+The resulting equation is precisely~\eqref{normal}.
+\end{proof}
+
+\subsection{Two shared products}
+We describe the calculation in normalized coordinates. It works over
+any commutative ring whenever~\eqref{normal} holds. With all sums below
+over $2\le j\le m$, form
+\begin{equation}\label{shared}
+ F=(a-b)\Big(u+\sum_j v_j\Big),\qquad
+ G=b\Big(u+\sum_j\big((1+\lambda_j)v_j+w_j\big)\Big).
+\end{equation}
+For each $j\ge2$, abbreviate $\lambda=\lambda_j$, $v=v_j$ and $w=w_j$.
+Compute
+\begin{equation}\label{column}
+ \begin{aligned}
+ p_j&=\big(a-(1+\lambda)b+\lambda c\big)v,\\
+ q_j&=\frac{c-b}{1-\lambda}(\lambda v+w),&
+ r_j&=\frac{b-\lambda c}{1-\lambda}(v+w).
+ \end{aligned}
+\end{equation}
+The inverses in these expressions are fixed scalars. In particular
+$\lambda$ may be a zero divisor. Set $h_j=\lambda_j q_j+r_j$.
+Expanding the two numerators gives
+\[
+ q_j+r_j=bv+cw,\qquad
+ h_j=\big((1+\lambda)b-\lambda c\big)v+bw.
+\]
+Consequently $p_j+h_j=av+bw$. The output columns are
+\begin{equation}\label{output}
+ (AB)_{\bullet j}=\binom{p_j+h_j}{q_j+r_j}\quad(j\ge2),\qquad
+ (AB)_{\bullet 1}=
+ \binom{F+G-\sum_j(p_j+h_j)}{G-\sum_j h_j}.
+\end{equation}
+Indeed, in the first component the subtractions leave
+$au+b\sum_j\lambda_jv_j$, and in the second they leave
+$bu+c\sum_j\lambda_jv_j$. When $m=1$ the sums are empty and the
+first column is $(au,bu)^\trans$. Thus the cost is $2+3(m-1)=3m-1$.
+In the exceptional case the unrestricted formula in Section~1 still
+costs $3m$. This proves both upper bounds.
+
+\section{A lower bound from three slices}\label{koszul}
+
+We first work over a field $K$ and write $M=K^{2\times m}$. Let
+\[
+ v_1=(1,0)^\trans,\quad v_2=(0,1)^\trans,\quad v_3=(1,1)^\trans,
+ \qquad D_i=v_i v_i^\trans.
+\]
+In this and the next section the $v_i$ denote these three vectors.
+The $D_i$ are a basis of $\Sym_2(K)$ in every characteristic.
+We use the first exterior flattening, a special case of the
+construction in Landsberg and Ottaviani~\cite{LO15}.
+
+\begin{lemma}\label{flatten}
+For a linear subspace $U\subseteq M$, the rank of the product on
+$\Sym_2(K)\times U$ is at least $\lceil3\dim(U)/2\rceil$.
+The same bound holds for geometric border rank.
+\end{lemma}
+
+\begin{proof}
+Consider
+\[
+ \K:M^3\longrightarrow M^3,\qquad
+ (X_1,X_2,X_3)\longmapsto (D_i X_j-D_j X_i)_{i<j}.
+\]
+If $D_iX_j=D_jX_i$ for distinct $i,j$, both matrices vanish since
+their columns lie in independent lines $Kv_i$ and $Kv_j$.
+For an element of the kernel and any fixed $j$, the two vectors
+$v_i$ with $i\ne j$ thus satisfy $v_i^\trans X_j=0$. They form a
+basis, so $X_j=0$. This proves that $\K$ is invertible.
+
+Apply~\eqref{decomp} on $U$, with $a_s=(\alpha_s(D_i))_{i=1}^3$.
+For $a\in K^3$ and $C\in M$ set
+\[
+ W(a,C)=\left\{\big((a_i b_j-a_j b_i)C\big)_{i<j}:b\in K^3\right\}.
+\]
+This space has dimension at most two, since $b=a$ gives zero if
+$a\ne0$ and the map vanishes identically if $a=0$. Substituting
+$b_i=\beta_s(X_i)$ for each summand shows that
+\begin{equation}\label{koszulsandwich}
+ \K(U^3)\subseteq W:=\sum_s W(a_s,C_s),\qquad
+ 3\dim U\le \dim W\le 2r .
+\end{equation}
+
+For geometric border rank we extend to an algebraic closure and
+take the Zariski closure of tensors of rank at most $r$. For any
+bilinear map $T$ on these spaces the corresponding flattening has
+entries linear in $T$, obtained by replacing $D_i X_j$ by
+$T(D_i,X_j)$. Its rank is at most $2r$ on tensors of rank at most
+$r$ by the same summand calculation. The bound is defined by
+vanishing minors, so it holds on the closure as well.
+\end{proof}
+
+In particular the unrestricted rank is $3m$. For a hyperplane
+the lower bound is $3m-1$. Over an algebraic closure the upper
+bound in Section~\ref{upper} attains $3m-1$ since the field is infinite.
+This proves the assertion about geometric border rank. For ordinary
+rank over a field the only remaining case is a rank-two normal over
+$\F_2$.
+
+\section{Why a binary rank-two constraint saves no product}\label{binary}
+
+Work over $\F_2$ with $\rank H=2$, so $m\ge2$. The changes
+in~\eqref{transforms} take any rank-two normal to the one with
+$h(X)=X_{12}+X_{21}$, by ordinary row and column reduction.
+Write $X_0$ for the first two columns of $X$. Thus $U=\ker h$
+consists of the matrices $B$ with $B_0$ symmetric and the remaining
+$m-2$ columns free.
+
+Suppose that~\eqref{decomp} holds with $r\le3m-1$. Discard zero
+summands, so in particular each $a_s$ from Section~\ref{koszul}
+is nonzero. We will first constrain the maps $A\mapsto\alpha_s(A)(C_s)_0$
+on the first block and then use their independence after a change of
+basis to isolate the free columns.
+
+\subsection{One line for the entire decomposition}
+Define
+\[
+ \Phi=h^{\oplus3}\circ\K^{-1}:M^3\longrightarrow\F_2^3,
+ \qquad h^{\oplus3}(X_1,X_2,X_3)=(h(X_1),h(X_2),h(X_3)).
+\]
+By~\eqref{koszulsandwich},
+\[
+ \ker\Phi=\K(U^3)\subseteq W,\qquad
+ \dim\ker\Phi=6m-3,\qquad \dim W\le6m-2.
+\]
+It follows that $\dim\Phi(W)\le1$. Fix a line $L$ containing
+$\Phi(W)$, choosing any line if the image is zero. Every space
+$W(a_s,C_s)$ has image in this same $L$.
+
+Let $\lambda_i$ be the unique nonzero row annihilating $v_i$.
+Then $\lambda_i v_j=1$ for $j\ne i$ and
+$\lambda_1+\lambda_2+\lambda_3=0$. Write $Y=\K(X)$, with
+$Y_{ij}=Y_{ji}$ in characteristic two. For any ordering $(i,j,k)$
+of the three indices,
+\[
+ \lambda_iY_{ij}=v_j^\trans X_i,\qquad
+ h(X_i)=v_j^\trans(X_i)_0v_k+v_k^\trans(X_i)_0v_j .
+\]
+The second equality follows by expansion since $\det[v_j\ v_k]=1$.
+
+For a fixed summand put $a=a_s$, $C=(C_s)_0$ and $d_i=\lambda_i C$.
+The coordinates of $\Phi$ on $W(a_s,C_s)$ are therefore
+\begin{equation}\label{fi}
+ f_i(b)=(a_i b_j+a_j b_i)d_i v_k+(a_i b_k+a_k b_i)d_i v_j
+ \qquad(b\in\F_2^3).
+\end{equation}
+In particular, $a_i=1$ and $f_i=0$ imply $d_i=0$ by the coefficients
+of $b_j$ and $b_k$. Also $d_1+d_2+d_3=0$, and any two of these rows
+determine $C$.
+
+\subsection{The possible lines}
+The weight of a line is the number of nonzero coordinates of its
+unique nonzero vector. We may permute the labels $1,2,3$ throughout,
+since~\eqref{fi} holds in every ordering.
+
+\noindent\emph{Weight two.}
+Suppose $f_1=f_2$ and $f_3=0$. For a summand with $a_3=1$ we get
+$d_3=0$ and $d_1=d_2=d$. The coefficients of $b_1,b_2$ in $f_1+f_2$
+are $dv_2,dv_1$, respectively, so $d=0$ and $C=0$. Every summand
+contributing to the first block thus vanishes at $A=D_3$. This is
+impossible for $B_0=I_2$.
+
+\noindent\emph{Weight three.}
+Suppose $f_1=f_2=f_3$. If $a=(1,0,0)$, the last two forms are
+multiples of $b_2$ and $b_3$, respectively. All three are then zero,
+so $d_1=0$ and $d_2=d_3=d$ with $dv_3=dv_2=0$.
+If $a=(1,1,0)$, then $f_3$ is a multiple of $b_3$. Comparing the
+coefficient of $b_2$ in $f_1$ and that of $b_1$ in $f_2$ with $f_3$
+gives $d_1v_3=d_2v_3=0$. Hence
+$f_3=b_3d_3(v_1+v_2)=b_3(d_1+d_2)v_3=0$, forcing $d_1=d_2=0$.
+Up to relabeling these cases leave only $a=(1,1,1)$ for $C\ne0$.
+Such summands all vanish at $A=D_1+D_2$, again impossible for
+$B_0=I_2$.
+
+\subsection{Six independent maps on the first block}
+We are left with weight one. Relabel so that $L=\langle e_1\rangle$,
+where $e_1$ is the first coordinate vector. For $a\ne0$ put
+\[
+ V_a=\Span\{(C_s)_0:a_s=a\}\subseteq\F_2^{2\times2}.
+\]
+We identify $a$ with the form on $\Sym_2$ taking values $a_i$ on
+$D_i$. Thus $a\otimes C$ denotes the map $D_i\mapsto a_i C$.
+We claim that
+\begin{equation}\label{direct}
+ \sum_{a\ne0} a\otimes V_a\quad\text{is a direct sum of dimension six.}
+\end{equation}
+
+Fix $i=2$ or $3$, and order the remaining indices as $j,k$.
+The condition $f_i=0$ holds for every $C\in V_a$, by linearity.
+It kills $d_i=\lambda_i C$ if $a_i=1$. If $a_i=0$, the coefficient
+of $b_i$ in~\eqref{fi} gives $a_jd_i v_k+a_kd_i v_j=0$, so
+\[
+ (d_i v_j,d_i v_k)\in\langle(a_j,a_k)\rangle ,
+ \qquad(a_j,a_k)\ne(0,0).
+\]
+To distinguish the different $a$, project a map $G$ on the first
+block to the two-by-two matrix
+\[
+ \Pi_i(G)=\big(\lambda_i G(D_p)v_q\big)_{p,q\in\{j,k\}} .
+\]
+For $G=a\otimes C$ with $a_i=0$ this is a multiple of
+$\binom{a_j}{a_k}\begin{pmatrix}a_j&a_k\end{pmatrix}$.
+The three possible direction matrices
+\[
+ \begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&0\\0&1\end{pmatrix},\qquad
+ \begin{pmatrix}1&1\\1&1\end{pmatrix}
+\]
+form a basis of $\Sym_2(\F_2)$. In a relation $\sum_a a\otimes C_a=0$
+with $C_a\in V_a$, projection thus forces $\lambda_i C_a=0$ for
+each $a$ separately. Doing this for $i=2,3$ gives $C_a=0$ for
+every $a$. This proves directness.
+
+To compute the dimension, note first that each row $\lambda_i C$
+for $i=2,3$ has at most one degree of freedom, and none when $a_i=1$.
+Thus $(0,1,1)$ and $(1,1,1)$ force $C=0$. Each of
+\[
+ (0,1,0),\quad (0,0,1),\quad (1,1,0),\quad (1,0,1)
+\]
+can contribute at most one dimension. Only $(1,0,0)$ can contribute
+two, giving an upper bound of six in total.
+
+For the matching lower bound, take $B$ with zero free columns and
+vary $B_0$ over all symmetric matrices. The projection of the target
+$G(A)=AB_0$ is
+\[
+ \Pi_i(G)=\big(v_p^\trans B_0 v_q\big)_{p,q\in\{j,k\}}.
+\]
+This runs through all of $\Sym_2(\F_2)$ by invertible congruence.
+Each of the three direction matrices is therefore required for each
+$i$. In particular each of the four types restricted to a single
+row contributes one dimension.
+
+For the common type $a=(1,0,0)$ take $j=1$ in both projections.
+The coefficient of the first direction matrix is the sum of the
+upper left and upper right entries, hence
+\[
+ v_1^\trans B_0v_1+v_1^\trans B_0v_k=v_1^\trans B_0v_i .
+\]
+For $i=2,3$ these are independent forms on symmetric $B_0$, since
+$v_1^\trans B_0$ runs through all rows and $v_2,v_3$ are a basis.
+Both coefficients come from the same matrix
+$\sum_{s:a_s=a}\beta_s(B)(C_s)_0\in V_a$. Thus $V_{(1,0,0)}$
+must have dimension two, proving~\eqref{direct}.
+
+\subsection{Elimination of the first block}
+Within each group of equal $a_s$, choose terms whose first blocks
+form a basis of $V_{a_s}$. If another term in that group satisfies
+$(C_s)_0=\sum_t c_t(C_t)_0$ in this basis, replace $C_s$ by
+$C_s-\sum_t c_t C_t$ and add $c_t\beta_s$ to each corresponding
+$\beta_t$. The common left form makes this operation preserve
+the product. By~\eqref{direct} exactly six terms now have nonzero
+first blocks and their six maps $a_s\otimes(C_s)_0$ are independent.
+
+For $B_0=0$ the first two output columns vanish for every $A$.
+Independence forces all six associated right forms to vanish on this
+subspace. The other $r-6$ terms must compute the unrestricted product
+on $m-2$ columns. Lemma~\ref{flatten} gives $r-6\ge3(m-2)$, with
+the trivial bound zero when $m=2$. This contradicts $r\le3m-1$ and
+completes the proof of Corollary~\ref{field}.
+
+\section{Reduction to residue fields and examples}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $B_*\in M$ with $h_H(B_*)=1$. The decomposition
+$M=U_H\oplus R B_*$ reduces modulo each maximal ideal $\mm$ to a
+direct sum with first summand $\ker h_{H_\mm}$. Indeed the projection
+$B\mapsto B-h_H(B)B_*$ reduces to the projection onto that kernel.
+The symmetric input is free with the same basis after reduction.
+Thus~\eqref{decomp} reduces to a formula of length at most $r$ on
+the full pair of residue-field inputs. Consequently
+\[
+ r_R(H)\ge\max_{\mm} r_{k_\mm}(H_\mm).
+\]
+By Corollary~\ref{field} the right side is $3m$ when $H$ has rank two over a binary
+residue field and $3m-1$ otherwise. Section~\ref{upper}
+attains both bounds.
+\end{proof}
+
+The lower bound by every residue field holds over any nonzero
+commutative ring with primitive $H$. In particular, a binary
+rank-two reduction suffices for rank $3m$ even without semilocality.
+Finiteness of the set of maximal ideals enters in Lemma~\ref{normalize}.
+
+\begin{example}
+Over $\Z/N\Z$ with $N\ge2$ and primitive $H$, the higher cost occurs
+exactly when $N$ is even and $H$ has rank two modulo two.
+For $m=2$ over $\Z/4\Z$, the constraint $B_{21}=2B_{12}$ costs five
+products, while $B_{21}=B_{12}$ costs six.
+\end{example}
+
+\begin{example}
+Let $R=\F_2[e,f]/(e^2,ef,f^2)$ and $m=3$. The equation
+$B_{21}=eB_{12}+fB_{13}$ has a rank-one normal over the unique
+residue field. The algorithm uses exactly eight products, since
+$1-e$ and $1-f$ are units. Here the ideal of two-by-two minors of
+$H$ is $(e,f)$. This ideal is not principal, since multiplication
+on it factors through the constant term and it has dimension two
+over $\F_2$. Invertible row and column operations preserve the ideal
+of minors by the Cauchy--Binet formula applied in both directions.
+A normal supported on just two columns has principal ideal of minors.
+Thus this constraint cannot be concentrated on two columns by
+the transformations~\eqref{transforms}.
+\end{example}
+
+\section{From interpolation to a binary degeneration}
+
+For a binary rank-two normal, ordinary rank exceeds geometric border
+rank by one. Stapleton~\cite{Sta26Border} (Section~2) reports an
+order-one degeneration for the two-column symmetric problem. We
+give a polynomial identity that exhibits the error term explicitly
+and accommodates any number of free columns.
+
+\subsection{Two distinct evaluation points}
+Write $B_0=\left(\begin{smallmatrix}u&v\\v&w\end{smallmatrix}\right)$.
+Over a field of order greater than two choose $s\ne t$ with $st=-1$.
+Take $1,-1$ in characteristic different from two. In characteristic
+two choose $s\notin\{0,1\}$ and $t=s^{-1}$, since $s^2=1$ would give
+$(s-1)^2=0$. Consider the five products
+\[
+ P_z=(a+zb)(u+zv),\qquad Q_z=(c-zb)(w-zv)\quad (z=s,t),\qquad
+ L=b\big(u-w+(s+t)v\big).
+\]
+For $F=P,Q$ put $I_F=(tF_s-sF_t)/(t-s)$ and $J_F=(F_t-F_s)/(t-s)$.
+Then
+\[
+ AB_0=\begin{pmatrix} I_P & J_P-L\\ -J_Q+L & I_Q\end{pmatrix}.
+\]
+Indeed for $F_z=f_0+zf_1+z^2f_2$ one has $I_F=f_0-stf_2$
+and $J_F=f_1+(s+t)f_2$. Here $f_2=bv$ for both quadratics.
+
+These are the products of Stapleton~\cite{Sta26Card} (Theorem~1)
+up to a change of variables and rescaling. With $\lambda=-s$,
+$\alpha=-s^2$ and $D=\operatorname{diag}(1,\lambda)$, substitution
+of $DAD$ and $D^{-1}B_0D^{-1}$ into that formula gives
+$(-P_s,\alpha P_t,Q_s,\alpha Q_t,\lambda L)$, with output
+$DAB_0D^{-1}$. The condition $s\ne t$ ensures $\alpha\ne1$.
+
+\subsection{Coalescing the points}
+Over $\F_2[\varepsilon]$ take $s=1$ and $t=1+\varepsilon$.
+Use the same five products, now with $L=b(u+w+\varepsilon v)$.
+We have $st=1+\varepsilon$ and retain the numerators
+$I'_F=tF_1+F_t$, $J'_F=F_1+F_t$. Then
+\begin{equation}\label{degen}
+ \begin{pmatrix} I'_P & J'_P+\varepsilon L\\
+                 J'_Q+\varepsilon L & I'_Q\end{pmatrix}
+ =\varepsilon AB_0+\varepsilon^2 bv I_2.
+\end{equation}
+Indeed, for $F_z=f_0+zf_1+z^2 f_2$,
+\[
+ I'_F=\varepsilon(f_0+f_2)+\varepsilon^2f_2,\qquad
+ J'_F=\varepsilon f_1+\varepsilon^2f_2,
+\]
+and the quadratic coefficient for both $P,Q$ is $bv$.
+For each remaining column multiply the ordinary three-product output
+by $\varepsilon$. The resulting $3m-1$ polynomial simple tensors
+sum to $\varepsilon AB$ plus the order-two error in~\eqref{degen}
+extended by zero columns. The leading order one is minimal among
+such polynomial formulas of this length, since order zero would
+yield an exact binary formula by evaluation at zero.
+
+\section*{Supplementary checks and use of AI tools}
+The proofs above are self-contained. The script
+\mbox{\nolinkurl{check_hyperplanes.py}} checks the binary flattening, all
+seven lines and the interpolation identity. The script \mbox{\nolinkurl{check_semilocal.py}} verifies the
+coefficient identities for the shared products and tests the example
+with nonprincipal ideal. The script \mbox{\nolinkurl{check_identities.py}}
+checks the polynomial degeneration and compares five-product
+formulas on the symmetric block over $\F_4$.
+
+OpenAI's Codex assisted substantially with the mathematical arguments,
+the verification scripts and the writing of this paper. Google's
+Gemini, used through Antigravity CLI, assisted with the examination
+of the field arguments and the related literature.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

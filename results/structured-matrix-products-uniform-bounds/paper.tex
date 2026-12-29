@@ -1,0 +1,736 @@
+\ifdefined\XeTeXrevision\else\pdfoutput=1\fi
+\documentclass[11pt]{amsart}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hmargin=1.24in,vmargin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{aliascnt}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\usepackage{xurl}
+\usepackage{orcidlink}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=1.5em
+\hypersetup{
+  pdftitle={Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products},
+  pdfauthor={Andrzej Marszałek},
+  pdfkeywords={tensor rank, bilinear complexity, symmetric matrices, structured matrix multiplication}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\newcommand{\R}{\operatorname{R}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\F}{\mathbb F}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\title[Tensor Rank of Symmetric and Patterned Products]{Tensor Rank Lower Bounds for Symmetric\\ and Patterned Matrix Products}
+\author[A. Marsza\l{}ek]{Andrzej Marsza\l{}ek\texorpdfstring{\,\orcidlink{0009-0006-6148-2965}}{}}
+\address{Independent Researcher}
+\urladdr{https://github.com/hipotures/machina-mundi}
+\subjclass[2020]{68Q17, 15A69, 68W30}
+\keywords{tensor rank, bilinear complexity, structured matrix multiplication}
+\date{29 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25737935}{doi:10.5281/zenodo.25737935}}
+\begin{document}
+\begin{abstract}
+Multiplying two independent symmetric matrices of order $n\ge2$ requires
+at least $n^2+\binom{n+1}{2}-2$ bilinear multiplications over every field.
+The same bound holds when the second matrix is skew-symmetric off the
+diagonal with free diagonal. For arbitrary fixed nonzero coefficients
+relating each pair of opposite entries in each input, the bound is
+$n^2+\binom{n+1}{2}-n$.
+For a symmetric left input and an arbitrary nonzero space of rectangular
+right inputs, let $b$ be its dimension and $q$ the dimension spanned by
+all its rows. We prove a lower bound of $2b-q+n-2$, with one further
+multiplication when $b<nq$. In particular, a general $n\times m$ right
+input requires at least $(2n-1)m+n-2$ multiplications.
+Our proof selects rank-one left inputs at which the same terms vanish
+in a bilinear formula. We bound the resulting losses in the spans of
+both the right forms and the output vectors.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A symmetric matrix has $\binom{n+1}{2}$ independent entries, yet products
+of two symmetric matrices span the whole $n^2$-dimensional matrix space.
+Indeed, multiplying on the left by a diagonal matrix unit selects a
+single row, which can be prescribed arbitrarily. How much does the
+structure of the two inputs add to the lower bound of $n^2$ obtained by
+counting output coordinates?
+
+Let $K$ be a field and write $M_{n,m}=K^{n\times m}$, $M_n=M_{n,n}$.
+For linear spaces $\A\subseteq M_n$ and $\B\subseteq M_{n,m}$, let
+$\R_K(\A,\B)$ be the least $r$ for which
+\begin{equation}\label{eq:formula}
+ AB=\sum_{i=1}^r a_i(A)b_i(B)C_i
+ \qquad(A\in\A,\ B\in\B)
+\end{equation}
+with $a_i\in\A^*$, $b_i\in\B^*$ and $C_i\in M_{n,m}$.
+This is ordinary tensor rank for the full ordered product of independent
+inputs. Linear operations are free.
+
+Let $S_n$ be the symmetric matrices and $W_n$ the matrices satisfying
+$B_{ji}=-B_{ij}$ for $i<j$, with unrestricted diagonal. Both spaces
+have dimension $N=\binom{n+1}{2}$ and they coincide in characteristic two.
+
+\begin{theorem}\label{thm:uniform}
+For every field $K$ and $n\ge2$,
+\[
+ \R_K(S_n,S_n),\ \R_K(S_n,W_n)\ \ge\ n^2+N-2.
+\]
+\end{theorem}
+
+More generally, for arbitrary nonzero $\sigma_{ij}$ with $i<j$ put
+\[
+ \M_\sigma=\{A\in M_n:A_{ji}=\sigma_{ij}A_{ij}\text{ whenever }i<j\}.
+\]
+All diagonal entries are free.
+
+\begin{theorem}\label{thm:patterns}
+For every field $K$, $n\ge2$ and every two patterns $\sigma,\tau$,
+\[
+ \R_K(\M_\sigma,\M_\tau)\ \ge\ n^2+N-n.
+\]
+\end{theorem}
+
+Diagonal scaling gives a useful test for applying the stronger bound.
+Suppose that, for some nonzero $d_i,e_i$ and a fixed $\epsilon\in\{1,-1\}$,
+\[
+ \sigma_{ij}=d_i/d_j,\qquad \tau_{ij}=\epsilon e_j/e_i
+ \qquad(i<j).
+\]
+Write $D=\operatorname{diag}(d_i)$ and $E=\operatorname{diag}(e_i)$.
+Then $DA$ ranges over $S_n$ and $BE$ over $S_n$ or $W_n$ according
+to $\epsilon$. The output changes by $AB\mapsto D(AB)E$, so these
+invertible changes preserve rank. Thus \cref{thm:uniform} applies.
+At order two this reduction always works with $\epsilon=1$.
+
+For a rectangular space $U$ write $\operatorname{row}(U)$ for the span
+of all rows of all matrices in $U$, and $\operatorname{col}(U)$ for the
+analogous column span. A change of column coordinates lets us discard
+all but $q=\dim\operatorname{row}(U)$ columns. The dimension of the
+largest possible right space with this row span is $nq$.
+
+\begin{theorem}\label{thm:rect}
+Let $n\ge2$, $m\ge1$ and $0\ne U\subseteq M_{n,m}$ be a linear space
+over any field $K$. With $b=\dim U$ and $q=\dim\operatorname{row}(U)$,
+\[
+ \R_K(S_n,U)\ \ge\ 2b-q+n-2+\begin{cases}1&\text{if }b<nq,\\0&\text{if }b=nq.\end{cases}
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:full}
+For every hyperplane $U_H$ in $M_{n,m}$ and $n\ge2$,
+\[
+ \R_K(S_n,M_{n,m})\ge(2n-1)m+n-2,\quad
+ \R_K(S_n,U_H)\ge(2n-1)m+n-3.
+\]
+\end{corollary}
+\begin{proof}
+Both spaces have $q=m$, since $q\le m-1$ would force
+$b\le n(m-1)<nm-1$. Apply \cref{thm:rect} with $b=nm$ and $b=nm-1$.
+\end{proof}
+
+\begin{table}[!ht]
+\centering
+\caption{Lower bounds for square inputs. The last two columns have a
+symmetric left input. The hyperplane has codimension one in $M_n$.}
+\label{tab:bounds}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$n$ & Arbitrary patterns & $S_n,S_n$ or $S_n,W_n$ & Full right & Hyperplane\\
+\midrule
+2 & 5 & 5 & 6 & 5\\
+3 & 12 & 13 & 16 & 15\\
+4 & 22 & 24 & 30 & 29\\
+5 & 35 & 38 & 48 & 47\\
+6 & 51 & 55 & 70 & 69\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Comparison with earlier work}
+For background on bilinear algorithms and structured matrix operations
+see Bl\"aser~\cite{Blaser} and Ye and Lim~\cite{YL18}.
+Reed~\cite[Theorem~1.6]{Ree26Exact} gives $n^2+2n-2$ for two symmetric
+inputs when $n\ge3$ and $\operatorname{char}K\ne2$. On this domain
+\cref{thm:uniform} improves that general bound by $n(n-3)/2$.
+The improvement starts at $n=4$. For comparison, Reed's construction
+in~\cite[Theorem~2.3]{Ree26Upper} gives the upper bound
+$\sum_{j=1}^n j^2$ for the symmetric pair when six is invertible.
+
+At order two every pair of patterns has exact rank five for
+$|K|\ge3$ and six for $K=\F_2$, by Stapleton~\cite[Theorems~1--3]{Sta26Card}.
+At order three the bound of thirteen in \cref{thm:uniform} recovers
+the lower bound of~\cite{Mar26d} for both pairs in characteristic
+different from two. For the symmetric pair Reed's separate size-three
+results~\cite[Theorems~1.1--1.3]{Ree26Exact} give fourteen for
+$|K|\ge3$ and fifteen over $\F_2$. With a general square right input,
+\cref{cor:full} gives sixteen and thirty at orders three and four,
+respectively, compared with fifteen and twenty-seven in~\cite{Mar26c}.
+\Cref{tab:bounds} lists the bounds proved here, without incorporating
+stronger estimates for individual cases.
+
+\section{Deleting terms at rank-one inputs}\label{sec:delete}
+
+Fixing a rank-one $A$ makes the image of $B\mapsto AB$ small.
+When terms vanish in \eqref{eq:formula}, the spans of the remaining
+right forms and output vectors can both lose dimension.
+For square inputs we control the two losses by showing that certain
+spaces of right forms take only finitely many values (\cref{sec:square}).
+For rectangular inputs symmetry lets us exchange the right input
+and the dual output, so that induction applies to the larger of the two
+lost spaces (\cref{sec:rect}). Both arguments use exact decompositions
+and do not establish the corresponding border rank inequalities.
+
+We work over $F=\overline K$ from now on and use the same letters for
+the extended spaces. Any identity \eqref{eq:formula} over $K$ extends
+to $F$ by checking basis pairs. Thus lower bounds over $F$ suffice.
+Dimensions, including those of the row and column spans, are unchanged.
+All orthogonals use the standard coordinate pairing, which for matrices is
+$\pair{X}{Y}=\tr(X^tY)$. This pairing is nondegenerate in every
+characteristic.
+
+For a fixed formula and $I\subseteq[r]=\{1,\ldots,r\}$ set
+\begin{align*}
+ T_I&=\{B\in\B:b_i(B)=0\text{ for all }i\notin I\},\\
+ D_I&=\{X\in M_{n,m}:\pair{X}{C_i}=0\text{ for all }i\notin I\},\\
+ p(I)&=|I|-\dim D_I .
+\end{align*}
+The function $p$ is monotone under inclusion,
+since adding one index to $I$ removes at most one independent equation
+defining $D_I$.
+
+\begin{lemma}\label{lem:delete}
+Let $b=\dim\B$. For $A\in\A$ of rank one put
+$I=\{i:a_i(A)=0\}$. Then
+\begin{equation}\label{eq:delete}
+ r\ge b+nm-m+p(I)-\dim T_I.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The map $B\mapsto AB$ has rank at most $m$, since every column of $AB$
+lies in a fixed line. It factors through $F^{[r]\setminus I}$ by
+evaluation of the surviving $b_i$, invertible diagonal scaling by the
+$a_i(A)$, and synthesis with the corresponding $C_i$. The first and
+last maps have ranks $b-\dim T_I$ and $nm-\dim D_I$.
+Sylvester's rank inequality gives
+\[
+ m\ge (b-\dim T_I)+(nm-\dim D_I)-(r-|I|).
+\]
+Rearrangement proves \eqref{eq:delete}.
+\end{proof}
+
+When $\A=S_n$ we use $A=xx^t$. Each $f_i(x)=a_i(xx^t)$ is homogeneous
+quadratic or zero. If $a_i\ne0$, its polynomial is nonzero because the
+upper triangular coordinates of $xx^t$ are the distinct monomials
+$x_jx_k$ for $j\le k$. This observation also holds in characteristic two.
+
+\begin{lemma}\label{lem:common}
+Let $0\le c<n$, prescribe $c$ of the indices, and let $E\subset F^n$
+be a linear subspace of dimension less than $n-c$. There are $n-c$
+independent vectors $x_j$ outside $E$ with the same set
+$I=\{i:f_i(x_j)=0\}$, containing all prescribed indices.
+\end{lemma}
+\begin{proof}
+Suppose no such vectors exist. The common zero set of the prescribed
+polynomials then lies in a finite union of linear spaces of dimension
+at most $n-c-1$. Indeed, take $E$ and, for each of the finitely many
+possible sets $I$, the span of all points outside $E$ with that
+vanishing set and satisfying the prescribed equations.
+
+Over the infinite field $F$, at most $n-c-1$ linear forms cut all these
+spaces down to the origin simultaneously. At each step choose a form
+outside the union of the annihilators of the remaining positive-dimensional
+intersections. This drops each positive dimension by one.
+Together with the prescribed quadrics, even allowing identically zero
+ones, we would have at most $n-1$ homogeneous equations with the origin
+as their only common zero. By the Nullstellensatz the radical of their
+ideal would be the maximal ideal of the origin, of height $n$. This
+contradicts Krull's height theorem~\cite{Stacks}.
+\end{proof}
+
+Suppose also that $B\mapsto x_j^tB$ maps $\B$ onto $F^{1\times m}$
+for each $j$. For any $B\in T_I$, \eqref{eq:formula} gives
+$x_jx_j^tB=0$. For $X\in D_I$ we have
+$\pair{X}{x_jx_j^tB}=0$ for every $B\in\B$. Surjectivity implies
+$x_j^tX=0$. Hence
+\begin{equation}\label{eq:both}
+ \operatorname{col}(T_I),\ \operatorname{col}(D_I)
+ \ \subseteq\ H=\spn\{x_1,\ldots,x_{n-c}\}^{\perp},\qquad \dim H=c .
+\end{equation}
+We need the vanishing conditions only at the selected $x_j$.
+They need not hold on the entire span.
+
+\section{Two square inputs}\label{sec:square}
+
+Let $m=n$, $\A=\M_\sigma$ and $\B=\M_\tau$. We first give estimates
+valid for any two patterns, with sharper versions when $\A=S_n$ and
+$\B\in\{S_n,W_n\}$. The difference between the two conclusions comes
+from the dimension of a space of output functionals.
+
+\subsection{Rows, columns and scalar outputs}
+
+For any nonzero $x\in F^n$, both $A\mapsto Ax$ and $A\mapsto A^tx$
+are onto $F^n$. For the first assertion choose $j$ with $x_j\ne0$
+and allow only entries in row or column $j$. For $i\ne j$ set $A_{ij}$
+to obtain the prescribed $i$th component. These entries determine
+$A_{ji}$, and the free entry $A_{jj}$ gives the last required component.
+Transposition replaces the coefficients by their reciprocals, proving
+the second assertion. The same facts hold for $\B$. In particular
+$E_{ii}B$ can have any $i$th row, so the products span $M_n$ and
+$r\ge n^2$.
+
+For an $h$-dimensional space $U\subseteq F^n$ we have
+\begin{equation}\label{eq:principal}
+ \dim\{B\in\B:\im B\subseteq U\}\le\binom{h+1}{2}.
+\end{equation}
+Choose $h$ coordinate positions which identify $U$ isomorphically
+with $F^h$. The principal block in these positions determines the
+corresponding columns, hence also the corresponding rows by the
+relations between opposite entries. Those rows give the chosen
+coordinates of every remaining column and so determine it uniquely.
+The block has at most $\binom{h+1}{2}$ free entries. This estimate also
+holds for $\A$, and for row constraints by transposition.
+
+For an output functional represented by $X\in M_n$, write
+\[
+ C_X(A,B)=\pair{X}{AB},\qquad
+ \mathcal R(X)=\{C_X(A,-):A\in\A\}\subseteq\B^* .
+\]
+Thus $\rk C_X=\dim\mathcal R(X)$ is the matrix rank of the bilinear
+form $C_X$.
+
+\begin{lemma}\label{lem:slice}
+For $X\ne0$ we have $\rk C_X\ge2$ for arbitrary patterns.
+For $\A=S_n$ and arbitrary $\B=\M_\tau$,
+\[
+ \rk C_X\ge s(n+1-s)\ge n,\qquad s=\rk X .
+\]
+\end{lemma}
+\begin{proof}
+For each unordered pair $\{i,j\}$ let $P_{ij}$ and $Q_{ij}$ be
+matrices in $\A$ and $\B$, respectively, with support exactly
+$\{(i,j),(j,i)\}$. If $X_{ij}\ne0$ for $i\ne j$, restrict $C_X$ to
+the left basis $E_{ii},P_{ij}$ and right basis $Q_{ij},E_{jj}$.
+The resulting matrix is lower triangular with both diagonal entries
+nonzero multiples of $X_{ij}$. If $X$ is diagonal with at least two
+nonzero entries, two matching diagonal units on each side suffice.
+For $X$ supported only at $(i,i)$ use $E_{ii},P_{ij}$ on the left
+and $E_{ii},Q_{ij}$ on the right, with $j\ne i$. The resulting matrix
+is diagonal with nonzero entries.
+
+Now assume $\A=S_n$. The right kernel of $C_X$ consists of $B\in\B$
+such that $BX^t$ is alternating, meaning zero diagonal and opposite
+off-diagonal entries. Indeed $\tr(ABX^t)=0$ for all symmetric $A$
+can be tested on $E_{ii}$ and $E_{ij}+E_{ji}$.
+The kernel of $B\mapsto BX^t$ has dimension at most
+$\binom{n-s+1}{2}$ by \eqref{eq:principal}, since the transposed rows
+of such $B$ lie in $\ker X$. The alternating matrices in the image kill
+$\ker X^t$ on the right and therefore also on the left. They define
+alternating bilinear forms on the quotient $F^n/\ker X^t$, a space
+of forms of dimension $\binom{s}{2}$ even in characteristic two.
+Subtracting the two upper bounds from $N$ gives
+\[
+ \rk C_X\ge N-\binom{n-s+1}{2}-\binom{s}{2}
+ =s(n+1-s)=n+(s-1)(n-s).
+ \qedhere
+\]
+\end{proof}
+
+If every nonzero $X$ has $\rk C_X\ge d$, then $D_J=0$ whenever
+$|J|<d$, since $X\in D_J$ expresses $C_X$ using at most $|J|$
+simple terms. Taking a subset of $I$ and using monotonicity gives
+\begin{equation}\label{eq:distance}
+ p(I)\ge \min\{|I|,d-1\}.
+\end{equation}
+
+\subsection{A finite family of images}
+
+We will encounter linear spaces $D$ on which the image
+$\mathcal R(X)$ has just finitely many possible values, although
+$X$ ranges over an infinite field. The next lemma uses the actual
+subspaces, including their positions in $\B^*$.
+
+\begin{lemma}\label{lem:finite}
+Let $H\subseteq F^n$ have dimension $t\le n-2$. Let $D\subseteq M_n$
+be a linear subspace with $\operatorname{col}(D)\subseteq H$ and
+$\{\mathcal R(X):X\in D\}$ finite. Then
+\[
+ \dim D\le 2t.
+\]
+If $\A=S_n$ and $\B\in\{S_n,W_n\}$, then $\dim D\le t$.
+\end{lemma}
+\begin{proof}
+First take arbitrary patterns. The subspace
+$D_1=\{X\in D:Xe_1=0\}$ has codimension at most $t$ in $D$.
+For $b\in F^n$, let $B(b)$ have first row $b^t$, with the remaining
+entries zero except for those forced in the first column by $\tau$.
+For $X\in D_1$ the first column of $A^tX$ is zero, so
+\[
+ C_X(A,B(b))=\pair{A^tX}{B(b)}=(Ae_1)^tXb .
+\]
+As $Ae_1$ ranges over $F^n$, restriction of $\mathcal R(X)$ along
+$b\mapsto B(b)$ therefore gives precisely the row space of $X$.
+It follows that there are only finitely many kernels of nonzero
+$X\in D_1$. Choose $v$ outside their union. Evaluation $X\mapsto Xv$
+is injective on $D_1$ and takes values in $H$. This gives
+$\dim D_1\le t$ and proves the first assertion.
+
+For the second assertion write $\epsilon=1$ for $S_n$ and
+$\epsilon=-1$ for $W_n$ on the right. To a functional $\lambda\in\B^*$
+associate the matrix $\Lambda(\lambda)$ whose entries for $i<j$ are
+\[
+ \Lambda(\lambda)_{ij}=\lambda(E_{ij}+\epsilon E_{ji}),\qquad
+ \Lambda(\lambda)_{ji}=\epsilon\Lambda(\lambda)_{ij},
+ \qquad
+ \Lambda(\lambda)_{ii}=(1+\epsilon)\lambda(E_{ii})
+\]
+where the diagonal rule applies for every $i$.
+Since $A^t=A$, evaluation on these basis matrices gives
+\[
+ \Lambda(C_X(A,-))=AX+\epsilon X^tA .
+\]
+Thus the spaces
+$\mathcal L_X=\{AX+\epsilon X^t A:A\in S_n\}$
+also take only finitely many values. We use only that $\Lambda$ is
+fixed and linear, so a zero diagonal factor causes no difficulty.
+
+Choose one nonzero representative $X_0$ for each $\mathcal L_X$ arising
+from $X\in D\setminus\{0\}$. Each $X_0$ has rank at most $n-2$ and
+is therefore nonscalar. It has at most $n$ eigenspaces, all proper.
+Choose a single nonzero $v$ outside all these eigenspaces at once.
+
+For every representative, $v,X_0v$ are independent. If $u\in v^\perp$,
+there exists $A\in S_n$ such that $Av=0$ and $AX_0v=u$.
+Indeed, complete $v,X_0v$ to the first two columns of an invertible
+matrix $Q$. A symmetric matrix $M$ can have first column zero and
+second column $Q^tu$, since $v^tu=0$. Take $A=Q^{-t}M Q^{-1}$.
+Consequently
+\[
+ \mathcal L_{X_0}v\supseteq v^\perp .
+\]
+Every nonzero $X\in D$ has $\mathcal L_X=\mathcal L_{X_0}$ for some
+representative, so $\dim\mathcal L_X v\ge n-1$ for the same $v$.
+But $Xv=0$ would imply $\mathcal L_Xv\subseteq\im X^t$ of dimension
+at most $n-2$. Thus evaluation at $v$ is injective on $D$ itself,
+giving $\dim D\le t$.
+\end{proof}
+
+\subsection{Counting the terms that vanish}
+
+Consider a rank-one left input with vanishing set $I$ such that
+$\operatorname{col}(T_I)$ and $\operatorname{col}(D_I)$ are contained
+in a common space $H$ of dimension $n-2$. Write
+\[
+ U=\operatorname{col}(T_I),\qquad h=\dim U,\qquad w=\dim T_I.
+\]
+By \eqref{eq:principal}, $w\le\binom{h+1}{2}$. Restrict the right input
+of \eqref{eq:formula} to $T_I$. Only the terms in $I$ can contribute.
+The left kernel of the restricted product consists of $A$ killing $U$.
+The rows of such $A$ lie in $U^\perp$, so its dimension is at most
+$\binom{n-h+1}{2}$. It follows that the $a_i$ on $I$ span at least
+\[
+ k=N-\binom{n-h+1}{2}=nh-\binom h2
+\]
+dimensions. Choose $J\subseteq I$ with $k$ independent $a_j$.
+
+For every $X\in D_J$ we have
+\[
+ \mathcal R(X)=\spn\{b_j:j\in J,\ \pair{X}{C_j}\ne0\}.
+\]
+Indeed, all the other terms are killed by $X$, and the $a_j$ on $J$
+can be prescribed independently. Hence this family has at most $2^k$
+members. As $D_J\subseteq D_I$, \cref{lem:finite} applies to $D_J$.
+In particular
+\begin{equation}\label{eq:gain}
+ p(I)-w\ge p(J)-w\ge k-\dim D_J-\binom{h+1}{2}
+ =h(n-h)-\dim D_J.
+\end{equation}
+For $2\le h\le n-2$ we have $h(n-h)\ge2(n-2)$, since the difference
+is $(h-2)(n-2-h)$. Accordingly \eqref{eq:gain} gives $p(I)-w\ge0$
+for all patterns and $p(I)-w\ge n-2$ for the two pairs in
+\cref{thm:uniform}. For $h=1$ we have $w=1$ and $|I|\ge k=n$.
+The same two conclusions follow from \eqref{eq:distance} with $d=2$
+and $d=n$, respectively. For $h=0$ we have $w=0$ and $p(I)\ge0$.
+In this last case the stronger conclusion holds as soon as $d=n$
+and $|I|\ge n-2$.
+
+\begin{proof}[Proof of \cref{thm:uniform}]
+Apply \cref{lem:common} with $E=0$ and $c=n-2$, prescribing any
+$n-2$ indices. These exist since $r\ge n^2$. Both selected nonzero
+vectors satisfy the surjectivity condition preceding \eqref{eq:both}.
+Their common set $I$ satisfies $|I|\ge n-2$, and \eqref{eq:both}
+provides the required $H$. We have shown that $p(I)-w\ge n-2$,
+including the case $n=2$ where $h=0$. Now \eqref{eq:delete} gives
+$r\ge N+n^2-n+(n-2)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:patterns}]
+For an arbitrary pattern on the left, use the rank-one curve
+\[
+ A(z)=(e_1+\sigma_{12}ze_2)(e_1+ze_2)^t\in\A .
+\]
+Let $I$ consist of the indices for which $a_i(A(z))$ is identically
+zero. Choose $z_0\in F$ avoiding the finitely many roots of the
+remaining polynomials. Thus $I$ is the vanishing set at $A(z_0)$.
+
+For $B\in T_I$, the product $A(z)B$ vanishes for all $z$. Its constant
+and quadratic coefficients give $E_{11}B=E_{22}B=0$. For $X\in D_I$,
+the scalar $\pair{X}{A(z)B}$ vanishes for every $z$ and every $B\in\B$.
+The same coefficients show that $X$ annihilates both $E_{11}B$ and
+$E_{22}B$ for every $B$. Each row may be prescribed separately.
+Hence the first two rows of every matrix in $T_I$ or $D_I$ vanish.
+We can take $H=\{u:u_1=u_2=0\}$. The preceding count gives
+$p(I)-w\ge0$, so \eqref{eq:delete} proves the assertion.
+\end{proof}
+
+\clearpage
+\section{Arbitrary rectangular right spaces}\label{sec:rect}
+
+We prove \cref{thm:rect} by induction on $n$, simultaneously for all
+widths and all nonzero right spaces $U$. Multiplying the right input
+and the output by the same invertible matrix on the right, we may
+assume that only the first $q$ columns can be nonzero. Deletion of
+the remaining columns is reversible by zero padding. We therefore
+write $m=q$ and assume that the rows of $U$ span $F^{1\times m}$.
+In this section put
+\[
+ M=M_{n,m},\qquad S_nU=\spn\{AB:A\in S_n,\ B\in U\},\qquad
+ d=\dim S_nU,\quad \delta=nm-b .
+\]
+
+\subsection{The output span}
+
+Consider a shortest formula \eqref{eq:formula} with $\A=S_n$ and
+$\B=U$. Since each $a_i$ is nonzero, we may choose $x\ne0$ with
+every $a_i(xx^t)\ne0$. At the identity left input we recover $B$
+itself, so the $b_i$ span $U^*$. The $C_i$ span at least $d$ dimensions.
+With $I=\varnothing$, \cref{lem:delete} gives
+\begin{equation}\label{eq:first}
+ r\ge b+d-m .
+\end{equation}
+We will use the following estimate when the output span is proper.
+
+\begin{lemma}\label{lem:gap}
+If $\operatorname{row}(U)=F^{1\times m}$ and $d<nm$, then
+$d-b\ge n-1$.
+\end{lemma}
+\begin{proof}
+Put $E=(S_nU)^\perp\ne0$. Since $\pair{X}{AB}=\pair{AX}{B}$ for
+symmetric $A$, we have $S_nE\subseteq U^\perp$.
+The space $E$ contains no rank-one matrix $uv^t$. Otherwise
+$(Au)^tBv=0$ for every $A\in S_n$ and $B\in U$. As $Au$ ranges
+over $F^n$, this would force $Bv=0$ for all $B$, contrary to the
+row span assumption.
+
+Choose $x$ maximizing $p=\dim L$ for $L=x^t E$. We have $p\ge1$.
+Let $E_0=\{X\in E:x^tX=0\}$. Every row of every member of $E_0$
+belongs to $L$. To see this, choose $X_1,\ldots,X_p\in E$ for which
+the $x^tX_i$ form a basis of $L$. For $X\in E_0$ and $y\in F^n$
+the exterior product
+\[
+ (x+ty)^t X_1\wedge\cdots\wedge (x+ty)^t X_p\wedge (x+ty)^t X
+\]
+vanishes for all $t\in F$ by maximality. Its coefficient of $t$
+is $(x^tX_1)\wedge\cdots\wedge(x^tX_p)\wedge(y^tX)$, so $y^tX\in L$.
+
+Thus $E_0$ lies in $x^\perp\otimes L$, an $(n-1)$ by $p$ matrix
+space. In an $a$ by $p$ matrix space over $F$, a linear subspace
+containing no rank-one matrix has dimension at most $(a-1)(p-1)$.
+Indeed, the cone of matrices of rank at most one is closed by the
+two-by-two minors and irreducible as the image of the outer product map.
+In its coordinate ring the ideal of the origin has height at least
+$a+p-1$. A chain of this length starts with the origin, allows a
+one-by-one block, and then adds one row or column at a time until the
+whole cone is reached. Each inclusion of these irreducible closed cones
+is strict. By the Nullstellensatz and Krull's height theorem~\cite{Stacks},
+cutting this cone down to the origin requires at least $a+p-1$ linear
+equations. This proves the dimension bound. Taking $a=n-1$ gives
+\[
+ \dim E=p+\dim E_0\le p+(n-2)(p-1).
+\]
+
+On the other hand $S_nE$ contains $x\otimes L$ by multiplication by
+$xx^t$. Modulo $x\otimes F^{1\times m}$ its image contains
+$(F^n/Fx)\otimes L$, by multiplication by $yx^t+xy^t$ as $y$ varies.
+Hence $\dim S_nE\ge np$. Combining the estimates gives
+\[
+ d-b=\dim U^\perp-\dim E
+ \ge np-p-(n-2)(p-1)=p+n-2\ge n-1 .
+ \qedhere
+\]
+\end{proof}
+
+If $d<nm$, \eqref{eq:first} and \cref{lem:gap} prove the theorem.
+If $d=nm$ and $\delta\ge n-1$, \eqref{eq:first} again suffices,
+since $d-b=\delta$. For $n=2$ only $\delta=0$ remains, where
+\eqref{eq:first} gives $3m$ as required. Thus we may assume
+\begin{equation}\label{eq:small}
+ n\ge3,\qquad d=nm,\qquad 0\le\delta\le n-2.
+\end{equation}
+
+\subsection{An estimate with a quotient of the output}
+
+Assume \cref{thm:rect} for sizes $2,\ldots,n-1$.
+Exchanging the right input with the dual output introduces a quotient
+in the output. The next estimate accounts for this quotient.
+
+\begin{lemma}\label{lem:quotient}
+Let $V,P$ be linear subspaces of $M$ with $v=\dim V>0$,
+$h=\dim\operatorname{col}(V)\le n-2$ and $e=\dim P<n-h$. Then the map
+\[
+ S_n\times V\longrightarrow M/P,\qquad (A,X)\longmapsto AX\bmod P
+\]
+has bilinear rank at least $2v+n-2-e$.
+\end{lemma}
+\begin{proof}
+Put $H=\operatorname{col}(V)$ and $k=\dim\operatorname{row}(V)$.
+Choose a basis of $F^n$ whose first $h$
+vectors span $H$ and whose remaining vectors $y_j$ make
+$Z\mapsto(y_j^tZ)_{j>h}$ injective on $P$. Indeed, if the kernel on
+$P$ of the evaluations chosen so far is nonzero, take a nonzero $Z$
+in it. Choose the next $y$ outside both the span of the basis vectors
+already chosen and $\ker Z^t$. This drops the kernel dimension by at
+least one, so $n-h$ available positions suffice. Complete the basis
+arbitrarily once the kernel vanishes.
+
+With the basis vectors as columns of $Q$, change the inputs to
+$Q^tAQ$ and $Q^{-1}X$, and the outputs and $P$ by left multiplication
+by $Q^t$. The new $X$ has only a top $h$-row block $X'$, and
+$Q^tP$ meets the space of matrices supported in those top rows
+trivially. Before quotienting, the output has the form
+\[
+ \begin{pmatrix}A'X'\\ LX'\end{pmatrix},
+ \qquad A'\in S_h,\quad L\in F^{(n-h)\times h}.
+\]
+The two blocks $A'$ and $L$ of the left matrix can be prescribed
+independently. The space $V'$ of top blocks $X'$ has dimension $v$
+and row span of dimension $k$.
+
+The space of all top blocks embeds in the quotient by $Q^tP$. Modulo
+this embedded space the products span at least $(n-h)k-e$ dimensions.
+Indeed, each of the $n-h$ lower rows can separately span the row space
+of $V'$, and projection of $Q^tP$ to the lower block costs at most
+$e$ dimensions. In any formula choose $(n-h)k-e$ output vectors
+independent modulo the embedded top space. By extending a basis
+we can project back to the top space, acting there as the identity
+while killing all chosen vectors. Apply this projection to the formula
+and set $L$ and the unused lower right part of the symmetric input to
+zero. The remaining terms compute $A'X'$ exactly. Hence the rank in
+question is at least
+\begin{equation}\label{eq:eliminate}
+ (n-h)k-e+\R_F(S_h,V').
+\end{equation}
+
+If $h=1$, then $v=k$ and the top rank is $k$, since the map multiplies
+a $k$-dimensional vector by a scalar. Thus \eqref{eq:eliminate} gives
+$nk-e\ge2v+n-2-e$. If $h\ge2$ and $k\ge2$, induction gives at least
+$2v-k+h-2$ for the top rank. The excess in \eqref{eq:eliminate} over
+the desired bound is at least
+\[
+ (n-h-1)k-(n-h)\ge0
+\]
+because $n-h\ge2$.
+
+\smallskip
+For $h\ge2$ and $k=1$, write $V=\{yu^t:y\in H\}$ for a fixed
+nonzero row $u^t$, so $v=h$. The kernel of $S_n\to\Hom(V,M)$,
+$A\mapsto (X\mapsto AX)$, consists of
+symmetric bilinear forms vanishing on $H$ in one slot. These descend
+to $F^n/H$, giving kernel dimension $\binom{n-h+1}{2}$. The rank
+of this linear map is therefore $nh-\binom h2$. Passing to
+$\Hom(V,M/P)$ costs at most $\dim\Hom(V,P)=he$ dimensions. Each
+term of a formula contributes rank at most one to this linear map.
+Finally,
+\begin{align*}
+ nh-\binom h2-he-(2h+n-2-e)
+ &=(h-1)(n-2-h/2-e)\\
+ &\ge(h-1)(h/2-1)\ge0,
+\end{align*}
+where we used $e\le n-h-1$. This proves the lemma in the last case.
+\end{proof}
+
+\subsection{Completion of the induction}
+
+Under \eqref{eq:small} define
+\[
+ c=\begin{cases}
+ n-2 &\text{if }\delta=0,\\
+ n-1-\delta &\text{if }1\le\delta\le n-2 .
+ \end{cases}
+\]
+Then $1\le c\le n-2$ and $n-c>\delta$. The target bound is
+$b+nm-m+c$. To gain $c$ over \eqref{eq:first}, we will prescribe
+$c$ vanishing terms and control both spaces in \eqref{eq:both}.
+
+The vectors $x$ for which $B\mapsto x^tB$ fails to map $U$ onto
+$F^{1\times m}$ span a space $E$ of dimension at most $\delta$.
+Indeed, for each such $x$ some nonzero $y\in F^m$ satisfies
+$xy^t\in U^\perp$. Independent $x$ give independent outer products,
+as is seen by applying dual vectors on the left. There can therefore
+be at most $\dim U^\perp=\delta$ independent such $x$.
+
+Since $r\ge d=nm$, prescribe any $c$ indices in \cref{lem:common}
+and use this $E$. The resulting vectors have a common vanishing set
+$I$ with $\ell=|I|\ge c$. By \eqref{eq:both} the columns of $T_I$
+and $D_I$ all lie in a space of dimension $c$. Write $w=\dim T_I$,
+$z=\dim D_I$. By \eqref{eq:delete} it suffices to show
+\begin{equation}\label{eq:last}
+ \ell-w-z\ge c .
+\end{equation}
+If $w=z=0$, this is immediate. If $w\ge z$ and $w>0$, restrict the
+right input to $T_I$. Only the $\ell$ deleted terms can contribute.
+By \cref{lem:quotient} with $V=T_I$ and $P=0$, $\ell\ge2w+n-2$.
+This gives \eqref{eq:last} since $c\le n-2$.
+
+Finally suppose $z>w$. Pair \eqref{eq:formula} with $X\in D_I$.
+Symmetry of $A$ gives
+\[
+ \pair{AX}{B}=\sum_{i\in I}a_i(A)\pair{X}{C_i}b_i(B)
+ \qquad(B\in U).
+\]
+Thus $\ell$ terms compute $(A,X)\mapsto AX\bmod U^\perp$, identifying
+$M/U^\perp$ with $U^*$ by the entrywise pairing. Now
+$h=\dim\operatorname{col}(D_I)\le c\le n-2$ and
+$\delta<n-c\le n-h$. Apply \cref{lem:quotient} with $V=D_I$ and
+$P=U^\perp$ to get $\ell\ge2z+n-2-\delta$. Since $z-w\ge1$,
+\[
+ \ell-w-z\ge n-2-\delta+(z-w)\ge n-1-\delta\ge c .
+\]
+This proves \eqref{eq:last} and closes the induction for \cref{thm:rect}.
+\hfill$\square$
+
+\section*{Use of AI tools}
+Gemini (Google, via Antigravity CLI) and Codex (OpenAI) provided
+substantial assistance with developing and checking arguments, testing
+small cases, comparing earlier results and preparing the manuscript.
+The proofs require no computational certificates.
+
+\clearpage
+\begingroup
+\raggedright
+\renewcommand{\bibliofont}{\normalsize}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\endgroup
+\end{document}

@@ -1,0 +1,649 @@
+\ifdefined\XeTeXrevision\else\pdfoutput=1\fi
+\documentclass[11pt]{amsart}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{aliascnt}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\usepackage{xurl}
+\usepackage{orcidlink}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=1.5em
+
+\hypersetup{
+  pdftitle={Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three},
+  pdfauthor={Andrzej Marszałek},
+  pdfkeywords={tensor rank, border rank, structured matrix multiplication, border apolarity}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\Crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+
+
+\newcommand{\R}{\operatorname{R}}
+\newcommand{\bR}{\underline{\operatorname{R}}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ann}{\operatorname{Ann}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\sw}{\mathsf{sw}_3}
+\newcommand{\ssym}{\mathsf{ss}_3}
+\newcommand{\BL}{\overline{\Lambda}}
+\newcommand{\TT}{\mathbb T}
+\title[Rank of a Mixed Matrix Product of Order Three]{Tensor Rank and Border Rank of a Mixed\\ Matrix Product of Order Three}
+
+\author[A. Marsza\l{}ek]{Andrzej Marsza\l{}ek\texorpdfstring{\,\orcidlink{0009-0006-6148-2965}}{}}
+\address{Independent Researcher}
+\urladdr{https://github.com/hipotures/machina-mundi}
+
+\subjclass[2020]{15A69, 68Q17, 14N07}
+\keywords{tensor rank, border rank, bilinear complexity, structured matrix multiplication, border apolarity}
+\date{29 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25737939}{doi:10.5281/zenodo.25737939}}
+
+\begin{document}
+\begin{abstract}
+Let $X$ be a symmetric $3\times3$ matrix and let $Y$ have a free diagonal
+and satisfy $Y_{ji}=-Y_{ij}$ off the diagonal. We prove that the tensor of
+$(X,Y)\mapsto XY$ has geometric border rank $14$ over every field.
+Its ordinary rank is $14$ over every field with at least three elements
+and $15$ over the binary field. In characteristic two the two input
+spaces coincide, so the field results there follow from Reed's work.
+In all other characteristics we exclude border rank $13$ by comparing
+two bounds on the dimension of a space of polynomials of bidegree $(1,2)$.
+A symmetric matrix identity gives an upper bound of $109$. A
+computer-assisted calculation of minors of order at most three gives
+a lower bound of $110$.
+\end{abstract}
+\maketitle
+
+\section{The mixed product}\label{sec:intro}
+
+How many products of linear forms suffice to multiply a symmetric
+matrix by a matrix that is skew-symmetric off the diagonal?
+In order three the two inputs have six independent entries each.
+We seek all nine entries of the ordered product. More precisely, for
+a field $K$ put
+\[
+ A=S_3(K)=\{X\in M_3(K):X^t=X\},\qquad
+ B=W_3(K)=\{Y\in M_3(K):Y_{ji}=-Y_{ij}\text{ for }i<j\}.
+\]
+The three diagonal entries of $Y$ are independent even when $2$ is
+invertible. Write $C=M_3(K)$ and denote the tensor $\sw$ by
+\[
+ \mu\in A^*\otimes B^*\otimes C,\qquad \mu(X,Y)=XY.
+\]
+We also use $\mu$ for the linear map $A\otimes B\to C$.
+
+The ordinary rank $\R_K(\mu)$ is the least $r$ admitting a formula
+$\mu(X,Y)=\sum_{s=1}^r\alpha_s(X)\beta_s(Y)Z_s$ with
+$\alpha_s\in A^*$, $\beta_s\in B^*$ and $Z_s\in C$.
+The same definition applies over a commutative ring with identity,
+using the free modules in the displayed coordinates. The geometric
+border rank $\bR_{\overline K}(\mu)$ is the least $r$ for which the
+tensor after extension to $\overline K$ belongs to the Zariski closure
+of the tensors of rank at most $r$.
+
+\begin{theorem}\label{thm:main}
+For every field $K$, the mixed product satisfies
+\[
+ \bR_{\overline K}(\sw)=14,\qquad
+ \R_K(\sw)=
+ \begin{cases}
+ 15 &\text{if } K\cong\FF_2,\\
+ 14 &\text{if } |K|\ge3.
+ \end{cases}
+\]
+Moreover, $\R_{\ZZ}(\sw)=15$ and $\R_{\ZZ[1/2]}(\sw)=14$.
+\end{theorem}
+
+For two symmetric inputs, denoted by $\ssym$, Reed
+\cite[Theorems 1.1--1.3]{Ree26Exact} gives the same field
+classification. This settles the mixed problem in characteristic two,
+where $W_3=S_3$. In all other characteristics, changing the off-diagonal signs alters
+the available symmetries.
+For the mixed product the earlier bounds were $13\le\R_K(\sw)\le14$
+in these characteristics \cite{MM}. See also \cite{MM,Data} for the binary and integral ranks.
+The upper bounds use formulas from the structured matrix multiplication
+project of Khoruzhii, Gel{\ss} and Pokutta
+\cite{KGP26,flipcpd}.
+
+Our contribution is the geometric lower bound outside characteristic
+two. We use border apolarity in the sense of Buczy{\'n}ska and
+Buczy{\'n}ski \cite{BB21}, with symmetry as in the work of Conner,
+Harper and Landsberg \cite{CHL}. We derive the specific conditions
+directly. A hypothetical degeneration with thirteen terms gives three
+spaces of polynomials. Multiplication by linear forms then produces a
+space $B\cdot I_{110}$ subject to two incompatible inequalities,
+\[
+ \dim(B\cdot I_{110})\le109
+ \qquad\text{and}\qquad
+ \dim(B\cdot I_{110})\ge110.
+\]
+For the first bound we use a map to symmetric matrices. For the second
+we split a family of $42\times24$ matrices into small blocks by diagonal
+symmetry. The proof in \cref{sec:finite} checks polynomial minors on
+entire parameter spaces in characteristic zero and all odd characteristics.
+
+\section{Three limiting spaces}\label{sec:limit}
+
+Through \cref{sec:finite} we work over $F=\overline K$ with
+$\operatorname{char}F\ne2$ and use $A,B,C$ for the spaces over $F$.
+The first two factors of a simple tensor lie in $A^*$ and $B^*$.
+Thus the polynomial coordinates on these factors lie in $A$ and $B$.
+We keep the third degree, always zero, as the last index of each
+space of polynomials. For $I\subseteq A\otimes B$, write $B\cdot I$
+for the image of $I\otimes B$ in $A\otimes\Sym^2 B$ under multiplication
+in the symmetric algebra.
+
+The torus $\TT$ of invertible diagonal matrices acts on $A,B,C$ by
+\begin{equation}\label{eq:action}
+ X\longmapsto gXg^t,\qquad Y\longmapsto g^{-t}Yg^{-1},\qquad
+ Z\longmapsto gZg^{-1}.
+\end{equation}
+These actions preserve the two input spaces and make multiplication
+equivariant.
+
+\begin{lemma}\label{lem:limit}
+If $\bR_F(\mu)\le13$, there are $\TT$-stable subspaces
+\[
+ \begin{array}{c|c|c}
+ \text{space}&\text{ambient space}&\text{dimension}\\ \hline
+ I_{110}&A\otimes B&23\\
+ I_{020}&\Sym^2 B&8\\
+ I_{120}&A\otimes\Sym^2 B&113
+ \end{array}
+\]
+such that
+\begin{equation}\label{eq:incidence}
+ I_{110}\subseteq\ker\mu,\qquad
+ B\cdot I_{110}+A\otimes I_{020}\subseteq I_{120}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the affine space $(A^*\times B^*\times C)^{13}$ of tuples
+$(\alpha_s,\beta_s,Z_s)_{s=1}^{13}$ consider the sum
+$T=\sum_s \alpha_s\otimes\beta_s\otimes Z_s$.
+Evaluate polynomials in each of the three ambient spaces at the
+thirteen pairs $(\alpha_s,\beta_s)$. The ambient dimensions are
+$36,21,126$. In each degree the point evaluations span the dual
+because $F$ is infinite. We can therefore choose thirteen independent
+evaluations in that degree. The rank-$13$ condition is open and
+nonempty. By irreducibility, a dense open set satisfies all three conditions together with $T\ne0$.
+
+On this open set take the map sending a tuple to $[T]$ and the three
+evaluation kernels. Take the closure of its image in the product of
+$\PP(A^*\otimes B^*\otimes C)$ and the three Grassmannians specified
+by the table. The image under the first projection is closed by
+projectivity of the Grassmannians. It contains the thirteenth secant
+variety, since our open set is dense in the parameter space for sums.
+In particular the fibre over $[\mu]$ is nonempty. For an actual sum,
+each element of the first kernel annihilates each pair and hence
+contracts $T$ to zero. Multiplying a vanishing polynomial by a linear
+form preserves vanishing. Both conditions are closed incidences, so
+they give \eqref{eq:incidence} throughout the fibre.
+
+The fibre is $\TT$-stable by \eqref{eq:action}. In Pl\"ucker
+coordinates choose a one-parameter subgroup separating the distinct
+weights in each factor. Its integer exponents need only avoid
+finitely many proper hyperplanes. Apply it to a point of the fibre.
+Divide each projective vector by its lowest power of the parameter
+and set the parameter to zero. Each surviving vector has a single
+weight. The limit belongs to the closed fibre, and its three lines
+are fixed by $\TT$. Hence all three subspaces are $\TT$-stable.
+\end{proof}
+
+\section{An upper bound from symmetric matrices}\label{sec:upper}
+
+We now exploit the symmetry of the first factor. Write $Y\odot Z$ for
+the product in $\Sym^2 B$, and juxtaposition inside a matrix expression
+for ordinary multiplication. Define
+\begin{equation}\label{eq:pi}
+ \pi:A\otimes\Sym^2 B\longrightarrow S_3(F),\qquad
+ X\otimes(Y\odot Z)\longmapsto Y^tXZ+Z^tXY .
+\end{equation}
+The right side is symmetric both as a matrix and in $Y,Z$. If
+$\sum_i X_iY_i=0$, then $\sum_iY_i^tX_i=0$ by transposition.
+Consequently
+\begin{equation}\label{eq:kill}
+ B\cdot\ker\mu\subseteq\ker\pi.
+\end{equation}
+The action on the target of $\pi$ is $M\mapsto g^{-t}Mg^{-1}$.
+Writing $e_i$ for the character $g\mapsto g_{ii}$ and using additive
+notation for characters, its six coordinate lines have distinct weights
+$-e_i-e_j$ for $0\le i\le j\le2$. Thus $\pi(I_{120})$ is a coordinate
+subspace whenever $I_{120}$ is $\TT$-stable.
+
+Use the ordered labels
+\[
+ \mathcal D=(00,01,02,11,12,22)
+\]
+for upper entries of matrices. Let $A_{ij}$ and $B_{ij}$ be the
+corresponding basis matrices of $A$ and $B$. Each has upper entry
+$1$ at $ij$ and all other upper entries zero. For $i<j$ the entry
+at $ji$ is $1$ in $A_{ij}$ and $-1$ in $B_{ij}$.
+
+\begin{lemma}\label{lem:coord}
+The spaces in \cref{lem:limit} satisfy $\dim\pi(I_{120})\ge4$.
+\end{lemma}
+
+\begin{proof}
+If the image had dimension at most three, it would be contained in
+a coordinate three-plane. Let $R\subset\mathcal D$ be the three
+omitted coordinates. By \eqref{eq:incidence}, $I_{020}$ would lie
+in the kernel of the map
+\begin{equation}\label{eq:coordinate}
+ H_R:\Sym^2 B\longrightarrow F^{\mathcal D\times R},\qquad
+ q\longmapsto \bigl(\pi(A_a\otimes q)_r\bigr)_{a\in\mathcal D,\ r\in R}.
+\end{equation}
+We show that this kernel has dimension at most six.
+
+Group the columns $B_b\odot B_c$ by the multiset of four indices
+in $b,c$ and the rows $(a,r)$ by that in $a,r$. By \eqref{eq:pi},
+an entry is zero unless the two multisets agree. Within one group
+$r$ determines $a$. The four possible group types are shown below.
+The column labels $b\cdot c$ denote $B_b\odot B_c$. Each row vector
+is preceded by its output label $r$, and only rows with $r\in R$ are
+retained.
+\[
+\begin{array}{c@{\quad}l@{\qquad}l}
+\toprule
+\text{indices}&\text{columns}&\text{rows}\\
+\midrule
+0000&00\cdot00&00:(2)\\
+0001&00\cdot01&00:(-2),\quad 01:(1)\\
+0011&00\cdot11,\ 01\cdot01&00,11:(0,2),\quad 01:(1,-2)\\
+0012&00\cdot12,\ 01\cdot02&00:(0,2),\quad12:(0,1),\\
+    &&01:(-1,-1),\quad02:(1,-1)\\
+\bottomrule
+\end{array}
+\]
+For example, the row labelled $01$ in the last group uses $A_{02}$.
+For the first column, the $01$ entry comes from
+$B_{00}^t A_{02} B_{12}$ and equals $-1$. For the second it comes
+from $B_{02}^t A_{02} B_{01}$ and again equals $-1$.
+
+Permuting indices changes only the order and possibly signs of basis
+vectors. All nonzero minors in these blocks have absolute value $1$
+or $2$. To sum the ranks, use three groups of type $0000$, six of
+type $0001$, three of type $0011$ and three of type $0012$.
+Up to permutation we obtain
+\[
+\begin{array}{c@{\qquad}r@{\qquad}r}
+\toprule
+ R&\text{orbit size}&\rk H_R\\
+\midrule
+ \{00,01,02\}&3&15\\
+ \{00,01,11\}&3&15\\
+ \{00,01,12\}&6&16\\
+ \{00,01,22\}&6&15\\
+ \{00,11,22\}&1&15\\
+ \{01,02,12\}&1&15\\
+\bottomrule
+\end{array}
+\]
+In each case $\dim\ker H_R\le21-15=6$. This contradicts
+$\dim I_{020}=8$.
+\end{proof}
+
+Together \eqref{eq:incidence}, \eqref{eq:kill} and \cref{lem:coord}
+give the required upper bound
+\begin{equation}\label{eq:upper}
+ \dim(B\cdot I_{110})\le\dim(I_{120}\cap\ker\pi)
+   =113-\dim\pi(I_{120})\le109 .
+\end{equation}
+
+\section{A lower bound from an exterior product}\label{sec:dual}
+
+We next show that $I_{110}$ alone forces $\dim(B\cdot I_{110})\ge110$.
+The product map $\mu$ is surjective, since $E_{ii}Y$ realizes any
+prescribed row $i$ with all other rows zero. In dual coordinates put
+\[
+ P=\im\mu^*,\qquad \widehat E=\ann(I_{110}),\qquad
+ D=(A^*\otimes B^*)/P,\qquad E=\widehat E/P.
+\]
+The incidence $I_{110}\subseteq\ker\mu$ gives $P\subseteq\widehat E$,
+with respective dimensions $9$ and $13$. Hence $E$ is a $\TT$-stable
+four-dimensional subspace of the $27$-dimensional space $D$.
+Conversely $\widehat E$ is determined as the inverse image of $E$.
+
+Let $\Lambda:A^*\otimes B^*\otimes B^*\to A^*\otimes\bigwedge^2 B^*$
+send $x\otimes y\otimes z$ to $x\otimes(y\wedge z)$. Write
+\[
+ Q=\frac{A^*\otimes\bigwedge^2 B^*}{\Lambda(P\otimes B^*)},\qquad
+ \BL_E:E\otimes B^*\longrightarrow Q
+\]
+for the quotient and the map induced by $\Lambda$.
+Changing a lift of a vector of $E$ by an element of $P$ leaves the
+map unchanged. The two numerical facts we need are collected here.
+
+\begin{lemma}[Finite calculation]\label{lem:finite}
+In characteristic different from two,
+\[
+ \dim\Lambda(P\otimes B^*)=48,\qquad
+ \rk\BL_E\ge14
+ \quad\text{for every $\TT$-stable }E\in\Gr(4,D).
+\]
+\end{lemma}
+
+We give the computer-assisted proof in \cref{sec:finite}. The first
+equality gives $\dim Q=6\binom62-48=42$, while
+$\dim(E\otimes B^*)=24$.
+
+\begin{proposition}\label{prop:lower}
+Under the hypotheses of \cref{lem:limit},
+$\dim(B\cdot I_{110})\ge110$.
+\end{proposition}
+\begin{proof}
+Consider multiplication $m:I_{110}\otimes B\to A\otimes\Sym^2 B$.
+A functional on the target is a tensor in $A^*\otimes B^*\otimes B^*$
+symmetric in the last two factors. It lies in $\ker m^*$ precisely
+when its contraction with every last argument belongs to $\widehat E$.
+Thus
+\[
+ \ker m^*=\ker(\Lambda|_{\widehat E\otimes B^*}).
+\]
+The image under $\Lambda$ of $\widehat E\otimes B^*$ contains
+$\Lambda(P\otimes B^*)$, and the quotient of these images is
+$\im\BL_E$. Using \cref{lem:finite} gives
+\[
+ \dim\ker m^*=13\cdot6-(48+\rk\BL_E).
+\]
+Subtracting from the dimension of the target of $m$ yields
+\begin{equation}\label{eq:lower}
+ \dim(B\cdot I_{110})=126-\dim\ker m^*=96+\rk\BL_E\ge110 .
+ \qedhere
+\end{equation}
+\end{proof}
+
+The contradiction between \eqref{eq:upper} and \eqref{eq:lower}
+excludes border rank at most thirteen once \cref{lem:finite} is proved.
+
+\section{Proof of the finite calculation}\label{sec:finite}
+
+The program \mbox{\texttt{verify\_mixed\_standalone.py}} proves
+\cref{lem:finite} by the procedure below. It builds both quotients
+from the two input bases using integer arithmetic and reads no tables
+or certificates. All divisions in this section are by units
+of $\ZZ[1/2]$. Thus the verification applies simultaneously over every
+field under consideration.
+
+\subsection{Building the two quotients}\label{sec:quotients}
+
+Denote the dual bases by $A^a,B^b$ for $a,b\in\mathcal D$. In the
+coordinates $A^a\otimes B^b$ the nine rows spanning $P$ are
+\[
+  p_{ij}(a,b)=(A_aB_b)_{ij},\qquad 0\le i,j\le2 .
+\]
+For $x\in A^*\otimes B^*$ and $k\in\mathcal D$, the row of
+$\Lambda(x\otimes B^k)$ in the basis indexed by $(a,b,c)$, $b<c$, is
+\begin{equation}\label{eq:wedge}
+  x(a,b)\,\delta_{ck}-x(a,c)\,\delta_{bk}.
+\end{equation}
+Use the nine rows $p_{ij}$ as relations in dimension $36$ and the
+$54$ rows \eqref{eq:wedge} with $x=p_{ij}$ as relations in dimension
+$90$. The following elimination gives both the ranks and quotient
+coordinates.
+
+Order tuple indices lexicographically. Scan the columns from left to
+right. In a column $c$ select an unused row with entry $p=\pm2^j$,
+$j\ge0$, of smallest absolute value, breaking ties by current row order.
+If no such row exists, skip the column. Move the chosen row $u$ to the
+next pivot position. For each other row $x$ with $x_c\ne0$, replace
+$x$ by $p x-x_c u$, removing any common power of two from a nonzero
+result. Each step is invertible over $\ZZ[1/2]$. At the end the checker
+requires all unused rows to vanish and the pivot submatrix to be
+diagonal with units on its diagonal. The pivot counts are $9$ and
+$48$, respectively. This proves the first part of \cref{lem:finite}.
+
+The nonpivot coordinate vectors give quotient bases. Explicitly, let
+$u_c$ be the final row with pivot $p_c$ in column $c$, and put
+$d=\max_c|p_c|$. The projection, scaled by the common unit $d$, has
+entries
+\[
+  x\longmapsto
+  \left(d x_j-\sum_{c\ \mathrm{pivot}}x_c(d/p_c)(u_c)_j
+  \right)_{j\ \mathrm{nonpivot}} .
+\]
+We apply \eqref{eq:wedge} to each of the $27$ basis representatives
+of $D$ and each of the six $B^k$, then project to $Q$ by this formula.
+These $162$ columns determine $\BL_E$ for every $E$ by linearity.
+
+\subsection{Weights and coverage of the four-planes}
+
+Write $\nu(ij)=e_i+e_j$. The weights of our two ambient bases are
+\[
+  -\nu(a)+\nu(b)\quad\text{and}\quad
+  -\nu(a)+\nu(b)+\nu(c),
+\]
+respectively. The relations are homogeneous in these weights. The
+checker groups the nonpivot vectors by weight and checks the weight
+of each projected column. The table counts weight spaces by dimension.
+\[
+\begin{array}{c@{\qquad}ccc@{\qquad}r}
+\toprule
+ &\text{dim. }1&\text{dim. }2&\text{dim. }3&\text{total dimension}\\
+\midrule
+ D&12&6&1&27\\
+ Q&15&9&3&42\\
+\bottomrule
+\end{array}
+\]
+
+Write $D_w$ for the weight space of weight $w$. A torus-stable
+four-plane is a direct sum of spaces $E_w\subseteq D_w$.
+The number of possible assignments $k_w=\dim E_w$ is
+\[
+  [z^4]\,(1+z)^{12}(1+z+z^2)^6(1+z+z^2+z^3)=4986 .
+\]
+Each assignment specifies a product of Grassmannians, usually of
+positive dimension. Simultaneous permutations of the three matrix
+indices preserve the multiplication tensor and normalize $\TT$.
+They carry these products isomorphically to one another within an
+orbit and preserve the rank under study. Encode each assignment by its four sorted weights, repeating $w$ exactly $k_w$ times.
+Enumerating the multisets and keeping the least among the six sorted
+coordinate permutations gives $866$ representatives. As a check,
+each transposition fixes $66$ assignments and each three-cycle fixes
+$6$, giving $(4986+3\cdot66+2\cdot6)/6=866$.
+
+For $k_w=0$ or $k_w=\dim D_w$ there is no choice. A line in a
+space of dimension $n$ has a unique generator with its first nonzero
+coordinate normalized to $1$. For a line use the vector $v$ below.
+For a two-plane in a three-space use the covector $\ell$. In each
+case $j$ is the pivot position.
+\[
+ v=(0,\ldots,0,1,t_{j+1},\ldots,t_n),\qquad
+ \ell=(0,\ldots,0,1,-t_{j+1},\ldots,-t_n).
+\]
+The kernel of $\ell$ has basis
+$u_i$ for $i<j$ and $u_i+t_i u_j$ for $i>j$, where $u_i$ are the
+coordinate vectors.
+Each pivot choice therefore gives an affine cell. Taking products of
+these cells for the orbit representatives gives $3093$ cells in total.
+All parameters vary freely over $F$.
+
+Tensor each displayed basis vector of $E_w$ with each $B^k$. Its
+projected column lies in the block of weight $w+\nu(k)$, with entries
+affine in the cell parameters. Omit blocks with no rows or no columns.
+The checker verifies that each remaining block has at most three rows
+and four columns. The ranks of the blocks add.
+
+\subsection{Certifying the rank throughout a cell}\label{sec:minors}
+
+For every block $M$ compute the sets $\mathcal M_j(M)$ of its nonzero
+polynomial minors of order $j=1,2,3$, using the determinant expansion.
+Normalize each polynomial up to sign and a power of two by removing
+the largest common power of two and making its first coefficient
+positive. In particular a nonzero constant normalizes to $1$ exactly
+when it is a unit in $\ZZ[1/2]$. An odd prime dividing every coefficient
+is never cancelled.
+
+At a node let $G$ be a set of normalized affine polynomials required
+to be nonzero, initially $\{1\}$. Define
+\[
+ b(M)=\max\bigl(\{0\}\cup
+ \{j:\mathcal M_j(M)\cap G\ne\varnothing\}\bigr).
+\]
+Each point satisfying the requirements has block rank at least $b(M)$.
+If $\sum_M b(M)\ge14$, the rank bound holds throughout the node. Otherwise choose a
+normalized affine minor $f$ of some order $j>b(M)$ with a variable
+coefficient $a=\pm2^s$. There are two branches.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item On $f\ne0$, add $f$ to $G$. No matrix changes.
+\item On $f=0$, let $x_i$ be a variable with coefficient $a$ in $f$.
+For every affine matrix entry $g$ and every condition $g\in G$, put
+\[
+    g'=ag-bf,\qquad b=[x_i]g .
+\]
+This eliminates $x_i$. Every choice of the remaining parameters has
+a unique extension solving $f=0$, and on that extension $g'=ag$.
+The same nonzero scalar multiplies every matrix entry, so the ranks
+are unchanged. Normalize the transformed conditions and recompute
+all the minors. A condition becoming identically zero would make
+this branch empty.
+\end{enumerate}
+Both branches apply in every allowed characteristic. In particular
+the elimination needs a unit variable coefficient even when the
+constant coefficient is a unit.
+The computation fails if the bound is too small and no suitable
+minor is available.
+
+For reproducibility, each candidate $f$ receives the sum of $j-b(M)$
+over all pairs $(M,j)$ with $j>b(M)$ and $f\in\mathcal M_j(M)$.
+Choose the largest score, then the fewest terms, then the least
+polynomial in lexicographic order of its sorted list of
+(monomial, coefficient) pairs. A monomial is the sorted tuple of
+its variable indices, empty for the constant. Use the first variable
+of $f$ with unit coefficient. Variables are ordered by weight and
+then by coordinate within the cell.
+
+\begin{table}[htbp]
+\centering
+\caption{Verification by initial cell dimension. Each terminal case
+has a sum of certified block ranks of at least $14$.}\label{tab:cases}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Dimension&Cells&Splits&Terminal cases&Maximum depth\\
+\midrule
+0&866&0&866&0\\
+1&1148&7&1155&1\\
+2&740&74&814&2\\
+3&278&162&440&3\\
+4&57&142&199&5\\
+5&4&22&26&6\\
+\midrule
+Total&3093&407&3500&6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The calculation in \cref{tab:cases} visits $3093+2\cdot407=3907$
+nodes. It encounters no empty branch and no unresolved case.
+The cell cover and the exhaustive splits prove $\rk\BL_E\ge14$ for every $\TT$-stable four-plane.
+This completes the proof of \cref{lem:finite}.
+
+\section{Fields and rings}\label{sec:fields}
+
+\begin{proof}[Proof of \cref{thm:main}]
+In characteristic different from two, \cref{lem:limit,lem:coord,prop:lower}
+exclude $\bR_{\overline K}(\mu)\le13$ by \eqref{eq:upper}
+and \eqref{eq:lower}. A formula of length $14$ over $\ZZ[1/2]$
+from \cite{flipcpd} gives the reverse bound by base change. Indeed
+\[
+ 14\le\bR_{\overline K}(\mu)\le\R_{\overline K}(\mu)
+       \le\R_K(\mu)\le14.
+\]
+
+In characteristic two, $W_3=S_3$. Reed's geometric lower and upper
+bounds \cite[Theorem 1.2]{Ree26Exact} give border rank $14$.
+The parametric construction in \cite[Proposition 2.1]{Ree26Exact}
+gives ordinary rank at most $14$ over every such field with at least
+four elements. Over $\FF_2$ the ordinary rank is $15$ by
+\cite[Theorem 1.3]{Ree26Exact}, also established in \cite{MM,Data}.
+
+An integral formula of length $15$ from \cite{flipcpd} and reduction
+modulo two give $\R_{\ZZ}(\mu)=15$. For the dyadic ring, reduction
+modulo three and the length-$14$ formula give
+\[
+ 14=\R_{\FF_3}(\mu)\le\R_{\ZZ[1/2]}(\mu)\le14 .
+ \qedhere
+\]
+\end{proof}
+
+More generally, over a nonzero commutative ring with identity in
+which $2$ is a unit, the dyadic formula and passage to any residue
+field give rank $14$. Over a ring admitting a unital map to $\FF_2$,
+the integral formula and reduction along this map give rank $15$.
+
+\section*{Reproducing the calculations}
+
+Run the following commands in the directory containing the paper and
+the two scripts, with Python~3.10 or later and its standard library.
+\begin{verbatim}
+python3 -IB verify_mixed_standalone.py
+python3 -IB check_witnesses.py
+\end{verbatim}
+The first script also checks \eqref{eq:coordinate} for all twenty
+choices of omitted coordinates. Fourteen give rank $15$ and six give
+rank $16$. The second checks the two formulas from
+\cite{flipcpd} supplied in the \path{witnesses/} directory as
+\path{sw-333-rank14-rec-0-2-1-q.txt} and
+\path{sw-333-rank15-rec-0-0-0-z.txt}.
+Both use the upper entries in order $\mathcal D$ for the two inputs
+and the nine output entries in row order. For each formula the
+checker compares all $6\cdot6\cdot9=324$ coefficients by exact rational
+arithmetic and validates the denominators. These computations certify
+the finite rank calculation and the displayed upper bounds. The
+geometric reduction is a written proof.
+
+\section*{Use of AI tools}
+
+Gemini (Google, via Antigravity CLI) proposed the border-apolarity
+argument for the mixed product and carried out the initial computations.
+Codex (OpenAI) reconstructed the argument, developed the independent
+verification by minors and assisted in writing and revising the text.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

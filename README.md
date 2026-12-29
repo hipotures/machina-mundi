@@ -1,8 +1,7 @@
 ![MACHINA MUNDI — machine-checked results on open problems](assets/banner.svg)
 
-Results on open problems in mathematics. Each one is published with a paper,
-the code and data needed to reproduce it, and an independent check; how much of
-it is proved by the Lean kernel is stated by its category (below).
+Papers on open problems in mathematics, with proofs, source files and reproducible checks.
+The catalog links to each preprint or software release and identifies the evidence behind each result.
 
 **Author:** Andrzej Marszałek (Independent Researcher, ORCID
 [0009-0006-6148-2965](https://orcid.org/0009-0006-6148-2965)) ·
@@ -12,11 +11,14 @@ it is proved by the Lean kernel is stated by its category (below).
 
 ## Catalog
 
-Newest first. Dates refer to the GitHub release shown for each paper.
-Papers released on the same day are ordered by release time.
+Newest first. Dates refer to each standalone Zenodo preprint or the GitHub release listed for the paper.
+Use the preprint DOI to cite an individual paper.
 
 | Problem | Result | Date and release | Category | Artifacts |
 |---|---|---|:-:|---|
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three](results/structured-matrix-products-mixed-three/) | **29 Dec 2026**<br>[Preprint · DOI](https://doi.org/10.5281/zenodo.25737939) | Proof + Python | [PDF](results/structured-matrix-products-mixed-three/paper.pdf) · [TeX](results/structured-matrix-products-mixed-three/paper.tex) · [Python](results/structured-matrix-products-mixed-three/verify_mixed_standalone.py) · [Checks](results/structured-matrix-products-mixed-three/README.md#verification) |
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products](results/structured-matrix-products-uniform-bounds/) | **29 Dec 2026**<br>[Preprint · DOI](https://doi.org/10.5281/zenodo.25737935) | Proof | [PDF](results/structured-matrix-products-uniform-bounds/paper.pdf) · [TeX](results/structured-matrix-products-uniform-bounds/paper.tex) · [Python](results/structured-matrix-products-uniform-bounds/check_patterns.py) · [Checks](results/structured-matrix-products-uniform-bounds/README.md#verification) |
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings](results/symmetric-matrix-products-semilocal/) | **29 Dec 2026**<br>[Preprint · DOI](https://doi.org/10.5281/zenodo.25737947) | Proof | [PDF](results/symmetric-matrix-products-semilocal/paper.pdf) · [TeX](results/symmetric-matrix-products-semilocal/paper.tex) · [Python](results/symmetric-matrix-products-semilocal/check_hyperplanes.py) · [Checks](results/symmetric-matrix-products-semilocal/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor rank of structured matrix products with and without division by two](results/structured-matrix-products-char2-separations/) | **29 Dec 2026**<br>[v1.11.1](https://github.com/hipotures/machina-mundi/releases/tag/v1.11.1) · [Zenodo](https://doi.org/10.5281/zenodo.25737575) | B | [PDF](results/structured-matrix-products-char2-separations/paper.pdf) · [TeX](results/structured-matrix-products-char2-separations/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Rust](results/structured-matrix-products-char2-separations/src) · [Data](results/structured-matrix-products-char2-separations/data) · [LRAT dataset](https://doi.org/10.5281/zenodo.25730204) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/) | **7 Dec 2026**<br>v1.9.0 | B | [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) · [TeX](results/structured-matrix-products-lower-bounds/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Python](results/structured-matrix-products-lower-bounds/src/verify_proof_bundle.py) · [Data](results/structured-matrix-products-lower-bounds/data) · [Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Bilinear algorithms for structured matrix products of sizes 4 to 10, with Lean certificates](results/structured-matrix-products-n4-10/) | **2 Dec 2026**<br>v1.8.0 | A (Table 1) | [PDF](results/structured-matrix-products-n4-10/paper.pdf) · [TeX](results/structured-matrix-products-n4-10/paper.tex) · [Lean](lean/StructuredMM) · [Rust/CUDA](results/structured-matrix-products-n4-10/src) · [Python](results/structured-matrix-products-n4-10/verify.py) · [Data](results/structured-matrix-products-n4-10/data) |
@@ -32,7 +34,11 @@ Papers released on the same day are ordered by release time.
 [hipotures.github.io/machina-visualis](https://hipotures.github.io/machina-visualis/)
 ([source](https://github.com/hipotures/machina-visualis)): a gallery that draws every bilinear
 scheme in `results/*/data` and re-checks it exactly in the browser, the flip-graph search drawn
-as a tree, and the figures of every paper.
+as a tree, and figures from the collection.
+
+**Proof** indicates a written proof with optional computational checks.
+**Proof + Python** indicates a written argument that depends on a reproducible exact Python calculation.
+These three standalone preprints have no Lean formalization.
 
 **Categories.** **A**: every claim is proved by the Lean kernel; no external
 computation is trusted. **B**: computer-assisted; Lean proves the reductions
@@ -41,14 +47,64 @@ outside Lean and is reproducible from the published code. **C**: a computation
 over published lists of graphs; every positive answer is an explicit object
 checked by a separately written program, and no Lean is involved.
 
-Each result lives in its own folder under `results/`, and each problem has its
-own Lean library under `lean/`. New problems are added the same way.
+Each result has a folder under `results/`. Formalized results have corresponding libraries under `lean/`.
 
 ## Papers
 
 Newest first · [Back to the catalog](#catalog)
 
 <table>
+<tr>
+<td width="42%" valign="top"><a href="results/structured-matrix-products-mixed-three/paper.pdf"><img src="assets/structured-matrix-products-mixed-three/page1.png" alt="First page of Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three"></a></td>
+<td valign="top">
+
+### [Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three](results/structured-matrix-products-mixed-three/paper.pdf)
+
+**29 Dec 2026** · Structured matrix multiplication · Proof + Python · 8 pages ·
+[Zenodo preprint, DOI 10.5281/zenodo.25737939](https://doi.org/10.5281/zenodo.25737939)
+
+For a symmetric 3 × 3 matrix times a matrix with free diagonal and opposite off-diagonal entries, the geometric border rank is **14** over every field. The ordinary rank is **14** over fields with at least three elements and **15** over 𝔽₂.
+
+Outside characteristic two, a rank-13 degeneration would force the same polynomial space to have dimension at most 109 and at least 110. The second inequality uses an exact Python check of minors on 3,093 parameter cells. In characteristic two the two input spaces coincide, and [Reed’s symmetric result](https://doi.org/10.5281/zenodo.25469924) applies.
+
+[PDF](results/structured-matrix-products-mixed-three/paper.pdf) · [TeX](results/structured-matrix-products-mixed-three/paper.tex) · [References](results/structured-matrix-products-mixed-three/references.bib) · [Verification](results/structured-matrix-products-mixed-three/README.md#verification)
+
+</td>
+</tr>
+<tr>
+<td width="42%" valign="top"><a href="results/structured-matrix-products-uniform-bounds/paper.pdf"><img src="assets/structured-matrix-products-uniform-bounds/page1.png" alt="First page of Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products"></a></td>
+<td valign="top">
+
+### [Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products](results/structured-matrix-products-uniform-bounds/paper.pdf)
+
+**29 Dec 2026** · Structured matrix multiplication · Proof · 10 pages ·
+[Zenodo preprint, DOI 10.5281/zenodo.25737935](https://doi.org/10.5281/zenodo.25737935)
+
+Multiplying two symmetric matrices of order n ≥ 2 requires at least **n² + n(n+1)/2 − 2** bilinear multiplications over every field. The bound also holds when the right factor is skew-symmetric off the diagonal with free diagonal.
+
+For n = 4 this gives 24 multiplications. An unrestricted 4 × 4 right factor raises the lower bound to 30. The paper also treats arbitrary nonzero ratios between opposite entries and rectangular right spaces.
+
+[PDF](results/structured-matrix-products-uniform-bounds/paper.pdf) · [TeX](results/structured-matrix-products-uniform-bounds/paper.tex) · [References](results/structured-matrix-products-uniform-bounds/references.bib) · [Verification](results/structured-matrix-products-uniform-bounds/README.md#verification)
+
+</td>
+</tr>
+<tr>
+<td width="42%" valign="top"><a href="results/symmetric-matrix-products-semilocal/paper.pdf"><img src="assets/symmetric-matrix-products-semilocal/page1.png" alt="First page of Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings"></a></td>
+<td valign="top">
+
+### [Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings](results/symmetric-matrix-products-semilocal/paper.pdf)
+
+**29 Dec 2026** · Structured matrix multiplication · Proof · 7 pages ·
+[Zenodo preprint, DOI 10.5281/zenodo.25737947](https://doi.org/10.5281/zenodo.25737947)
+
+A symmetric 2 × 2 matrix multiplies a 2 × m matrix subject to one primitive linear equation. Over a nonzero commutative semilocal ring the exact cost is **3m − 1** products, except when the equation has a rank-two coefficient matrix over some two-element residue field. The cost then remains **3m**.
+
+In particular, making the first two columns a symmetric block saves one product over 𝔽₄ and none over 𝔽₂, even with arbitrarily many free columns. The geometric border rank over every field is **3m − 1**.
+
+[PDF](results/symmetric-matrix-products-semilocal/paper.pdf) · [TeX](results/symmetric-matrix-products-semilocal/paper.tex) · [References](results/symmetric-matrix-products-semilocal/references.bib) · [Verification](results/symmetric-matrix-products-semilocal/README.md#verification)
+
+</td>
+</tr>
 <tr>
 <td width="42%" valign="top"><a href="results/structured-matrix-products-char2-separations/paper.pdf"><img src="assets/structured-matrix-products-char2-separations/page1.png" alt="First page of the paper"></a></td>
 <td valign="top">
@@ -67,6 +123,7 @@ terms (Corollary 2.2).
 For `ss₃` and `sw₃`, Table 1 gives the paper's bounds of 15 over ℤ
 and 13–14 over ℤ[1/2]. For `ss₃`, [Reed's result over 𝔽₃](https://doi.org/10.5281/zenodo.25469924)
 and the dyadic formula give the exact rank **14** over ℤ[1/2].
+The later [mixed-product preprint](https://doi.org/10.5281/zenodo.25737939) establishes the same exact value for `sw₃`.
 For the upper triangle of a product of two symmetric matrices (`st₃`),
 inverting two lowers the rank from 11 to 10.
 
@@ -419,6 +476,14 @@ category-A witnesses are proved 2-connected.
 > (triangular, symmetric, skew-symmetric)? Khoruzhii, Gelß and Pokutta
 > (ISSAC 2026) catalogue schemes for n ≤ 5.
 
+**Standalone preprints, 29 December 2026**
+
+- [General lower bounds](https://doi.org/10.5281/zenodo.25737935) cover all dimensions n ≥ 2 and every field, including characteristic two.
+- [The mixed product of order three](https://doi.org/10.5281/zenodo.25737939) closes the earlier 13–14 interval for `sw₃` at 14 over ℤ[1/2] and all fields of characteristic different from two.
+- [One linear constraint](https://doi.org/10.5281/zenodo.25737947) gives the exact cost of symmetric left multiplication at width m over semilocal rings.
+
+**Earlier results by release**
+
 | Bound | Previous | Lean theorem | Notes |
 |---|---|---|---|
 | R(st6)&nbsp;≤&nbsp;**56** over ℤ[1/2] | 63 (announced, no scheme) | `st6_rank_le_56` | 56 = C(8,3); catalog: C(n+2,3) for n ≤ 5 |
@@ -512,7 +577,7 @@ Koszul–Young flattenings give only border rank ≥ 14 (not formalized).
 
 Every push runs [`verify.yml`](.github/workflows/verify.yml):
 
-1. **Kernel build.** `lake build` checks every proof (Lean 4.36.0, no Mathlib,
+1. **Kernel build.** `lake build` checks every Lean proof (Lean 4.36.0, no Mathlib,
    about a minute for `ErdosGyarfas`, about five more for `StructuredMM`,
    about one more for `OctonionMM`).
 2. **Axiom audit.** [`scripts/check_axioms.py`](scripts/check_axioms.py) runs
@@ -545,6 +610,9 @@ Every push runs [`verify.yml`](.github/workflows/verify.yml):
    `results/structured-matrix-products-char2-separations/src/`) and validates
    all 13 strict-closure JSON manifests, acyclic `m0 → m1` predecessor chains,
    and 11 witness SHA-256 digests offline via `check_manifests.py`.
+5. **Standalone preprints.** The `preprints` job checks the file digests and runs
+   the seven Python scripts, including the exact minor calculation for `sw₃`.
+   The verification sections in the individual folders describe the scope of each check.
 
 To reproduce locally:
 
@@ -566,5 +634,5 @@ their presentation.
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). Tagged releases are archived on Zenodo with
-a DOI.
+For an individual preprint, use its DOI in the [catalog](#catalog).
+For the software collection, see [`CITATION.cff`](CITATION.cff) and the [Machina Mundi archive](https://doi.org/10.5281/zenodo.24588312).

@@ -56,6 +56,21 @@
       "relation": "isSupplementedBy",
       "resource_type": "dataset",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25737939",
+      "relation": "hasPart",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25737935",
+      "relation": "hasPart",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25737947",
+      "relation": "hasPart",
+      "scheme": "doi"
     }
   ]
 }

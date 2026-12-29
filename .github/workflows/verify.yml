@@ -6,6 +6,31 @@ on:
   workflow_dispatch:
 
 jobs:
+  preprints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products
+        working-directory: results/structured-matrix-products-uniform-bounds
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          python3 -IB check_patterns.py
+          python3 -IB check_rectangular.py
+      - name: Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings
+        working-directory: results/symmetric-matrix-products-semilocal
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          python3 -IB check_hyperplanes.py
+          python3 -IB check_semilocal.py
+          python3 -IB check_identities.py
+      - name: Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three
+        working-directory: results/structured-matrix-products-mixed-three
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          python3 -IB verify_mixed_standalone.py
+          python3 -IB check_witnesses.py
+
   lean:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
