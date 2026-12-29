@@ -2,6 +2,10 @@
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [BibTeX](references.bib) · [Reproduction instructions](#reproduce)
 
+The revised preprint is included in [Machina Mundi v1.11.1 on Zenodo](https://doi.org/10.5281/zenodo.25737575)
+(29 December 2026). The [LRAT certificates](https://doi.org/10.5281/zenodo.25730204)
+are archived separately.
+
 How many multiplications does division by two save? For three cross products
 with a common vector ($\mathsf{kg}_3$), the answer is **exactly one**.
 The rank is 15 over the integers and 14 over $\mathbb{Z}[1/2]$.
