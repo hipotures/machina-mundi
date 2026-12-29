@@ -1,0 +1,18 @@
+OK manuscript references, 53 labels and 6 cited works
+OK small orders 2 through 10, all 36 intervals or exact entries
+OK table, parameters, 14 sampling brackets, 4 limiting brackets and exact radicals
+OK Appendix B, all splits and lengths for 24840 parameter triples
+OK compression identities, half-integral parameters 251225 and both majorants
+OK binary input subspaces 2841 and output subspaces 44014
+OK Krylov slice bounds for 86453 matrices with 129220 successful fixed-seed chain tests
+OK exact sample distributions for order two over F2 (single and pair), F3, F5
+OK F4 order-two character sums for 63 forms and moments for 3969 pairs
+OK trilinear constant terms for orders 2 through 12, 6083 monomials
+OK binary sampling vs conditional transfer, 32..1296, change at 858
+OK binary parameter checks at n = 5, 6, 7 and exact polynomial coefficients
+OK F_8 trace pairing and seven triples, giving t >= 23 in Appendix A
+OK all 262144 points of F_8^6, 234360 spanning, nine types, gap 139/1395
+OK Appendix A rank counts, ball bound and Walsh transforms for h = 3, 4
+OK all 32767 nonzero binary quadratics and 155 lines at n = 5, W >= 610 and W <= 591
+Verified 14 formulas (740255 coefficients), 5 circuit costs and 1248 graph identities with costs.
+PASS. Finite tests only. See the paper for the general proofs.

@@ -11,6 +11,12 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Lower Bounds for Multiplying Two Symmetric Matrices over Finite Fields
+        working-directory: results/symmetric-products-finite-fields
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          python3 -IB verify.py | diff -u results.txt -
+          python3 -IB make_standalone.py | cmp - SSn-checks-v1.py
       - name: Additivity of Tensor Rank over the Binary Field through Rank Nine
         working-directory: results/binary-tensor-rank-additivity
         run: |

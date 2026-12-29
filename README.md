@@ -16,6 +16,7 @@ Use the preprint DOI to cite an individual paper.
 
 | Problem | Result | Date and release | Category | Artifacts |
 |---|---|---|:-:|---|
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Lower Bounds for Multiplying Two Symmetric Matrices over Finite Fields](results/symmetric-products-finite-fields/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25769996) | Proof + Python | [PDF](results/symmetric-products-finite-fields/paper.pdf) · [TeX](results/symmetric-products-finite-fields/paper.tex) · [Calculator](results/symmetric-products-finite-fields/bounds.py) · [Checks](results/symmetric-products-finite-fields/README.md#verification) |
 | [Tensor rank and direct sums](#tensor-rank-and-direct-sums) | [Additivity of Tensor Rank over the Binary Field through Rank Nine](results/binary-tensor-rank-additivity/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25759585) | Proof + Python + C++ | [PDF](results/binary-tensor-rank-additivity/paper.pdf) · [TeX](results/binary-tensor-rank-additivity/paper.tex) · [Verifier](results/binary-tensor-rank-additivity/verify.py) · [Checks](results/binary-tensor-rank-additivity/README.md#verification) |
 | [Tensor rank over local rings](#tensor-rank-over-local-rings) | [An Unbounded Tensor Rank Separation Between Mixed and Equal Characteristic](results/tensor-rank-mixed-equal-characteristic/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25753711) | Proof | [PDF](results/tensor-rank-mixed-equal-characteristic/paper.pdf) · [TeX](results/tensor-rank-mixed-equal-characteristic/paper.tex) · [Python](results/tensor-rank-mixed-equal-characteristic/run.py) · [Checks](results/tensor-rank-mixed-equal-characteristic/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings](results/symmetric-matrix-products-semilocal/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25739725) | Proof | [PDF](results/symmetric-matrix-products-semilocal/paper.pdf) · [TeX](results/symmetric-matrix-products-semilocal/paper.tex) · [Python](results/symmetric-matrix-products-semilocal/check_hyperplanes.py) · [Checks](results/symmetric-matrix-products-semilocal/README.md#verification) |
@@ -41,7 +42,7 @@ as a tree, and figures from the collection.
 **Proof** indicates a written proof with optional computational checks.
 **Proof + Python** indicates a written argument that depends on a reproducible exact Python calculation.
 **Proof + Python + C++** marks a proof using exact computations in both languages.
-These five standalone preprints have no Lean formalization.
+These six standalone preprints have no Lean formalization.
 
 **Categories.** **A**: every claim is proved by the Lean kernel; no external
 computation is trusted. **B**: computer-assisted; Lean proves the reductions
@@ -57,6 +58,23 @@ Each result has a folder under `results/`. Formalized results have corresponding
 Newest first · [Back to the catalog](#catalog)
 
 <table>
+<tr>
+<td width="42%" valign="top"><a href="results/symmetric-products-finite-fields/paper.pdf"><img src="assets/symmetric-products-finite-fields/page1.png" alt="First page of Lower Bounds for Multiplying Two Symmetric Matrices over Finite Fields"></a></td>
+<td valign="top">
+
+### [Lower Bounds for Multiplying Two Symmetric Matrices over Finite Fields](results/symmetric-products-finite-fields/paper.pdf)
+
+**29 Dec 2026** · Structured matrix multiplication · Proof + Python · 17 pages ·
+[Zenodo preprint v1, DOI 10.5281/zenodo.25769996](https://doi.org/10.5281/zenodo.25769996)
+
+How many products of linear forms are needed to compute every entry of AB when A and B are independently variable symmetric matrices? Over 𝔽₂ and ℤ the lower bound is **2n² − O(n<sup>5/3</sup>)**. For every n ≥ 5 the paper also proves the explicit bound **n² + n(n+1)/2**.
+
+At order 100, a sampling argument gives at least **17,048** products over 𝔽₂ and **17,311** over 𝔽₃. The main lower bounds have written proofs. The Python checks reproduce the numerical comparisons and verify fourteen formulas for upper bounds.
+
+[PDF](results/symmetric-products-finite-fields/paper.pdf) · [TeX](results/symmetric-products-finite-fields/paper.tex) · [Verification](results/symmetric-products-finite-fields/README.md#verification) · [Calculator](results/symmetric-products-finite-fields/bounds.py) · [Standalone check](results/symmetric-products-finite-fields/SSn-checks-v1.py)
+
+</td>
+</tr>
 <tr>
 <td width="42%" valign="top"><a href="results/binary-tensor-rank-additivity/paper.pdf"><img src="assets/binary-tensor-rank-additivity/page1.png" alt="First page of Additivity of Tensor Rank over the Binary Field through Rank Nine"></a></td>
 <td valign="top">
@@ -539,6 +557,7 @@ category-A witnesses are proved 2-connected.
 
 **Standalone preprints, 29 December 2026**
 
+- [Two symmetric inputs over finite fields](https://doi.org/10.5281/zenodo.25769996) gives a binary lower bound of 2n² − O(n<sup>5/3</sup>) for the full product. The [calculator](results/symmetric-products-finite-fields/bounds.py) gives bounds at individual sizes.
 - [One linear constraint](https://doi.org/10.5281/zenodo.25739725) gives the exact cost of symmetric left multiplication at width m over semilocal and local-global rings, ℤ and K[x].
 - [General lower bounds](https://doi.org/10.5281/zenodo.25739178) cover all dimensions n ≥ 2 and every field, including characteristic two.
 - [The mixed product of order three](https://doi.org/10.5281/zenodo.25738820) closes the earlier 13–14 interval for `sw₃` at 14 over ℤ[1/2] and all fields of characteristic different from two.
@@ -672,7 +691,8 @@ Every push runs [`verify.yml`](.github/workflows/verify.yml):
    all 13 strict-closure JSON manifests, acyclic `m0 → m1` predecessor chains,
    and 11 witness SHA-256 digests offline via `check_manifests.py`.
 5. **Standalone preprints.** The `preprints` job checks the file digests and runs
-   the checks for all five papers. These include the five local-ring checks, the exact
+   the checks for all six papers. These include the finite-field bounds and fourteen
+   symmetric product formulas, the five local-ring checks, the exact
    minor calculation for `sw₃` and the Python and C++ verifiers for binary tensor additivity.
    The verification sections in the individual folders describe the scope of each check.
 
