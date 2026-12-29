@@ -16,8 +16,8 @@ Use the preprint DOI to cite an individual paper.
 
 | Problem | Result | Date and release | Category | Artifacts |
 |---|---|---|:-:|---|
+| [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products](results/structured-matrix-products-uniform-bounds/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25739178) | Proof | [PDF](results/structured-matrix-products-uniform-bounds/paper.pdf) · [TeX](results/structured-matrix-products-uniform-bounds/paper.tex) · [Python](results/structured-matrix-products-uniform-bounds/check_patterns.py) · [Checks](results/structured-matrix-products-uniform-bounds/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three](results/structured-matrix-products-mixed-three/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25738820) | Proof + Python | [PDF](results/structured-matrix-products-mixed-three/paper.pdf) · [TeX](results/structured-matrix-products-mixed-three/paper.tex) · [Python](results/structured-matrix-products-mixed-three/verify_mixed_standalone.py) · [Checks](results/structured-matrix-products-mixed-three/README.md#verification) |
-| [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products](results/structured-matrix-products-uniform-bounds/) | **29 Dec 2026**<br>[Preprint · DOI](https://doi.org/10.5281/zenodo.25737935) | Proof | [PDF](results/structured-matrix-products-uniform-bounds/paper.pdf) · [TeX](results/structured-matrix-products-uniform-bounds/paper.tex) · [Python](results/structured-matrix-products-uniform-bounds/check_patterns.py) · [Checks](results/structured-matrix-products-uniform-bounds/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings](results/symmetric-matrix-products-semilocal/) | **29 Dec 2026**<br>[Preprint · DOI](https://doi.org/10.5281/zenodo.25737947) | Proof | [PDF](results/symmetric-matrix-products-semilocal/paper.pdf) · [TeX](results/symmetric-matrix-products-semilocal/paper.tex) · [Python](results/symmetric-matrix-products-semilocal/check_hyperplanes.py) · [Checks](results/symmetric-matrix-products-semilocal/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor rank of structured matrix products with and without division by two](results/structured-matrix-products-char2-separations/) | **29 Dec 2026**<br>[v1.11.1](https://github.com/hipotures/machina-mundi/releases/tag/v1.11.1) · [Zenodo](https://doi.org/10.5281/zenodo.25737575) | B | [PDF](results/structured-matrix-products-char2-separations/paper.pdf) · [TeX](results/structured-matrix-products-char2-separations/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Rust](results/structured-matrix-products-char2-separations/src) · [Data](results/structured-matrix-products-char2-separations/data) · [LRAT dataset](https://doi.org/10.5281/zenodo.25730204) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Machine-checked tensor rank lower bounds for small structured matrix products](results/structured-matrix-products-lower-bounds/) | **7 Dec 2026**<br>v1.9.0 | B | [PDF](results/structured-matrix-products-lower-bounds/paper.pdf) · [TeX](results/structured-matrix-products-lower-bounds/paper.tex) · [Lean](lean/StructuredMM/LowerBounds) · [Python](results/structured-matrix-products-lower-bounds/src/verify_proof_bundle.py) · [Data](results/structured-matrix-products-lower-bounds/data) · [Zenodo LRAT](https://doi.org/10.5281/zenodo.24905754) |
@@ -55,6 +55,25 @@ Newest first · [Back to the catalog](#catalog)
 
 <table>
 <tr>
+<td width="42%" valign="top"><a href="results/structured-matrix-products-uniform-bounds/paper.pdf"><img src="assets/structured-matrix-products-uniform-bounds/page1.png" alt="First page of Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products"></a></td>
+<td valign="top">
+
+### [Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products](results/structured-matrix-products-uniform-bounds/paper.pdf)
+
+**29 Dec 2026** · Structured matrix multiplication · Proof · 11 pages ·
+[Zenodo preprint v2, DOI 10.5281/zenodo.25739178](https://doi.org/10.5281/zenodo.25739178)
+
+Multiplying two symmetric matrices of order n ≥ 2 requires at least **n² + n(n+1)/2 − 2** bilinear multiplications over every field. The bound also holds when the right factor is skew-symmetric off the diagonal with free diagonal.
+
+For n = 4 this gives 24 multiplications. An unrestricted 4 × 4 right factor raises the lower bound to 30. The paper also treats arbitrary nonzero ratios between opposite entries.
+
+Version 2 strengthens the bound for rectangular inputs when the products span fewer dimensions than the row space permits. For example, take a symmetric 3 × 3 matrix and a right factor with columns λe₁, λe₂ and an arbitrary vector in K³. This product requires exactly **11 bilinear multiplications** over every field.
+
+[PDF](results/structured-matrix-products-uniform-bounds/paper.pdf) · [TeX](results/structured-matrix-products-uniform-bounds/paper.tex) · [References](results/structured-matrix-products-uniform-bounds/references.bib) · [Verification](results/structured-matrix-products-uniform-bounds/README.md#verification)
+
+</td>
+</tr>
+<tr>
 <td width="42%" valign="top"><a href="results/structured-matrix-products-mixed-three/paper.pdf"><img src="assets/structured-matrix-products-mixed-three/page1.png" alt="First page of Tensor Rank and Border Rank of a Mixed Matrix Product of Order Three"></a></td>
 <td valign="top">
 
@@ -68,23 +87,6 @@ For a symmetric 3 × 3 matrix times a matrix with free diagonal and opposite off
 Outside characteristic two, a rank-13 degeneration would force the same polynomial space to have dimension at most 109 and at least 110. The second inequality uses an exact Python check of minors on 3,093 parameter cells. Version 2 shows that 110 is the exact minimum when only the 23-dimensional subspace of the multiplication kernel is constrained. In characteristic two the two input spaces coincide, and [Reed’s symmetric result](https://doi.org/10.5281/zenodo.25469924) applies.
 
 [PDF](results/structured-matrix-products-mixed-three/paper.pdf) · [TeX](results/structured-matrix-products-mixed-three/paper.tex) · [References](results/structured-matrix-products-mixed-three/references.bib) · [Verification](results/structured-matrix-products-mixed-three/README.md#verification)
-
-</td>
-</tr>
-<tr>
-<td width="42%" valign="top"><a href="results/structured-matrix-products-uniform-bounds/paper.pdf"><img src="assets/structured-matrix-products-uniform-bounds/page1.png" alt="First page of Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products"></a></td>
-<td valign="top">
-
-### [Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products](results/structured-matrix-products-uniform-bounds/paper.pdf)
-
-**29 Dec 2026** · Structured matrix multiplication · Proof · 10 pages ·
-[Zenodo preprint, DOI 10.5281/zenodo.25737935](https://doi.org/10.5281/zenodo.25737935)
-
-Multiplying two symmetric matrices of order n ≥ 2 requires at least **n² + n(n+1)/2 − 2** bilinear multiplications over every field. The bound also holds when the right factor is skew-symmetric off the diagonal with free diagonal.
-
-For n = 4 this gives 24 multiplications. An unrestricted 4 × 4 right factor raises the lower bound to 30. The paper also treats arbitrary nonzero ratios between opposite entries and rectangular right spaces.
-
-[PDF](results/structured-matrix-products-uniform-bounds/paper.pdf) · [TeX](results/structured-matrix-products-uniform-bounds/paper.tex) · [References](results/structured-matrix-products-uniform-bounds/references.bib) · [Verification](results/structured-matrix-products-uniform-bounds/README.md#verification)
 
 </td>
 </tr>
@@ -478,7 +480,7 @@ category-A witnesses are proved 2-connected.
 
 **Standalone preprints, 29 December 2026**
 
-- [General lower bounds](https://doi.org/10.5281/zenodo.25737935) cover all dimensions n ≥ 2 and every field, including characteristic two.
+- [General lower bounds](https://doi.org/10.5281/zenodo.25739178) cover all dimensions n ≥ 2 and every field, including characteristic two.
 - [The mixed product of order three](https://doi.org/10.5281/zenodo.25738820) closes the earlier 13–14 interval for `sw₃` at 14 over ℤ[1/2] and all fields of characteristic different from two.
 - [One linear constraint](https://doi.org/10.5281/zenodo.25737947) gives the exact cost of symmetric left multiplication at width m over semilocal rings.
 

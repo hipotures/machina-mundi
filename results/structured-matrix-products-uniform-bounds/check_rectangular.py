@@ -56,7 +56,7 @@ def check_subspaces():
             d = rank(z for x in U for z in sym_images(x,n,m))
             if d < n*m:
                 gap += 1
-                assert d-b >= n-1
+                assert d-b >= 2*n-2
             rhs = 2*b-m+n-2+int(b<n*m)
             if d < n*m or n*m-b >= n-1 or n == 2:
                 assert b+d-m >= rhs
@@ -87,6 +87,94 @@ def check_one_column():
         print(f"F2 one column n={n}, h={h}: {cnt} projected left flattenings")
 
 
+def orthogonal_basis(equations, size):
+    """Basis of the binary kernel in packed coordinates."""
+    kernel = [1 << i for i in range(size)]
+    for eq in equations:
+        pivot = next((v for v in kernel if (v & eq).bit_count() % 2), None)
+        if pivot is None:
+            continue
+        kernel = [v ^ pivot if (v & eq).bit_count() % 2 else v
+                  for v in kernel if v != pivot]
+    return kernel
+
+
+def check_proper_outputs():
+    # If X annihilates all products, U lies in (S_n X)^perp.
+    # Enumerate spaces in this smaller ambient space, then deduplicate.
+    for n, q, count in [(2, 2, 6), (3, 2, 42), (2, 3, 294), (3, 3, 14154)]:
+        size = n*q
+        spaces = {}
+        for x in range(1, 1 << size):
+            s = rank(rows(x, n, q))
+            if s < 2:
+                continue  # Full row span rules out rank-one annihilators.
+            equations = sym_images(x, n, q)
+            ker = orthogonal_basis(equations, size)
+            assert len(ker) == size - n*s + s*(s-1)//2 == rank(ker)
+            assert all((u & a).bit_count() % 2 == 0 for u in ker for a in equations)
+            lift = [0]
+            for u in ker:
+                lift += [z ^ u for z in lift]
+            for basis in subspaces(len(ker)):
+                U = [lift[z] for z in basis]
+                if rank(t for y in U for t in rows(y, n, q)) < q:
+                    continue
+                span = [0]
+                for y in U:
+                    span += [z ^ y for z in span]
+                key = tuple(sorted(span))
+                b = len(U)
+                d = rank(t for y in U for t in sym_images(y, n, q))
+                assert d < size and d - b >= 2*n - 2
+                if q == 2:
+                    assert b == 1 and d == 2*n - 1
+                else:
+                    bound = 2*b - q + 3*n - 3
+                    # Upper bound by computing each right basis vector separately.
+                    assert bound <= sum(rank(sym_images(y, n, q)) for y in U)
+                if s == 2:
+                    # First two columns after normalizing X amount to B applied
+                    # to a basis of row(X). The image must be one-dimensional.
+                    a, c = next((a, c) for a, c in combinations(rows(x, n, q), 2)
+                                if a and c and a != c)
+                    def block(y):
+                        return sum(((z & t).bit_count() % 2) << (2*i+j)
+                                   for i,z in enumerate(rows(y, n, q))
+                                   for j,t in enumerate((a, c)))
+                    assert rank(block(y) for y in U) == 1
+                    assert rank(block(y) for u in U for y in sym_images(u, n, q)) == 2*n-1
+                spaces[key] = (b, d, min(s, spaces.get(key, (0, 0, s))[2]))
+        assert len(spaces) == count
+        for b, d, minimum in spaces.values():
+            if minimum >= 3:
+                # A rank drop over an extension is possible in general. Here
+                # every such annihilator space is a line of nonsingular matrices.
+                assert size - d == 1 and d - b >= 3*n - 4
+        print(f"F2 {n}x{q}: {len(spaces)} distinct full-row spaces with proper output")
+
+
+def check_eleven_products():
+    # Compare bilinear coefficients over Z, using the 6 x 4 basis pairs.
+    pairs = list(combinations(range(3), 2))
+    for a, b in [(0, 0), (1, 1), (2, 2), *pairs]:
+        A = [[int((i, j) in [(a, b), (b, a)]) for j in range(3)] for i in range(3)]
+        for t in range(4):
+            scalar = int(t == 0)
+            u = [int(i + 1 == t) for i in range(3)]
+            B = [[scalar*int(i == 0), scalar*int(i == 1), u[i]] for i in range(3)]
+            five = {(i, j): scalar*A[i][j] for j in range(2) for i in range(j, 3)}
+            three = {(i, j): A[i][j]*(u[i]+u[j]) for i, j in pairs}
+            diag = [(A[i][i] - sum(A[i][j] for j in range(3) if j != i))*u[i]
+                    for i in range(3)]
+            assert len(five) + len(three) + len(diag) == 11
+            for i in range(3):
+                result = [five[max(i, j), min(i, j)] for j in range(2)]
+                result.append(diag[i]+sum(v for ij,v in three.items() if i in ij))
+                assert result == [sum(A[i][k]*B[k][j] for k in range(3)) for j in range(3)]
+    print("Eleven products: all 6 x 4 x 9 coefficients agree over Z")
+
+
 def check_counts():
     for n in range(3,401):
         for h in range(1,n-1):
@@ -112,5 +200,7 @@ if __name__ == "__main__":
     check_counts()
     check_subspaces()
     check_one_column()
+    check_proper_outputs()
+    check_eleven_products()
     print("PASS. Finite checks only. These do not prove the rank theorem or establish priority.")
 

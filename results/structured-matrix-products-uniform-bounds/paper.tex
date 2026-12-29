@@ -48,7 +48,7 @@
 \urladdr{https://github.com/hipotures/machina-mundi}
 \subjclass[2020]{68Q17, 15A69, 68W30}
 \keywords{tensor rank, bilinear complexity, structured matrix multiplication}
-\date{29 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25737935}{doi:10.5281/zenodo.25737935}}
+\date{Version 2 \enspace\textperiodcentered\enspace 29 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25739178}{doi:10.5281/zenodo.25739178}}
 \begin{document}
 \begin{abstract}
 Multiplying two independent symmetric matrices of order $n\ge2$ requires
@@ -57,14 +57,15 @@ The same bound holds when the second matrix is skew-symmetric off the
 diagonal with free diagonal. For arbitrary fixed nonzero coefficients
 relating each pair of opposite entries in each input, the bound is
 $n^2+\binom{n+1}{2}-n$.
-For a symmetric left input and an arbitrary nonzero space of rectangular
-right inputs, let $b$ be its dimension and $q$ the dimension spanned by
-all its rows. We prove a lower bound of $2b-q+n-2$, with one further
-multiplication when $b<nq$. In particular, a general $n\times m$ right
-input requires at least $(2n-1)m+n-2$ multiplications.
-Our proof selects rank-one left inputs at which the same terms vanish
-in a bilinear formula. We bound the resulting losses in the spans of
-both the right forms and the output vectors.
+For a symmetric left input and a nonzero space of rectangular right
+inputs, let $b$ be its dimension and $q$ the dimension spanned by its
+rows. We prove the lower bound $2b-q+n-2$, with one further
+multiplication when $b<nq$. For an unrestricted $n\times m$ right
+input this gives $(2n-1)m+n-2$. If the products span fewer than $nq$
+dimensions, we obtain $2b-q+3n-3$ for $q\ge3$ and the exact rank
+$2n-1$ for $q=2$. We select rank-one left inputs at which the same
+terms vanish and control the losses in the spans of the right forms
+and the output vectors.
 \end{abstract}
 \maketitle
 
@@ -150,6 +151,19 @@ Both spaces have $q=m$, since $q\le m-1$ would force
 $b\le n(m-1)<nm-1$. Apply \cref{thm:rect} with $b=nm$ and $b=nm-1$.
 \end{proof}
 
+Each row of a product $AB$ belongs to $\operatorname{row}(U)$, so
+the products span at most $nq$ dimensions. A strict inequality yields
+a stronger bound.
+
+\begin{theorem}\label{thm:proper}
+In the setting of \cref{thm:rect}, suppose that
+$d=\dim\spn\{AB:A\in S_n,\ B\in U\}<nq$. Then $q\ge2$.
+If $q=2$, then $b=1$ and $\R_K(S_n,U)=2n-1$. If $q\ge3$, then
+\[
+ \R_K(S_n,U)\ge 2b-q+3n-3 .
+\]
+\end{theorem}
+
 \begin{table}[!ht]
 \centering
 \caption{Lower bounds for square inputs. The last two columns have a
@@ -178,17 +192,20 @@ The improvement starts at $n=4$. For comparison, Reed's construction
 in~\cite[Theorem~2.3]{Ree26Upper} gives the upper bound
 $\sum_{j=1}^n j^2$ for the symmetric pair when six is invertible.
 
-At order two every pair of patterns has exact rank five for
-$|K|\ge3$ and six for $K=\F_2$, by Stapleton~\cite[Theorems~1--3]{Sta26Card}.
-At order three the bound of thirteen in \cref{thm:uniform} recovers
-the lower bound of~\cite{Mar26d} for both pairs in characteristic
-different from two. For the symmetric pair Reed's separate size-three
-results~\cite[Theorems~1.1--1.3]{Ree26Exact} give fourteen for
-$|K|\ge3$ and fifteen over $\F_2$. With a general square right input,
+At order two every pair of patterns has rank five for $|K|\ge3$ and
+six for $K=\F_2$, by Stapleton~\cite[Theorems~1--3]{Sta26Card} and
+diagonal scaling. For $n=2$ the hyperplane bound in \cref{cor:full}
+is exact except over $\F_2$ with a rank-two defining
+matrix~\cite[Corollary~1.2]{Mar26Semi}.
+
+At order three \cref{thm:uniform} recovers the bound of thirteen
+from~\cite{Mar26d} in characteristic different from two. The exact
+ranks are fourteen for $|K|\ge3$ and fifteen over $\F_2$, for both
+the symmetric pair~\cite[Theorems~1.1--1.3]{Ree26Exact} and the mixed
+pair~\cite[Corollary~1.2]{Mar26Mixed}. For a general square right input,
 \cref{cor:full} gives sixteen and thirty at orders three and four,
-respectively, compared with fifteen and twenty-seven in~\cite{Mar26c}.
-\Cref{tab:bounds} lists the bounds proved here, without incorporating
-stronger estimates for individual cases.
+compared with fifteen and twenty-seven in~\cite{Mar26c}.
+\Cref{tab:bounds} lists only the bounds proved here.
 
 \section{Deleting terms at rank-one inputs}\label{sec:delete}
 
@@ -381,7 +398,8 @@ $\{\mathcal R(X):X\in D\}$ finite. Then
 If $\A=S_n$ and $\B\in\{S_n,W_n\}$, then $\dim D\le t$.
 \end{lemma}
 \begin{proof}
-First take arbitrary patterns. The subspace
+The result is immediate if $D=0$. Assume $D\ne0$.
+For arbitrary patterns the subspace
 $D_1=\{X\in D:Xe_1=0\}$ has codimension at most $t$ in $D$.
 For $b\in F^n$, let $B(b)$ have first row $b^t$, with the remaining
 entries zero except for those forced in the first column by $\tau$.
@@ -504,7 +522,6 @@ We can take $H=\{u:u_1=u_2=0\}$. The preceding count gives
 $p(I)-w\ge0$, so \eqref{eq:delete} proves the assertion.
 \end{proof}
 
-\clearpage
 \section{Arbitrary rectangular right spaces}\label{sec:rect}
 
 We prove \cref{thm:rect} by induction on $n$, simultaneously for all
@@ -522,63 +539,67 @@ In this section put
 \subsection{The output span}
 
 Consider a shortest formula \eqref{eq:formula} with $\A=S_n$ and
-$\B=U$. Since each $a_i$ is nonzero, we may choose $x\ne0$ with
-every $a_i(xx^t)\ne0$. At the identity left input we recover $B$
-itself, so the $b_i$ span $U^*$. The $C_i$ span at least $d$ dimensions.
-With $I=\varnothing$, \cref{lem:delete} gives
+$\B=U$. Since $IB=B$ and $U\ne0$, we have $r\ge1$ and the $b_i$
+span $U^*$. Minimality makes each $a_i$ nonzero. Put
+$E=(S_nU)^\perp$ and $p=\max_x\dim x^tE$. Choose $x$ attaining $p$
+with every $a_i(xx^t)\ne0$. Indeed, some minor of order $p$ of
+$X\mapsto x^t X$ on $E$ is a nonzero polynomial in $x$ (use $1$ if
+$p=0$). Its product with the $r$ quadrics is nonzero somewhere over
+the infinite field $F$. Such a point is necessarily nonzero.
+
+For $B\in U$ and $X\in E$ we have
+$(x^tB)(x^tX)^t=\pair{X}{xx^tB}=0$. Thus $x^tU$ has dimension at
+most $m-p$. The $C_i$ span at least $d$ dimensions. Using $I=\varnothing$
+in the proof of \cref{lem:delete} with $m-p$ in place of the rank
+estimate $m$ gives
 \begin{equation}\label{eq:first}
- r\ge b+d-m .
+ r\ge b+d-m+p .
 \end{equation}
-We will use the following estimate when the output span is proper.
 
 \begin{lemma}\label{lem:gap}
-If $\operatorname{row}(U)=F^{1\times m}$ and $d<nm$, then
-$d-b\ge n-1$.
+If $\operatorname{row}(U)=F^{1\times m}$ and $d<nm$, then $E$ contains
+no matrix of rank one and $d-b\ge 2n-2$. If $E$ also contains no
+matrix of rank two, then $d-b\ge3n-4$.
 \end{lemma}
 \begin{proof}
-Put $E=(S_nU)^\perp\ne0$. Since $\pair{X}{AB}=\pair{AX}{B}$ for
-symmetric $A$, we have $S_nE\subseteq U^\perp$.
-The space $E$ contains no rank-one matrix $uv^t$. Otherwise
-$(Au)^tBv=0$ for every $A\in S_n$ and $B\in U$. As $Au$ ranges
-over $F^n$, this would force $Bv=0$ for all $B$, contrary to the
-row span assumption.
+We have $E\ne0$, so $p\ge1$. Symmetry gives
+$\pair{X}{AB}=\pair{AX}{B}$, hence $S_nE\subseteq U^\perp$.
+If $uv^t\in E$ has rank one, then $(Au)^tBv=0$ for every
+$A\in S_n$ and $B\in U$. As $Au$ ranges over $F^n$, this forces
+$Bv=0$ for every $B$, contrary to the row span assumption.
 
-Choose $x$ maximizing $p=\dim L$ for $L=x^t E$. We have $p\ge1$.
-Let $E_0=\{X\in E:x^tX=0\}$. Every row of every member of $E_0$
-belongs to $L$. To see this, choose $X_1,\ldots,X_p\in E$ for which
-the $x^tX_i$ form a basis of $L$. For $X\in E_0$ and $y\in F^n$
-the exterior product
+Let $L=x^tE$ and $E_0=\{X\in E:x^tX=0\}$. Every row of every member of
+$E_0$ lies in $L$. Indeed, choose $X_1,\ldots,X_p\in E$ with the
+$x^tX_i$ a basis of $L$. For $X\in E_0$ and $y\in F^n$ the product
 \[
- (x+ty)^t X_1\wedge\cdots\wedge (x+ty)^t X_p\wedge (x+ty)^t X
+ (x+ty)^tX_1\wedge\cdots\wedge(x+ty)^tX_p\wedge(x+ty)^tX
 \]
-vanishes for all $t\in F$ by maximality. Its coefficient of $t$
-is $(x^tX_1)\wedge\cdots\wedge(x^tX_p)\wedge(y^tX)$, so $y^tX\in L$.
+vanishes for all $t$ by maximality. Its linear coefficient is
+$(x^tX_1)\wedge\cdots\wedge(x^tX_p)\wedge(y^tX)$, so $y^tX\in L$.
 
-Thus $E_0$ lies in $x^\perp\otimes L$, an $(n-1)$ by $p$ matrix
-space. In an $a$ by $p$ matrix space over $F$, a linear subspace
-containing no rank-one matrix has dimension at most $(a-1)(p-1)$.
-Indeed, the cone of matrices of rank at most one is closed by the
-two-by-two minors and irreducible as the image of the outer product map.
-In its coordinate ring the ideal of the origin has height at least
-$a+p-1$. A chain of this length starts with the origin, allows a
-one-by-one block, and then adds one row or column at a time until the
-whole cone is reached. Each inclusion of these irreducible closed cones
-is strict. By the Nullstellensatz and Krull's height theorem~\cite{Stacks},
-cutting this cone down to the origin requires at least $a+p-1$ linear
-equations. This proves the dimension bound. Taking $a=n-1$ gives
-\[
- \dim E=p+\dim E_0\le p+(n-2)(p-1).
-\]
+Let $G\subseteq S_nE$ be spanned by $xx^tX$ and $(yx^t+xy^t)X$
+as $X\in E$ and $y\in F^n$ vary. It contains $Fx\otimes L$ and its
+image modulo $Fx\otimes F^{1\times m}$ contains $(F^n/Fx)\otimes L$.
+Thus $\dim G\ge np$. If all rows of $E$ lay in $L$, we would have
+$G=F^n\otimes L\subseteq U^\perp$, contradicting the full row span
+of $U$. Choose $v$ annihilated by $L$ with $Xv\ne0$ for some $X\in E$.
+Since $x^tEv=0$, the map $Z\mapsto Zv\bmod Fx$ kills $G$.
+It maps $S_nE$ onto $F^n/Fx$, since $A(Xv)$ ranges over $F^n$.
+Thus $\dim U^\perp\ge\dim S_nE\ge np+n-1$.
 
-On the other hand $S_nE$ contains $x\otimes L$ by multiplication by
-$xx^t$. Modulo $x\otimes F^{1\times m}$ its image contains
-$(F^n/Fx)\otimes L$, by multiplication by $yx^t+xy^t$ as $y$ varies.
-Hence $\dim S_nE\ge np$. Combining the estimates gives
-\[
- d-b=\dim U^\perp-\dim E
- \ge np-p-(n-2)(p-1)=p+n-2\ge n-1 .
- \qedhere
-\]
+We have $E_0\subseteq x^\perp\otimes L$. For a line $L_0\subseteq L$,
+projection to $x^\perp\otimes(L/L_0)$ is injective on $E_0$ since
+every nonzero element of the kernel on the ambient space has rank one.
+Thus $\dim E=p+\dim E_0\le p+(n-1)(p-1)$, giving
+$d-b=\dim U^\perp-\dim E\ge2n-2$.
+
+Suppose now that $E$ contains no rank-two matrix. If $p\ge2$,
+we may take $\dim L_0=2$ by the same reasoning, giving
+$d-b\ge np+n-1-p-(n-1)(p-2)=3n-3$.
+If $p=1$, then $E_0=0$ and $E=FX$ for a matrix $X$ of rank at least
+three. The kernel of $A\mapsto AX$ on $S_n$ consists of symmetric
+bilinear forms descending to $F^n/\im X$. Hence
+$\dim S_nE\ge N-\binom{n-2}{2}=3n-3$ and $d-b\ge3n-4$.
 \end{proof}
 
 If $d<nm$, \eqref{eq:first} and \cref{lem:gap} prove the theorem.
@@ -680,18 +701,18 @@ Under \eqref{eq:small} define
  \end{cases}
 \]
 Then $1\le c\le n-2$ and $n-c>\delta$. The target bound is
-$b+nm-m+c$. To gain $c$ over \eqref{eq:first}, we will prescribe
+$b+nm-m+c$. Here $p=0$. To gain $c$ over \eqref{eq:first}, we will prescribe
 $c$ vanishing terms and control both spaces in \eqref{eq:both}.
 
 The vectors $x$ for which $B\mapsto x^tB$ fails to map $U$ onto
-$F^{1\times m}$ span a space $E$ of dimension at most $\delta$.
+$F^{1\times m}$ span a space $E_{\rm bad}$ of dimension at most $\delta$.
 Indeed, for each such $x$ some nonzero $y\in F^m$ satisfies
 $xy^t\in U^\perp$. Independent $x$ give independent outer products,
 as is seen by applying dual vectors on the left. There can therefore
 be at most $\dim U^\perp=\delta$ independent such $x$.
 
 Since $r\ge d=nm$, prescribe any $c$ indices in \cref{lem:common}
-and use this $E$. The resulting vectors have a common vanishing set
+and use this $E_{\rm bad}$. The resulting vectors have a common vanishing set
 $I$ with $\ell=|I|\ge c$. By \eqref{eq:both} the columns of $T_I$
 and $D_I$ all lie in a space of dimension $c$. Write $w=\dim T_I$,
 $z=\dim D_I$. By \eqref{eq:delete} it suffices to show
@@ -719,6 +740,78 @@ $P=U^\perp$ to get $\ell\ge2z+n-2-\delta$. Since $z-w\ge1$,
 \]
 This proves \eqref{eq:last} and closes the induction for \cref{thm:rect}.
 \hfill$\square$
+
+\clearpage
+\section{When the products span a proper subspace}\label{sec:proper}
+
+\begin{proof}[Proof of \cref{thm:proper}]
+Compress to $m=q$ as in \cref{sec:rect}. Take a shortest formula
+over $F=\overline K$, of length $r$. Since
+$E=(S_nU)^\perp$ is nonzero and contains no rank-one matrix by
+\cref{lem:gap}, we have $q\ge2$. If $E$ contains no rank-two matrix,
+then $q\ge3$ and \eqref{eq:first} with $p\ge1$ gives
+\[
+ r\ge b+d-q+1\ge2b-q+3n-3 .
+\]
+
+Now take $X\in E$ of rank two. For invertible $Q$ and $D$ of the
+appropriate sizes, the changes
+\[
+ A\mapsto Q^tAQ,\quad B\mapsto Q^{-1}BD,\quad AB\mapsto Q^tABD
+\]
+preserve tensor rank. Under the trace pairing the output functional
+$X$ becomes $Q^{-1}XD^{-t}$. By row and column reduction we may take
+$X=[e_1,e_2,0,\ldots,0]$. For $B=[b_1,\ldots,b_q]\in U$,
+\[
+ e_1^tAb_1+e_2^tAb_2=0\qquad(A\in S_n).
+\]
+Testing diagonal units and symmetric pairs of off-diagonal units gives
+$[b_1,b_2]=\lambda(B)[e_2,-e_1]$ for a linear form $\lambda$ on $U$.
+The full row span implies $\lambda\ne0$.
+
+If $q=2$, this proves $b=1$. Whenever $b=1$, return to the
+original space over $K$. Its generator $B_0$ has rank $q$, since its
+rows span $\operatorname{row}(U)$. The bilinear rank equals the dimension of
+$S_nB_0$, since the right input is a single scalar and a basis of
+the image gives a matching formula. The kernel consists of symmetric
+bilinear forms descending to $K^n/\im B_0$, so
+\[
+ \R_K(S_n,U)=N-\binom{n-q+1}{2}=nq-\binom q2 .
+\]
+This is $2n-1$ for $q=2$. For $q\ge3$, three independent columns
+alone give $3n-3$ dimensions, and $2b-q<0$.
+
+It remains to consider $q\ge3$ and $b>1$ over $F$. On $\ker\lambda$ delete
+the first two zero columns to obtain a space $U_0$ of dimension $b-1$
+and row span of dimension $k\le q-2$. The first two output columns
+span a space of dimension $2n-1$, by the same calculation with
+$[e_2,-e_1]$. Choose $2n-1$ output vectors $C_i$ whose projections
+onto these columns are independent. Their span meets the space of
+outputs supported on the remaining columns trivially. Project onto
+that space, fixing it pointwise and killing the chosen vectors.
+Restricting to $\ker\lambda$ now gives a formula for $S_n$ times
+$U_0$. This argument allows the remaining columns of $B$ to depend
+on $\lambda(B)$. By \cref{thm:rect},
+\[
+ r\ge 2n-1+\R_F(S_n,U_0)
+ \ge 2n-1+2(b-1)-k+n-2\ge 2b-q+3n-3 .
+ \qedhere
+\]
+\end{proof}
+
+\subsection*{An example of equality}
+Let $n=q=3$ and $U=\{[\lambda e_1,\lambda e_2,u]:\lambda\in K,\ u\in K^3\}$.
+The first two columns of $AB$ span five dimensions. The last column
+spans three more, independently, by setting $\lambda=0$ and $A=I$.
+Thus $b=4$ and $d=8$, so \cref{thm:proper} gives $2\cdot4-3+6=11$.
+Five products $\lambda A_{ij}$ suffice for the first two columns,
+which share one off-diagonal entry. For the last column use the six products
+\[
+ A_{ij}(u_i+u_j)\quad(i<j),\qquad
+ \Bigl(A_{ii}-\sum_{j\ne i}A_{ij}\Bigr)u_i\quad(1\le i\le3).
+\]
+Adding the pair products incident to $i$ to the corresponding diagonal
+product gives $(Au)_i$. Thus the rank is eleven over every field.
 
 \section*{Use of AI tools}
 Gemini (Google, via Antigravity CLI) and Codex (OpenAI) provided
