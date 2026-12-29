@@ -1,0 +1,872 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{lmodern}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{164968}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Additivity of tensor rank over the binary field through rank nine},
+pdfauthor={Andrzej Marszałek},pdfsubject={Direct sums of three-way tensors}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Span}{\operatorname{span}}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\title[Additivity of binary tensor rank]{Additivity of tensor rank over the binary field\\ through rank nine}
+\author[A. Marszałek]{Andrzej Marszałek}
+\address{Independent Researcher}
+\urladdr{\url{https://github.com/hipotures/machina-mundi}}
+\date{Version 1 \enspace\textperiodcentered\enspace 29 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25759585}{doi:10.5281/zenodo.25759585}}
+\subjclass[2020]{15A69, 68Q17, 94B05}
+\keywords{Tensor rank, direct sum, binary linear code, matrix space, tensor orbit}
+\begin{abstract}
+We prove that the ordinary rank of a direct sum of two three-way tensors
+over the binary field is additive if both ranks are at most nine or if
+one rank is at most eight. In particular, two tensors of rank nine
+always require eighteen terms, even when they are different.
+A saving would force a decomposition of length seventeen with all six
+block components nonzero in every term. The components define six binary
+linear codes of dimension four. We rule out the decomposition by counting
+pairs of codewords with disjoint supports. The proof uses exact finite
+computations on a catalogue of $4\times4\times4$ tensors. We verify its
+coverage and the required slice properties independently of its rank labels.
+\end{abstract}
+\maketitle
+
+\section{The rank-nine case}
+Let $R(T)$ denote the least number of simple tensors summing to $T$ over
+the ground field, with $R(0)=0$. We work with finite-dimensional spaces.
+For $T\in A\otimes B\otimes C$ and $U\in A'\otimes B'\otimes C'$,
+the direct sum $T\oplus U$ lies in
+$(A\oplus A')\otimes(B\oplus B')\otimes(C\oplus C')$.
+Only the two diagonal blocks can be nonzero. Separate decompositions
+give $R(T\oplus U)\le R(T)+R(U)$.
+
+\begin{theorem}\label{main}
+Over $\F$ one has $R(T\oplus U)=R(T)+R(U)$ whenever
+\[
+  \min\{R(T),R(U)\}\le8
+  \quad\text{or}\quad
+  \max\{R(T),R(U)\}\le9.
+\]
+\end{theorem}
+
+Thus a counterexample with two identical summands requires rank at least
+ten per summand. The theorem leaves open the case of ranks nine and ten.
+
+\subsection{Context}
+Shitov \cite{shitov} disproved Strassen's direct sum conjecture over
+infinite fields. A preprint of S.~Li \cite{li} reports counterexamples
+over $\F$ with both ranks $2\,960\,893$. For small tensors see Buczyński,
+Postinghel and Rupniewski \cite{bpr} and Rupniewski \cite{rup}.
+Over $\mathbb R$ and $\mathbb C$, J.~Li \cite[Corollary~3.4]{jli}
+states additivity when one rank is at most eight, hence also when
+the ranks sum to at most seventeen. Pullagurla
+\cite[Theorems~1 and~3]{projection} gives counterexamples to a rank-one
+removal formula used in \cite[\S4.2]{jli} and a proof of the criterion that avoids it.
+The rank-eight criterion over every field is stated in \cite[Theorem~9]{eight}.
+We give a separate binary proof as part of the reduction to rank nine.
+
+The issue at rank nine is that a projection bound can leave room
+for exactly one saving. For the two summands of rank nine we first
+reduce the problem to format $4\times4\times4$. We then show that
+a putative seventeen-term formula forces six lists of vectors to
+satisfy incompatible support conditions. The relative order of the
+three axes of the two tensors is arbitrary throughout.
+
+\subsection{Proof and computation}
+Section~\ref{projectionsection} gives the projection argument.
+Section~\ref{reduction} reduces any failure in Theorem~\ref{main} to
+two tensors with special slice ranks. Sections~\ref{codes}--\ref{counting}
+give the contradiction. The finite inputs for this proof are stated
+in Proposition~\ref{data} and verified in Section~\ref{certificate}
+using the representatives and decompositions of Khoruzhii, Gelß and
+Pokutta \cite{catalogue}. A separate check verifies the exact ranks
+of the representatives. The proof of Theorem~\ref{main} needs only
+the upper bounds and the slice information once coverage is known.
+Section~\ref{other} gives a further application at rank at most eleven.
+
+\section{Projection onto one summand}\label{projectionsection}
+Here the field is arbitrary. We may assume both tensors are
+\emph{concise}, meaning that contraction in any one factor is injective
+on the dual of that factor. Indeed, we can restrict each factor to the
+image of the corresponding flattening. Inclusion and projection back
+preserve rank, also for the direct sum. Zero summands are immediate.
+
+Choose a minimal decomposition
+\begin{equation}\label{decomp}
+ T\oplus U=\sum_{i=1}^{r}(a_i+a_i')\otimes(b_i+b_i')\otimes(c_i+c_i').
+\end{equation}
+In particular all three full vectors in each term are nonzero.
+Let $I_A=\{i:a_i'=0\}$, $p=|I_A|$, and put
+\[
+ E=\Span\{b_i:i\notin I_A\},\qquad F=\Span\{c_i:i\notin I_A\},
+ \qquad e=\dim E,\quad f=\dim F.
+\]
+Write $a,b,c$ for the dimensions of $A,B,C$. The next lemma uses
+projection as in \cite[Lemma~3.5]{bpr} and \cite[Lemma~11]{projection},
+keeping track of the terms indexed by $I_A$.
+
+\begin{lemma}\label{proj}
+With this notation,
+\begin{equation}\label{ineq}
+ r\ge R(U)+p+e+f,\quad R(T)\le p+ef,\quad b\le p+e,\quad c\le p+f.
+\end{equation}
+If $b=p+e$, then $I_A\subseteq I_C$. If $c=p+f$, then
+$I_A\subseteq I_B$, where $I_B,I_C$ are defined as above.
+\end{lemma}
+\begin{proof}
+Set $m_i=(a_i+a_i')\otimes(b_i+b_i')$, $V=\Span\{m_i\}$ and
+$P=\Span\{m_i:i\in I_A\}$. The $m_i$ are independent, since a
+dependence would absorb one term into the others by changing their
+third factors. Let $W=T(C^*)$ and $W'=U((C')^*)$ inside $V$.
+Extending $\gamma\in C^*$ by zero on $C'$ gives
+\[
+ T(\gamma)\in P\quad\Longleftrightarrow\quad
+ \gamma(c_i)=0\text{ for all }i\notin I_A.
+\]
+Thus $\dim W-\dim(W\cap P)=f$. Projection onto
+$A'\otimes(B\oplus B')$ kills $W+P$ of dimension $p+f$.
+The image contains $W'$. Among its generators choose $e$ with
+independent $b_i$. They are independent by further projection onto
+$A'\otimes B$, since $a_i'\ne0$. Extend them to a basis of the image
+using projected generators.
+
+A retraction $B\oplus B'\to B'$ sending each chosen $b_i$ to $-b_i'$
+kills these $e$ basis elements and preserves $W'$. Hence $W'$ is
+covered by at most $r-p-f-e$ simple matrices. Expressing the slices
+of $U$ in these matrices yields the first inequality.
+In the projection of \eqref{decomp} onto $T$, the terms outside $I_A$
+sum to a tensor in $A\otimes E\otimes F$. Expanding it in bases of
+$E,F$ proves the second inequality. Conciseness gives the last two.
+
+If $b=p+e$, the $b_i$ for $i\in I_A$ form a basis modulo $E$.
+Contraction with the corresponding dual functionals, zero on $E$ and
+$B'$, isolates $a_i\otimes(c_i+c_i')\in A\otimes C$.
+Since $a_i'=0$ and the full first factor is nonzero, $a_i\ne0$.
+Consequently $c_i'=0$. Interchanging $B,C$ gives the other inclusion.
+\end{proof}
+
+\begin{cor}\label{twobases}
+If in each of two directions the slice space of $T$ has a basis of
+matrices of rank at most two, $T$ is additive with every $U$.
+\end{cor}
+\begin{proof}
+Use directions $B,C$. Let $T_1$ be the sum of the $p$ projected
+terms in $I_A$. Complete a basis of $E^\perp$ to a basis of $B^*$
+with $e$ functionals $\beta_j$ giving slices of rank at most two.
+For the corresponding dual vectors $v_j\in E$, project $B$ onto
+$B_0=\bigcap_j\ker\beta_j$ along $E$. With this projection denoted by
+$\pi_0$, we have
+\[
+ T=(1\otimes\pi_0\otimes1)T_1+\sum_{j=1}^e v_j\otimes T(\beta_j),
+\]
+inserting the $B$-factor in its original place. Thus $R(T)\le p+2e$.
+Likewise $R(T)\le p+2f$. Averaging and using \eqref{ineq} proves the claim.
+\end{proof}
+
+For example, the criterion applies to multiplying an alternating
+$3\times3$ matrix by an arbitrary $3\times m$ matrix, in every
+characteristic. Fixing a matrix unit on the right selects one column
+with two independent entries. Each output coordinate is a sum of two
+products. The same reasoning applies to ordinary multiplication of
+a $2\times2$ matrix by a $2\times m$ matrix.
+
+\section{Reduction to format \texorpdfstring{$4\times4\times4$}{4x4x4}}\label{reduction}
+We now work over $\F$. We abbreviate a format such as $2\times3\times4$
+by $234$. For a concise tensor of format $444$, a nonzero functional
+on any axis gives a nonzero matrix slice. On that axis let $h,j$
+count the functionals giving ranks two and three, respectively.
+
+\begin{prop}[Finite data]\label{data}
+The ranks in formats $234,244,334,344$ are bounded above by
+$5,6,6,8$, respectively. For every tensor of format $444$ and rank
+nine, the following properties hold.
+\begin{enumerate}
+\item All three flattenings have rank four. Every nonzero functional
+gives a slice of rank at least two. The possible pairs on an axis satisfy
+\[
+ (0,j),\ j\le9;\qquad (1,j),\ j\le6;\qquad (2,1);\qquad (3,0).
+\]
+\item In type $(3,0)$ the three rank-two functionals are the nonzero
+elements of a two-dimensional space. Their slices have a common column
+space or a common row space.
+\item If two axes have $h=1$, at least one of them has $j\le4$.
+\item If all three axes have $h\le1$, then
+\[
+ \sum_{\text{three axes}}(132-72h-13j)\ge24.
+\]
+\end{enumerate}
+\end{prop}
+
+Section~\ref{certificate} verifies the proposition. The small format
+bounds agree with the tables in \cite{yang}. We also need the bound
+eight for $335$. Its five matrix slices lie in a hyperplane of $3\times3$
+matrices. By changes of basis the equation is $\sum_{i=1}^t X_{ii}=0$.
+Take all matrix units except the $t$ indicated diagonal units and add
+$(e_1+e_j)(e_1-e_j)^{\mathsf T}$ for $2\le j\le t$. These eight rank-one
+matrices form a basis, as is seen by restriction to the indicated diagonal.
+
+\begin{lemma}\label{small}
+If $R(T)=s\le9$ and $R(T\oplus U)<s+R(U)$, then $s=9$ and the
+concise format of $T$ is $444$. There is no restriction on $R(U)$.
+\end{lemma}
+\begin{proof}
+Order the axes so that $a\le b\le c$. Then $c\le s$. If $a\le2$,
+Corollary~\ref{twobases} applies. By \eqref{ineq}, $ef>e+f$, so
+$e+f\ge5$. If $s\le6$, then $p=0$ and $b+c\le e+f=5$, a contradiction.
+This argument for $s\le6$ works over any field.
+
+Let $M(a,b,c)$ be the minimum of the product of the two smallest
+dimensions and all applicable upper bounds just given, allowing
+permutation and padding by zeros. The terms outside $I_A$ project to
+a tensor of format at most $(a,e,f)$. Thus
+\begin{equation}\label{finite}
+ p+e+f<s\le p+M(a,e,f),\qquad b\le p+e,\quad c\le p+f,\quad s\le M(a,b,c).
+\end{equation}
+For $3\le a\le b\le c\le s$, $0\le p<s$, $0\le e\le b$ and
+$0\le f\le c$, enumeration of \eqref{finite} gives no cases at
+$s=7,8$. At $s=9$ it gives exactly the following table
+(function \texttt{formats} in \texttt{cover.py}).
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Format & $(p,e,f)$\\
+\midrule
+$444$ & $(0,4,4), (1,3,4), (1,4,3)$\\
+$445$ & $(1,3,4)$\\
+$555$ & $(2,3,3), (3,2,3), (3,3,2)$\\
+$556$ & $(3,2,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $445,556$ and for $555$ with $p=2$, both dimension inequalities
+are equalities. By Lemma~\ref{proj}, $I_A\subseteq I_B\cap I_C$.
+In format $555$ any axis can be distinguished. If all three choices
+give $p=3$, each gives at least one equality. Each of the three
+sets of size three is therefore equal to at least one of the other
+two. All three are equal.
+
+Thus outside $444$ we can choose the axes so that the $p>0$ terms
+of $I_A$ lie entirely in the first block. Removing them leaves
+$T_0\oplus U$, with $R(T_0)\le M(a,e,f)\le8$. But
+\[
+ R(T_0\oplus U)\le r-p<s-p+R(U)\le R(T_0)+R(U),
+\]
+since $s\le R(T_0)+p$. This contradicts the case of rank at most eight.
+\end{proof}
+
+Suppose henceforth that Theorem~\ref{main} fails. By Lemma~\ref{small}
+both ranks are nine and both formats are $444$. In the first row of the
+table, $p=1$ would give a slice of rank at most one by annihilating the
+proper subspace $E$ or $F$. This contradicts Proposition~\ref{data}.
+Thus $p=0$ and $e=f=4$, so \eqref{ineq} gives $r\ge17$. Repeating
+this argument in all directions with either summand first gives
+\begin{equation}\label{mixed}
+ r=17,\qquad a_i,a'_i,b_i,b'_i,c_i,c'_i\ne0 \quad (1\le i\le17).
+\end{equation}
+
+\section{Six binary codes}\label{codes}
+Call each of the six lists in \eqref{mixed} by the name of its space.
+Every list spans its space by conciseness. A functional $x$ on a
+list $X$ gives a word of length 17 by evaluation at all its entries.
+These words form a binary linear code of dimension four. We identify
+$x$ with its word, write $S_x$ for the support and $w_x=|S_x|$ for the
+weight, and use $d_x$ for the matrix rank of the corresponding slice
+of the summand. We also call $d_x$ the rank of the word or of the functional.
+
+The two \emph{neighbors} of $X$ are the lists in the other block
+on the other two axes. This gives the cycle
+\[
+ A,\ B',\ C,\ A',\ B,\ C',\ A.
+\]
+For a neighbor $Y$, let $q_Y(x)$ be the dimension spanned by its
+entries on $S_x$. The words on $Y$ disjoint from $x$ form a subcode
+of dimension $4-q_Y(x)$ on at most $17-w_x$ positions. In a
+$k$-dimensional binary code with $k>0$, the sum of all weights is
+$2^{k-1}$ times the number of active positions. On each full list
+this sum is $8\cdot17=136$.
+
+\begin{lemma}\label{support}
+For $x\ne0$ on $X$ with neighbors $Y,Z$,
+\begin{equation}\label{weight}
+ w_x\ge d_x+q_Y(x)+q_Z(x).
+\end{equation}
+In case of equality the full vectors on each neighboring axis,
+restricted to $S_x$, span a space of dimension $d_x+q_Y(x)$ or
+$d_x+q_Z(x)$, respectively.
+\end{lemma}
+\begin{proof}
+Take $X=A'$, $Y=B$, $Z=C$. On $S_x$ form the matrices $M_B,M_C$
+with columns $b_i+b'_i,c_i+c'_i$, respectively. Contracting
+\eqref{decomp} gives $M_BM_C^{\mathsf T}$ of rank $d_x$ supported
+in $B'\otimes C'$. Its column space lies in
+$\operatorname{im} M_B\cap B'$, while the image of $M_B$ projects
+onto a space of dimension $q_B(x)$ in $B$. Thus
+$\rk M_B\ge d_x+q_B(x)$, and likewise for $M_C$. Now apply
+$d_x\ge\rk M_B+\rk M_C-w_x$. Equality requires both lower bounds
+on the matrix ranks to be tight.
+\end{proof}
+
+Every nonzero word has weight at least four. A word of weight four
+has rank two and forces both neighbors to be constant on its support,
+since both dimensions are one over $\F$.
+
+\begin{lemma}\label{unique}
+On each axis the seventeen full vectors are pairwise distinct.
+No word has weight five.
+\end{lemma}
+\begin{proof}
+Suppose $b_i+b_i'=b_j+b_j'$ for $i\ne j$. Choose indices $J_B$
+of a basis of $B$ containing $i$. We claim that $c_s$ outside
+$J_B\cup\{j\}$ span $C$. Otherwise a nonzero functional $\gamma$
+on $C$ gives a word supported on $J_B\cup\{j\}$.
+The zero block $A'\otimes B\otimes C$ gives
+\[
+ \sum_{s\in J_B\cup\{j\}} \gamma(c_s)a'_s\otimes b_s=0.
+\]
+Since $b_i=b_j$ and all $a'_s$ are nonzero, independence forces
+$\gamma(c_s)=0$ except possibly at $i,j$. This contradicts the
+minimum weight. Choose indices $J_C$ of a basis of $C$ outside
+$J_B\cup\{j\}$. Project onto $A'$ and retract the other two spaces
+onto $B',C'$ so as to kill the full vectors on $J_B,J_C$, respectively.
+The first retraction also kills the vector at $j$, leaving at most
+eight terms for $U$. The same proof works on every axis.
+
+If $w_x=5$ on $A'$, at least one neighbor, say $B$, is constant
+on $S_x$. If both are constant, the sum of five identical nonzero
+$b_i\otimes c_i$ contradicts the zero mixed block. Otherwise
+$d_x=2$, $q_B(x)=1$, $q_C(x)=2$ and equality holds in \eqref{weight}.
+The full vectors on the $B$-axis span a space of dimension three
+projecting to a line in $B$. Its fiber over the common value has
+only four elements, too few for five distinct vectors.
+\end{proof}
+
+\begin{lemma}\label{cap}
+No vector occurs more than five times in any of the six lists.
+\end{lemma}
+\begin{proof}
+First consider two weight-four words on a list of type $(3,0)$,
+say $A'$. After interchanging the other axes, their slices have the
+same column space $P\subset B'$ by Proposition~\ref{data}.
+On either support the full vectors on the $B$-axis span a space
+of dimension three, by equality in \eqref{weight}. Its intersection
+with $B'$ contains $P$ and has dimension $3-q_B=2=\dim P$,
+so is exactly $P$. The four distinct vectors above the constant
+$B$-value therefore form an entire coset of $P$. If the two supports
+met, the two cosets would coincide. Lemma~\ref{unique} would make
+the supports equal, hence the binary words equal. Thus distinct
+weight-four words in this type have disjoint supports. There cannot
+be three, since the third rank-two functional is the sum of the
+other two. In all other types $h\le2$ already.
+
+Let $M$ be the maximum multiplicity. On a list attaining it, the
+functionals annihilating the repeated vector give a three-dimensional
+subcode on $n\le17-M$ active positions. Its seven nonzero words have
+total weight at least $2\cdot4+5\cdot6=38$ by Lemma~\ref{unique}.
+Thus $38\le4n$ and $M\le7$. Suppose $M=6$ or $7$. Then $n\le11$
+and the total weight is at most 44.
+
+A word with $w_x-d_x\le3$ forces constancy of at least one neighbor
+on $S_x$. At most two weight-six words of the subcode can do this.
+Indeed any two meet, and
+\begin{equation}\label{union}
+ |S_x\cup S_y|=(w_x+w_y+w_{x+y})/2
+\end{equation}
+is at least eight for this pair. They cannot force the same neighbor
+to be constant, since $8>M$. We distinguish three cases according
+to the number of weight-four words of the subcode.
+
+\emph{None.} The total weight is at least 42. Parity is linear, so
+if any weights were odd, four would be odd, giving at least 46.
+Hence at least six words have weight six. At most three have rank
+two, so at least three force constancy.
+
+\emph{One, denoted by $u$.} The baseline total is $4+6\cdot6=40$.
+At least two other words of weight six or seven force constancy.
+Indeed, for $h\le1$ at least two of the other words have weight six
+and rank at least three. For $h\ge2$ at least four of the seven have
+rank four, and at most two words have weight at least eight.
+Each of the two words must avoid $S_u$. Otherwise the neighbor it
+forces is constant on a union of size at least $(4+6+6)/2=8$,
+since the sum with $u$ cannot have weight four or five.
+Adding $u$ to these two words gives distinct words of weight at
+least ten, raising the total to at least $40+2(10-6)=48$.
+
+\emph{Two.} A possible third rank-two word is their sum in type
+$(3,0)$, hence has weight eight. Thus every weight-six word forces
+constancy. For $M=7$ the total is at most 40, so at least three of
+the remaining five words have weight six. For $M=6$ the two
+weight-four supports are disjoint. If they met, both neighbors
+would be constant on their union, of size at most six. Their sum
+would then be a third weight-four word. Thus their sum has weight
+eight. At least three of the remaining four words have rank four.
+If any of these three had weight six or seven, it would force
+constancy and would have to avoid both weight-four supports, since
+an intersection gives a union of size at least $(4+6+4)/2=7>M$.
+Only three positions remain outside them. The total is therefore
+at least $4+4+8+3\cdot8+6=46$.
+
+All cases give a contradiction.
+\end{proof}
+
+By Lemma~\ref{cap}, if $w_x\ge6$ both neighboring dimensions are
+at least two. The minimum weights at ranks two, three and four are
+therefore bounded below by $4,7,8$, respectively. On any one list,
+two distinct weight-four words have disjoint supports, since an
+intersection would force constancy on at least $(4+4+4)/2=6$ positions.
+
+\section{Lists with several rank-two slices}\label{exception}
+A \emph{line} consists of the three nonzero words of a
+two-dimensional subcode. Its support is their union, of size half
+their total weight. Every line uses at least eight positions. With
+at most two rank-two words the total is at least $4+4+7=15$.
+With three, the total is at least $4+6+6$ unless two have weight
+four, in which case those two are disjoint.
+
+Suppose a list $X$ has $h\ge2$. Write $Y,Z$ for its neighbors.
+By Proposition~\ref{data}, $X$ has twelve rank-four words and type
+$(2,1)$ or $(3,0)$.
+
+\begin{lemma}\label{deficit}
+The twelve rank-four words on $X$ satisfy
+\begin{equation}\label{defeq}
+ \sum_{d_x=4}\max(0,10-w_x)\le2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At weight eight both neighboring dimensions in \eqref{weight}
+equal two. At weight nine at least one equals two. Each such
+dimension gives a line on that neighbor supported outside $S_x$,
+using at most $17-w_x$ positions. One line on a given neighbor
+can serve at most one such word. Indeed its complement has size
+at most nine, whereas the union of two such supports has size
+at least $(8+8+4)/2=10$.
+
+On a list with $h\ge2$ there is at most one line using at most
+nine positions. Such a line must contain at least two rank-two
+words, since otherwise its total weight is at least $4+7+8>18$.
+When $h=3$ all three rank-two words lie on the same line.
+On a list with $h\le1$ the only possible weights for such a line
+are $(4,7,7)$, so it can serve only a word of weight eight.
+
+If at least one neighbor has $h\ge2$, a rank-four word of weight
+eight uses the only available line at each neighbor of this kind.
+There is then no line left for a rank-four word of weight nine.
+In the absence of weight eight there can be at most two of weight
+nine. This proves \eqref{defeq} in this case.
+
+Suppose now that both neighbors have $h\le1$. Weight nine is
+impossible. If weight eight occurs among the twelve, both neighbors
+have $h=1$. They are axes of the same tensor, so at least one,
+say $Y$, has $j\le4$. Lines of weights $(4,7,7)$ on $Y$ all contain
+its unique rank-two word. Distinct such lines use disjoint pairs
+of rank-three words. Thus at most two of the twelve have weight eight.
+
+We show that at most one does. Let $P$ be the two-dimensional space
+spanned by the rank-two words on $X$. Suppose $d_x=4$, $w_x=8$ and
+$x\notin P$. Take the two weight-seven words $y,z$ on the corresponding
+line in $Y$. They have rank three and together cover the nine
+positions outside $S_x$. By \eqref{weight},
+$q_X(y)=q_X(z)=2$. The words on $X$ disjoint from $y$, and those
+disjoint from $z$, yield two lines through $x$, each supported on
+at most ten positions. Each contains a rank-two word, since
+$8+7+7>20$.
+
+No rank-two word $p$ can occur on both lines. Otherwise
+$S_p\subseteq S_x$ and $w_{x+p}=8-w_p\le4$. This would put
+$x+p$, and hence $x$, in $P$. Choose distinct rank-two words $p,q$,
+one on each line. Since $8+w_p+w_{x+p}\le20$, we have
+$w_{x+p}\le8$ and similarly $w_{x+q}\le8$. Both words lie outside
+$P$. If both have rank four, we have three rank-four words of
+weight eight, a contradiction. Otherwise $h=2$ and the only
+rank-three word is, say, $x+q$. Repeat the argument for the
+rank-four word $x+p$ of weight eight. The only rank-two choices
+are still $p,q$. Thus $x+p+q$ has weight at most eight, and it
+has rank four. This again gives three rank-four words of weight
+eight. Hence every such word lies in $P$, where at most one
+nonzero element has rank four.
+\end{proof}
+
+\begin{prop}\label{few}
+Every list has $h\le1$.
+\end{prop}
+\begin{proof}
+Keep the assumption $h\ge2$ on $X$. Every three-dimensional
+subcode on $X$ has total weight at least $15+4\cdot10-2=53$.
+Indeed, the three words outside the twelve have total weight at
+least $4+4+7$ in type $(2,1)$, and at least 16 in type $(3,0)$
+since they form a line. Apply Lemma~\ref{deficit} to the other
+four. If only two, one or none of the three belong to the subcode,
+the bounds are $8+50-2$, $4+60-2$ and $70-2$, respectively.
+A weight-four word on either neighbor would force constancy
+on $X$ at four positions, giving a three-dimensional subcode of
+total weight at most $4\cdot13=52$. Thus all nonzero words on $Y,Z$
+have weight at least six.
+
+No rank-four word on $X$ can have weight nine, since every line
+on either neighbor now needs at least nine positions. Weight eight
+requires lines of weights $(6,6,6)$ at both neighbors, so both
+have $h\ge2$. It occurs at most once by \eqref{defeq}.
+
+For a rank-four word of weight ten, both neighboring dimensions
+are three. Indeed, dimension two would require a line on at most
+seven positions, and the sum of the dimensions is at most six.
+Each neighbor must therefore provide a nonzero word of weight
+at most seven disjoint from that word of weight ten. No word on
+a neighbor can serve two of them. Their union has size at least
+$(10+10+4)/2=12$ and only $17-6=11$ positions are available.
+There are at most $h+j\le9$ such words on each neighbor, at most
+three when its $h\ge2$.
+
+The twelve words have total weight at most $136-15=121$.
+Without weight eight, at least eleven must have weight ten,
+but only nine words are available on either neighbor. With one
+weight eight, the remaining eleven have total at most 113, so
+at least eight have weight ten and only three words are available
+on either neighbor. Both cases are impossible.
+\end{proof}
+
+\section{Counting disjoint supports in both directions}\label{counting}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Under the assumption of a strict saving, Proposition~\ref{few}
+leaves only lists with $h\le1$. For a directed edge $X\to Y$ of
+the cycle and a nonzero word $x$ on $X$, put $w=w_x$, $q=q_Y(x)$
+and $k=4-q$. Define
+\[
+  F(w,q)=\begin{cases}
+  (2^k-1)w-(17-w)2^{k-1} & k>0,\\
+  0 & k=0.
+  \end{cases}
+\]
+There are $2^k-1$ nonzero words on $Y$ disjoint from $x$, of total
+weight at most $(17-w)2^{k-1}$ when $k>0$. Hence
+\begin{equation}\label{cost}
+ F(w_x,q_Y(x))\le
+ \sum_{\substack{y\ne0\ \text{on }Y\\ S_y\cap S_x=\varnothing}}(w_x-w_y).
+\end{equation}
+Summing over all nonzero words and all twelve directed edges makes
+the right hand side zero. Each disjoint pair occurs in both orders.
+
+For a word of rank $d$, add $3w$ to its two contributions on the
+left. Minimize over $w\in\{4,6,7,\ldots,17\}$ and $1\le q,q'\le4$
+with $q,q'\ge2$ if $w\ge6$ and $d+q+q'\le w$. These necessary
+conditions follow from Lemmas~\ref{support}--\ref{cap}. The finite
+minimum is given below.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$d$ & $\min\{F(w,q)+F(w,q')+3w\}$ & Minimizers $(w,q,q')$\\
+\midrule
+2 & $-36$ & $(4,1,1)$\\
+3 & $23$ & $(7,2,2)$\\
+4 & $36$ & $(8,2,2), (10,3,3), (12,4,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since each list has total weight 136, its two outgoing edges
+contribute at least
+\[
+ -36h+23j+36(15-h-j)-3\cdot136=132-72h-13j.
+\]
+A single axis can give a negative bound. Proposition~\ref{data}(4)
+gives at least 24 for the three axes of each summand together.
+This makes the sum on the left of \eqref{cost} at least 48, a
+contradiction. The argument allows the two codes on each axis
+to be different, even for two copies of the same tensor.
+\end{proof}
+
+\section{Verification of the finite data}\label{certificate}
+We use two arrays from version 1.1 of \cite{catalogue}, containing
+nonzero tensors and decompositions in format $444$. There are
+$394\,776$ rows. We give the coverage check first, then the
+computations for Proposition~\ref{data}. We finish with a separate
+verification of the exact ranks.
+
+\subsection{Counting orbits}
+Let $G=\GL_4(2)$ and $m=|G|=20\,160$. The group $G^3\rtimes S_3$
+acts by changes of basis and permutations of the axes. Each element
+$g$ fixes $2^{64-\rk(g-I)}$ tensors, including zero.
+The program \texttt{burnside.py} enumerates $G$ by ordered bases
+and forms its fourteen conjugacy classes by direct conjugation.
+
+For a fixed permutation, on each cycle of length $d$ choose a basis
+at one position and transport it around the cycle. This leaves $d-1$
+identities and a single return map, the cycle product up to conjugacy.
+Each product has $m^{d-1}$ preimages. We therefore iterate over
+conjugacy classes for each cycle, weighting by class size and the
+number of preimages. Binary elimination applied to the images of the
+64 basis tensors under $g-I$ gives the following averages over $G^3$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Permutation type & Multiplicity & Mean number of fixed tensors\\
+\midrule
+Identity & 1 & $2\,295\,780$\\
+Transposition & 3 & $23\,624$\\
+Three-cycle & 2 & $1\,005$\\
+\bottomrule
+\end{tabular}
+\end{center}
+By Burnside's lemma the number of nonzero orbits is
+\[
+ (2\,295\,780+3\cdot23\,624+2\cdot1\,005)/6-1=394\,776.
+\]
+
+\subsection{Separating the representatives}
+The program \texttt{distinct.cpp} separates the rows using invariants.
+Only one implication is required. Equivalent tensors must receive
+equal values at every test. A collision between two inequivalent
+tensors would leave a tie for the next test.
+
+View the tensor as a form on three dual spaces. Color the 15 nonzero
+points on each axis by a function of the kernel size of the corresponding
+matrix slice. The two orientations give the same kernel size since the
+slices are square. Keep color zero at the zero vector.
+If $v$ gives the current colors, update the color of each nonzero $x$
+by a fixed function of its color and the two sums
+\[
+ \sum_{y\ne0} v(y)v(x+y),\qquad
+ \sum_{\substack{y,z\ne0\\T(x,y,z)=1}}v(y)v(z).
+\]
+Here $y$ in the first sum lies on the axis of $x$. In the second
+sum $y,z$ lie on the two other axes, with arguments placed in their
+original positions. The program evaluates the inner sum over $z$
+first. Both rules commute with changes of dual coordinates and
+permutations of axes. Sum the colors within each axis, apply the
+same function to each sum and add the three results. This is invariant.
+
+The first test uses one update. Further tests start from the coloring
+after two updates and mark an ordered tuple of points by adding
+constants depending on their positions in the tuple. We sum a fixed
+function of the resulting value over all tuples of the indicated
+kind. The families are all single points, all ordered pairs allowing
+repetitions, and all ordered triples on three distinct axes. Each
+family is preserved by the group. After marking, the three tests use
+two, three and three further updates, respectively. All arithmetic
+on colors is modulo $2^{64}$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Marked points & Rows tested & Rows still tied\\
+\midrule
+None & $394\,776$ & $1\,935$\\
+One & $1\,935$ & 20\\
+Two & 20 & 6\\
+Three & 6 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final zero proves that the rows are pairwise inequivalent.
+Together with the count this proves coverage. The reasoning does
+not require a probabilistic assumption about the color functions.
+
+\subsection{Upper bounds and slice ranks}
+The program \texttt{cover.py} reconstructs all 64 entries of every
+row by summing the supplied simple tensors. Let $L$ be the length
+after dropping zero terms. We get $R\le L\le9$. We compute the three
+flattening ranks by binary elimination. For each small format in
+Proposition~\ref{data}, take all rows whose sorted flattening
+dimensions fit coordinatewise in that format. Their lengths satisfy
+the stated bounds. These bounds apply to every tensor of the smaller
+format by padding, coverage and projection onto the concise spaces.
+
+Exactly 556 rows have $L=9$, all with flattening ranks $(4,4,4)$.
+Every tensor of rank nine in $444$ must be represented among them.
+The file \texttt{rank9.csv} is checked against this full list, including
+the representatives and decompositions.
+For each of the $556\cdot3\cdot15=25\,020$ slices,
+\texttt{support.py} computes the matrix rank by elimination.
+For $h=3$ it tests whether the three functionals sum to zero and
+compares their slice images on both remaining axes.
+The following counts summarize the tests. Row numbers start at zero.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$h$ & 0 & 1 & 2 & 3\\
+\midrule
+Number of axes & $1\,554$ & 99 & 3 & 12\\
+Maximum $j$ & 9 & 6 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each of the three axes with $h=2$ has $j=1$. All twelve axes with $h=3$
+pass both tests. For every pair of axes with $h=1$ in the same row
+the smaller $j$ is at most four. Eight rows have an axis with $h\ge2$.
+Among the other 548 rows the minimum in Proposition~\ref{data}(4)
+is 24, attained at rows $3532,3587,4130,4131$.
+These tests are invariant under changes of basis and permutations of
+axes. In particular no restriction is imposed on the order of the axes
+of one summand relative to the other. This proves Proposition~\ref{data}.
+
+As a second check, \texttt{profiles.py} computes the slice ranks
+from image cardinalities by evaluating on all sixteen vectors.
+It also checks the nine-term sums and all four profile properties.
+Its embedded rows let one repeat this part without the full arrays.
+
+\subsection{Checking the exact ranks}
+For completeness we verify that $L$ gives the true rank on every
+orbit. Set $L(0)=0$. For each of the indicated representatives $T$,
+\texttt{lengths.cpp} checks all $15^3=3375$ nonzero simple tensors
+$D$ for the following conditions.
+\begin{align*}
+ 1\le L(T)\le6 &\ \Longrightarrow\ L(T+D)\le L(T)+1,\\
+ L(T)=9 &\ \Longrightarrow\ L(T+D)\ge8.
+\end{align*}
+These tests use $5\,329$ and $556$ representatives, respectively,
+giving $19\,861\,875$ additions. The program handles $T+D=0$
+before looking up a nonzero orbit. This occurs only for a simple
+$T=D$. For other sums the invariant tests can stop as soon as every
+remaining candidate satisfies the required inequality. Coverage
+ensures that the true row is among the candidates.
+The group permutes the simple tensors, so the checks apply on
+the entire space.
+
+All nonzero simple tensors belong to one orbit and the arrays
+provide a length-one formula for it. Hence the step from zero
+increases $L$ by one. A step from seven to nine is impossible by
+the second test in reverse, since $(T+D)+D=T$. At eight and nine
+the upper bound nine suffices. Thus adding any simple tensor
+increases $L$ by at most one. Following a shortest decomposition
+from zero gives $L\le R$, proving equality. In particular, any
+pair among the 556 representatives has direct sum of rank eighteen.
+
+\section{A slice criterion beyond rank nine}\label{other}
+The projection argument also applies when the second summand is
+unrestricted and a lower bound is known for the ranks of slices.
+
+\begin{prop}\label{st}
+Let $T$ be concise over $\F$ with $b=c=6$ and $R(T)\le11$.
+If every nonzero slice in $T(C^*)$ has matrix rank at least three,
+then $R(T\oplus U)=R(T)+R(U)$ for all $U$.
+\end{prop}
+\begin{proof}
+A saving would give $p+e+f<R(T)\le p+ef$ in Lemma~\ref{proj}.
+Then $e+f\ge5$, $p\le5$ and $f\le4$ since $p+e\ge6$.
+In the notation of its proof, $\dim(W\cap P)=6-f\ge2$.
+On a $k$-dimensional subspace of this intersection, each coefficient
+on the $p$ basis elements of $P$ is a linear form. Each is nonzero
+at most $2^{k-1}$ times, and each nonzero matrix uses at least
+three coefficients. Thus
+\[
+ 3(2^k-1)\le p\,2^{k-1}.
+\]
+Taking $k=2$ forces $p=5$, whence $e+f=5$ and $\{e,f\}=\{2,3\}$.
+Now $k=3$ is available and gives $21\le20$.
+\end{proof}
+
+For example, consider the six upper triangular entries of
+$AB^{\mathsf T}$ for symmetric $3\times3$ matrices $A,B$.
+This tensor is additive with every partner over $\F$.
+Indeed, fixing either input to the identity gives conciseness on
+the inputs. Write an output functional as an upper triangular
+matrix $X$. For diagonal $X$ with $t>0$ ones the slice has rank
+$t+t(3-t)\ge3$, since an off-diagonal variable contributes exactly
+when one endpoint is selected. If $X_{ij}=1$ with $i<j$, retain
+only the variables $A_{it},B_{js}$ and their symmetric counterparts.
+The resulting matrix in $t,s$ has diagonal entries one. Additional
+entries occur only off the diagonal in row $j$ or column $i$.
+Ordering $i$ first and $j$ last makes it lower triangular.
+
+For the upper bound we give the binary reduction of the
+\texttt{flip-cpd} formula used in \cite{structured}, from the
+work of Khoruzhii, Gelß and Pokutta \cite{flip}. In all three
+factors the six bits, from least significant to most significant,
+correspond to $00,01,02,11,12,22$. Each triple encodes a simple tensor.
+\[
+\begin{gathered}
+ (48,32,32),\ (4,4,63),\ (3,4,4),\ (30,16,24),\ (3,2,3),\ (4,48,4),\\
+ (6,20,30),\ (16,48,48),\ (2,30,10),\ (1,3,1),\ (10,24,8).
+\end{gathered}
+\]
+The script \texttt{triangular.py} checks all 216 coefficients and
+the 63 nonzero output functionals. Proposition~\ref{st} uses only
+the upper bound on the tensor rank.
+
+\subsection*{Reproduction}
+In the source directory run \texttt{python3 -IB verify.py} with
+Python 3.10 or later and a C++17 compiler (\texttt{g++} with OpenMP).
+The check runs offline. The standalone command
+\texttt{python3 -IB profiles.py --embedded-only} checks just the
+556 rows and their slice data. It does not certify coverage or
+lower bounds. The supplied programs verify the finite computations.
+The remaining arguments are given in the text.
+\subsection*{Use of AI tools}
+The author used Codex (OpenAI) and Gemini (Google, via Antigravity CLI)
+extensively to develop and check the proofs, write and run the verification
+scripts, search the literature, and to draft and revise the
+manuscript.\footnote{No Anthropic models or tools were used in this work.}
+The author takes sole responsibility for the proofs, computations and
+attribution of prior work.
+
+\begin{thebibliography}{11}
+\bibitem{bpr}
+J.~Buczyński, E.~Postinghel and F.~Rupniewski,
+\emph{On Strassen's rank additivity for small three-way tensors},
+SIAM J. Matrix Anal. Appl. \textbf{41} (2020), 106--133.
+\doi{10.1137/19M1243099}. \arxiv{1902.06582v2}.
+
+\bibitem{catalogue}
+K.~Khoruzhii, P.~Gelß and S.~Pokutta,
+\emph{$3\times3\times3$ and $4\times4\times4$ tensor orbits over finite fields},
+dataset, version 1.1, Zenodo, 2026.
+\doi{10.5281/zenodo.23725762}.
+
+\bibitem{flip}
+K.~Khoruzhii, P.~Gelß and S.~Pokutta,
+\emph{Faster algorithms for structured matrix multiplication via flip graph search},
+Proc. ISSAC 2026, 227--236. \doi{10.1145/3815436.3815455}.
+
+\bibitem{jli}
+J.~Li, \emph{Upper bounds on the Strassen CP rank gap and symmetric rank gap
+of third-order tensors}, preprint, 2026. \arxiv{2611.04502v1}.
+
+\bibitem{li}
+S.~Li, \emph{A counterexample to Strassen's direct sum conjecture over the
+binary field}, preprint, 2026.
+\href{https://hexagonmath.org/pdf/2612.04423v1}{Hexagon 2612.04423v1}.
+
+\bibitem{structured}
+A.~Marszałek, \emph{Tensor rank of structured matrix products with and
+without division by two}, in Machina Mundi, v1.11.1, Zenodo, 2026.
+\doi{10.5281/zenodo.25737575}.
+
+\bibitem{projection}
+A.~R.~Pullagurla, \emph{Removing a rank-one slice along a minimum cover
+need not lower the rank of a tensor direct sum; deletion-free bounds on savings},
+preprint, version 2, 23 December 2026.
+\doi{10.5281/zenodo.25571820}.
+
+\bibitem{eight}
+A.~R.~Pullagurla, \emph{Strassen's rank additivity holds over every field when
+one tensor has rank at most eight, with exact binary ranks and Waring thresholds},
+preprint, version 2, 24 December 2026.
+\doi{10.5281/zenodo.25586963}.
+
+\bibitem{rup}
+F.~Rupniewski, \emph{Strassen's rank additivity for small tensors, including
+tensors of rank less or equal 7}, Linear Algebra Appl. \textbf{698} (2024),
+448--478. \doi{10.1016/j.laa.2024.06.016}.
+
+\bibitem{shitov}
+Y.~Shitov, \emph{Counterexamples to Strassen's direct sum conjecture},
+Acta Math. \textbf{222} (2019), 363--379.
+\doi{10.4310/ACTA.2019.v222.n2.a3}.
+
+\bibitem{yang}
+J.~Yang, \emph{Maximal rank of $4\times4\times4$ and $k\times4\times3$
+tensors over $\F$}, preprint, 2026. \arxiv{2609.05648}.
+\end{thebibliography}
+\end{document}

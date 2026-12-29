@@ -1,0 +1,8 @@
+GL(4,2) order 20160 classes 14
+class sizes [1, 105, 112, 210, 1120, 1260, 1344, 1344, 1344, 1680, 2520, 2880, 2880, 3360]
+identity fixed-point sum per permutation 18810565481594880000 average 2295780
+transposition fixed-point sum per permutation 193564191227904000 average 23624
+3-cycle fixed-point sum per permutation 8234507796480000 average 1005
+fixed-point sum 19407727070871552000 group order 49161240576000
+all orbits 394777
+nonzero orbits 394776

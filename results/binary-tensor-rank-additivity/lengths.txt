@@ -1,0 +1,8 @@
+source length 1 rows 1 additions 3375
+source length 2 rows 2 additions 6750
+source length 3 rows 8 additions 27000
+source length 4 rows 37 additions 124875
+source length 5 rows 284 additions 958500
+source length 6 rows 4997 additions 16864875
+source length 9 rows 556 additions 1876500
+total additions 19861875 failures 0

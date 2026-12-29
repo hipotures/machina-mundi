@@ -1,0 +1,3 @@
+st3 11 products checked on 216 coefficients
+st3 output slice ranks [(3, 18), (4, 31), (5, 14)]
+st3 criterion for all ranks through 11 checked

@@ -1,0 +1,11 @@
+d 2 minimum -36 at [(4, 1, 1)]
+d 3 minimum 23 at [(7, 2, 2)]
+d 4 minimum 36 at [(8, 2, 2), (10, 3, 3), (12, 4, 4)]
+rows 556 axes 1668 contractions 25020
+axis types [((0, 0), 9), ((0, 2), 21), ((0, 3), 58), ((0, 4), 185), ((0, 5), 452), ((0, 6), 565), ((0, 7), 223), ((0, 8), 37), ((0, 9), 4), ((1, 0), 2), ((1, 1), 1), ((1, 2), 25), ((1, 3), 32), ((1, 4), 35), ((1, 5), 2), ((1, 6), 2), ((2, 1), 3), ((3, 0), 12)]
+3-subspaces 25020 distinct cases up to GL(3,2) 24
+length 10 cap 7 possible weights 519 surviving marked patterns 0
+length 11 cap 6 possible weights 1464 surviving marked patterns 0
+Section 5, rows with some h >= 2 8
+Section 6, all h <= 1 548 minimum three-axis sum 24
+All profile conditions verified.

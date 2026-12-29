@@ -5,7 +5,7 @@ The catalog links to each preprint or software release and identifies the eviden
 
 **Author:** Andrzej Marszałek (Independent Researcher, ORCID
 [0009-0006-6148-2965](https://orcid.org/0009-0006-6148-2965)) ·
-**License:** CC0 1.0 (public domain), except for [adapted graph code](results/cubic-bipartite-power-of-two-cycles/src/LICENSE) and [third-party matrix product schemes](results/structured-matrix-products-char2-separations/data/certificates-2026-12-28/witnesses/LICENSE-MIT-flip-cpd), which retain their MIT licenses ·
+**License:** CC0 1.0 (public domain), except for [adapted graph code](results/cubic-bipartite-power-of-two-cycles/src/LICENSE) and [third-party matrix product schemes](results/structured-matrix-products-char2-separations/data/certificates-2026-12-28/witnesses/LICENSE-MIT-flip-cpd), which retain their MIT licenses, and [binary tensor orbit data and derived tables](results/binary-tensor-rank-additivity/README.md#data-and-attribution), licensed under CC BY 4.0 ·
 [![verify](https://github.com/hipotures/machina-mundi/actions/workflows/verify.yml/badge.svg)](https://github.com/hipotures/machina-mundi/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24588312.svg)](https://doi.org/10.5281/zenodo.24588312)
 
@@ -16,6 +16,7 @@ Use the preprint DOI to cite an individual paper.
 
 | Problem | Result | Date and release | Category | Artifacts |
 |---|---|---|:-:|---|
+| [Tensor rank and direct sums](#tensor-rank-and-direct-sums) | [Additivity of Tensor Rank over the Binary Field through Rank Nine](results/binary-tensor-rank-additivity/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25759585) | Proof + Python + C++ | [PDF](results/binary-tensor-rank-additivity/paper.pdf) · [TeX](results/binary-tensor-rank-additivity/paper.tex) · [Verifier](results/binary-tensor-rank-additivity/verify.py) · [Checks](results/binary-tensor-rank-additivity/README.md#verification) |
 | [Tensor rank over local rings](#tensor-rank-over-local-rings) | [An Unbounded Tensor Rank Separation Between Mixed and Equal Characteristic](results/tensor-rank-mixed-equal-characteristic/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25753711) | Proof | [PDF](results/tensor-rank-mixed-equal-characteristic/paper.pdf) · [TeX](results/tensor-rank-mixed-equal-characteristic/paper.tex) · [Python](results/tensor-rank-mixed-equal-characteristic/run.py) · [Checks](results/tensor-rank-mixed-equal-characteristic/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Symmetric Left Multiplication with One Linear Constraint over Semilocal Rings](results/symmetric-matrix-products-semilocal/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25739725) | Proof | [PDF](results/symmetric-matrix-products-semilocal/paper.pdf) · [TeX](results/symmetric-matrix-products-semilocal/paper.tex) · [Python](results/symmetric-matrix-products-semilocal/check_hyperplanes.py) · [Checks](results/symmetric-matrix-products-semilocal/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Tensor Rank Lower Bounds for Symmetric and Patterned Matrix Products](results/structured-matrix-products-uniform-bounds/) | **29 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25739178) | Proof | [PDF](results/structured-matrix-products-uniform-bounds/paper.pdf) · [TeX](results/structured-matrix-products-uniform-bounds/paper.tex) · [Python](results/structured-matrix-products-uniform-bounds/check_patterns.py) · [Checks](results/structured-matrix-products-uniform-bounds/README.md#verification) |
@@ -39,7 +40,8 @@ as a tree, and figures from the collection.
 
 **Proof** indicates a written proof with optional computational checks.
 **Proof + Python** indicates a written argument that depends on a reproducible exact Python calculation.
-These four standalone preprints have no Lean formalization.
+**Proof + Python + C++** marks a proof using exact computations in both languages.
+These five standalone preprints have no Lean formalization.
 
 **Categories.** **A**: every claim is proved by the Lean kernel; no external
 computation is trusted. **B**: computer-assisted; Lean proves the reductions
@@ -55,6 +57,23 @@ Each result has a folder under `results/`. Formalized results have corresponding
 Newest first · [Back to the catalog](#catalog)
 
 <table>
+<tr>
+<td width="42%" valign="top"><a href="results/binary-tensor-rank-additivity/paper.pdf"><img src="assets/binary-tensor-rank-additivity/page1.png" alt="First page of Additivity of Tensor Rank over the Binary Field through Rank Nine"></a></td>
+<td valign="top">
+
+### [Additivity of Tensor Rank over the Binary Field through Rank Nine](results/binary-tensor-rank-additivity/paper.pdf)
+
+**29 Dec 2026** · Tensor rank and direct sums · Proof + Python + C++ · 10 pages ·
+[Zenodo preprint v1, DOI 10.5281/zenodo.25759585](https://doi.org/10.5281/zenodo.25759585)
+
+Can the direct sum of two rank-nine three-way tensors over the binary field be written as a sum of seventeen simple tensors? Their direct sum **always has rank eighteen**, even when the two tensors are different.
+
+A decomposition with seventeen terms would produce six binary linear codes. Counting pairs of codewords with disjoint supports gives a contradiction. The proof uses exact checks on a catalogue of 4 × 4 × 4 tensors. A separate computation verifies the ranks of all **394,776 nonzero orbits**.
+
+[PDF](results/binary-tensor-rank-additivity/paper.pdf) · [TeX](results/binary-tensor-rank-additivity/paper.tex) · [Verification](results/binary-tensor-rank-additivity/README.md#verification) · [Standalone slice check](results/binary-tensor-rank-additivity/profiles.py)
+
+</td>
+</tr>
 <tr>
 <td width="42%" valign="top"><a href="results/tensor-rank-mixed-equal-characteristic/paper.pdf"><img src="assets/tensor-rank-mixed-equal-characteristic/page1.png" alt="First page of An Unbounded Tensor Rank Separation Between Mixed and Equal Characteristic"></a></td>
 <td valign="top">
@@ -461,6 +480,14 @@ the Lean kernel; `#print axioms` shows only `propext`, `Classical.choice`,
 
 ---
 
+## Tensor rank and direct sums
+
+For three-way tensors over 𝔽₂, [the preprint](https://doi.org/10.5281/zenodo.25759585) proves that the rank of the direct sum equals the sum of the ranks whenever **one rank is at most eight** or **both ranks are at most nine**. A counterexample using two copies of the same tensor therefore requires rank at least ten per copy.
+
+The [full verification](results/binary-tensor-rank-additivity/README.md#verification) combines an orbit count with a test that separates all representatives. It reconstructs the supplied decompositions and checks the slice conditions used in the proof. The [standalone Python script](results/binary-tensor-rank-additivity/profiles.py) checks 25,020 slices on the 556 rank-nine representatives using embedded data. The full verification also establishes completeness and exact ranks.
+
+---
+
 ## Tensor rank over local rings
 
 Let R be a commutative local ring of length two with residue field k and maximal ideal generated by π. Among tensors T over k for which πT has rank at most r over R, what is the largest possible rank of T over k?
@@ -645,7 +672,8 @@ Every push runs [`verify.yml`](.github/workflows/verify.yml):
    all 13 strict-closure JSON manifests, acyclic `m0 → m1` predecessor chains,
    and 11 witness SHA-256 digests offline via `check_manifests.py`.
 5. **Standalone preprints.** The `preprints` job checks the file digests and runs
-   twelve Python checks, including the five local-ring checks and the exact minor calculation for `sw₃`.
+   the checks for all five papers. These include the five local-ring checks, the exact
+   minor calculation for `sw₃` and the Python and C++ verifiers for binary tensor additivity.
    The verification sections in the individual folders describe the scope of each check.
 
 To reproduce locally:

@@ -1,0 +1,27 @@
+CSV matches all embedded row indices, tensors and witnesses
+Lines of rank-two slices for axes of type (3,0)
+  row 3146 axis A line 4,8,12 common image on BC
+  row 3146 axis B line 4,8,12 common image on CA
+  row 3146 axis C line 4,8,12 common image on AB
+  row 3148 axis A line 4,8,12 common image on BC
+  row 3148 axis B line 4,8,12 common image on CA
+  row 3148 axis C line 4,8,12 common image on AB
+  row 3185 axis A line 4,8,12 common image on B
+  row 3185 axis B line 4,8,12 common image on A
+  row 3203 axis A line 4,8,12 common image on B
+  row 3203 axis B line 4,8,12 common image on A
+  row 3257 axis A line 4,8,12 common image on B
+  row 3257 axis B line 4,8,12 common image on A
+Axis types (h,j) and counts [((0, 0), 9), ((0, 2), 21), ((0, 3), 58), ((0, 4), 185), ((0, 5), 452), ((0, 6), 565), ((0, 7), 223), ((0, 8), 37), ((0, 9), 4), ((1, 0), 2), ((1, 1), 1), ((1, 2), 25), ((1, 3), 32), ((1, 4), 35), ((1, 5), 2), ((1, 6), 2), ((2, 1), 3), ((3, 0), 12)]
+Rows with h >= 2 on some axis 8
+  row 3146 types A,B,C [(3, 0), (3, 0), (3, 0)]
+  row 3148 types A,B,C [(3, 0), (3, 0), (3, 0)]
+  row 3185 types A,B,C [(3, 0), (3, 0), (1, 6)]
+  row 3203 types A,B,C [(3, 0), (3, 0), (0, 9)]
+  row 3257 types A,B,C [(3, 0), (3, 0), (1, 6)]
+  row 3709 types A,B,C [(2, 1), (1, 4), (1, 4)]
+  row 6543 types A,B,C [(2, 1), (0, 7), (0, 7)]
+  row 31944 types A,B,C [(2, 1), (0, 7), (0, 7)]
+Rows with h <= 1 on every axis 548
+Minimum score 24 at rows [3532, 3587, 4130, 4131]
+PASS. Verified 556 nine-term sums, 25020 slices and all four conditions.

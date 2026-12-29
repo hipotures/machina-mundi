@@ -1,0 +1,5 @@
+round 0 tested 394776 tied rows 1935
+round 1 tested 1935 tied rows 20
+round 2 tested 20 tied rows 6
+round 3 tested 6 tied rows 0
+inequivalent nonzero tensors 394776
