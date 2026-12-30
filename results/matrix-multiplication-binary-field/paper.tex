@@ -33,17 +33,17 @@ pdfauthor={Andrzej Marszałek},pdfsubject={Bilinear complexity and tensor rank}]
 \author[A. Marszałek]{Andrzej Marszałek\texorpdfstring{\,\orcidlink{0009-0006-6148-2965}}{}}
 \address{Independent Researcher}
 \urladdr{\url{https://github.com/hipotures/machina-mundi}}
-\date{Version 1 \enspace\textperiodcentered\enspace 30 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25776718}{doi:10.5281/zenodo.25776718}}
+\date{Version 2 \enspace\textperiodcentered\enspace 30 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25792310}{doi:10.5281/zenodo.25792310}}
 \subjclass[2020]{15A69, 68Q17, 68Q25}
 \keywords{Tensor rank, matrix multiplication, bilinear complexity, binary field, matrix spaces}
 \begin{abstract}
-We study ordinary bilinear formulas for multiplying two square matrices over
-the two-element field. We show directly that the lower limit of
-the rank divided by $n^2$ exceeds $3$. A finite check with integer arithmetic
-shows that the same lower limit exceeds $3.112$. The main ingredients are a
-compression lemma for matrix spaces of small average rank and an exterior
-power bound that counts the cost of a projection and its kernel together.
-We keep track of the terms lost under successive projections and use both orientations of a single low-rank slice.
+Let $r_n$ be the ordinary bilinear rank of multiplying two $n\times n$
+matrices over the two-element field. We prove directly that
+$\liminf_{n\to\infty} r_n/n^2>3$. A finite calculation with integer arithmetic
+shows that this lower limit exceeds $3.112$. We use a compression lemma for matrix
+spaces of small average rank and an exterior power estimate for a
+projection and its kernel. The accompanying Lean~4 proof verifies the
+bound, including the finite calculation, and its extension to the integers.
 \end{abstract}
 \maketitle
 
@@ -934,6 +934,89 @@ $Y,Y_d$. This assignment gives an upper bound on the threshold of
 the listed scalar conditions. It makes no assertion about the existence
 of matrices with these parameters, or an upper bound on bilinear rank.
 The exact threshold over all branches remains open.
+
+\section*{Formal verification in Lean 4}
+The \href{https://zenodo.org/records/25792310/files/matrix-multiplication-binary-field-source.zip}{source archive}
+contains a Lean proof of Theorem~\ref{main} and Corollary~2.
+The proof starts with arbitrary bilinear formulas and includes the finite
+cover of Section~\ref{cover}. The optimization in Section~9 is separate
+and lies outside the formalization.
+
+\subsection*{The statements}
+In \cl{BinaryMM/Formula.lean} a formula of length $r$ consists of two lists
+of linear forms and a list of output matrices. It must compute $AB$ for
+every pair $A,B$. The definition of \cl{rank} takes the least such $r$.
+The theorem \cl{rank\_eq\_trilinear} identifies the condition
+$r_n\le r$ with the existence of a formula of length $r$ over $\F$
+in the notation of \eqref{formula}.
+
+In \cl{BinaryMM/Main.lean}, the theorem \cl{binary\_liminf} asserts
+$389/125<R$ without hypotheses. We take the lower limit in the extended
+nonnegative reals to allow $R=+\infty$. The following Lean example
+checks the precise statement against the theorem.
+{\small
+\begin{verbatim}
+import BinaryMM.Main
+
+example :
+    ENNReal.ofReal ((389 : Real) / 125) <
+      Filter.liminf (fun n : Nat =>
+        ENNReal.ofReal ((BinaryMM.rank (ZMod 2) n : Real) / n^2))
+        Filter.atTop :=
+  BinaryMM.binary_liminf
+\end{verbatim}
+}
+\noindent
+The theorems \cl{ring\_bound}
+and \cl{integer\_bound} transfer the result by applying a unital ring
+homomorphism to the coefficient identities on matrix units.
+
+\subsection*{From formulas to inequalities}
+The formal proof uses several variants of the arguments above.
+For Lemma~\ref{compression} a recursion on the probabilities of sample
+histories replaces the entropy calculation. For Lemma~\ref{koszul}
+induction on the exterior degree and the number of columns proves
+injectivity of the block operator over $\F$.
+A single ultrafilter keeps the limiting quantities for both orientations
+of the slice on the same sequence of formulas.
+
+The theorem \cl{reduction} derives the real inequalities in \cl{Limits}
+from the negation of the bound. The theorem \cl{Limits.coefficient}
+then gives the contradiction. A separate proof of $R>3$ in
+\cl{Qualitative.lean} uses no generated cover.
+
+\newpage
+\subsection*{Checking the finite cover}
+A split at an integer midpoint gives two closed intervals with a common
+endpoint. In \cl{Coverage.lean} the proof that their union covers the
+parent interval applies to every real point, including points between
+grid values. The remaining estimates show that a solution of the real
+inequalities would lie in the initial box and survive every applicable
+exclusion test.
+
+The generator uses the Python checker to choose a subdivision.
+Lean checks $7\,349$ subtrees by kernel reduction with
+\cl{decide +kernel}. At each of the $7\,348$ joins, the parent box
+determines both child boxes. Combining the proofs gives
+\cl{BinaryMM.Check.covered} for the initial box.
+This declaration uses no axioms. The main theorem uses only
+\cl{propext}, \cl{Classical.choice} and \cl{Quot.sound}.
+
+\subsection*{Reproduction}
+The \cl{lean/} directory contains the project, the generated sources
+and the two expected axiom reports. With Lean~4.36.0 and the pinned
+Mathlib dependencies available, run the following commands there.
+\begin{verbatim}
+  lake build BinaryMM
+  lake env lean Audit.lean
+  lake build BinaryMM.Main
+  lake env lean FiniteAudit.lean
+\end{verbatim}
+The last command prints the statement of \cl{binary\_liminf} and
+the axiom dependencies of the main results. The
+\href{https://github.com/hipotures/machina-mundi/tree/main/results/matrix-multiplication-binary-field/lean}{project guide}
+also gives the regeneration procedure and the compiler settings used
+for the clean build.
 
 \subsection*{Use of AI tools}
 The author used Codex (OpenAI) and Gemini (Google, via Antigravity CLI)

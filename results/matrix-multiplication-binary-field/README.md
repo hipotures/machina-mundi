@@ -2,65 +2,97 @@
 
 **Andrzej Marszałek** · Independent Researcher · [ORCID](https://orcid.org/0009-0006-6148-2965)
 
-[Preprint v1, 30 December 2026](https://zenodo.org/records/25776718) ·
-[DOI 10.5281/zenodo.25776718](https://doi.org/10.5281/zenodo.25776718) ·
-[PDF](https://zenodo.org/records/25776718/files/matrix-multiplication-binary-field.pdf) · [Source ZIP](https://zenodo.org/records/25776718/files/matrix-multiplication-binary-field-source.zip) ·
-[LaTeX](paper.tex) · [Certificate](certificate-v4.py) · [Reference output](results.txt)
+[Preprint v2, 30 December 2026](https://zenodo.org/records/25792310) ·
+[DOI 10.5281/zenodo.25792310](https://doi.org/10.5281/zenodo.25792310) ·
+[PDF](https://zenodo.org/records/25792310/files/matrix-multiplication-binary-field.pdf) ·
+[Source ZIP with Lean proof](https://zenodo.org/records/25792310/files/matrix-multiplication-binary-field-source.zip)
+
+[Main theorem in Lean](lean/BinaryMM/Main.lean) · [Proof guide](lean/README.md) ·
+[LaTeX](paper.tex) · [Python certificate](certificate-v4.py) · [Reference output](results.txt)
 
 Let rₙ be the smallest number of products of linear forms needed to
 multiply two arbitrary n × n matrices over 𝔽₂. Theorem 1 proves
 **lim inf rₙ/n² > 3.112** as n tends to infinity. Corollary 2 extends
 this bound to the integers and to any commutative ring with identity
-that admits a unital surjection onto 𝔽₂. The proof gives no explicit
+that admits a unital surjection onto 𝔽₂. The argument gives no explicit
 starting order for the asymptotic inequality.
 
-## Reading the proof
+## What changed in version 2
 
-* Sections 2–6 use matrix spaces of small average rank, exterior powers
-  and a low-rank slice of a shortest formula to prove a strict gap
-  above three without computation.
-* Sections 7–8 derive further necessary inequalities. The exact finite
-  cover in Section 8 is part of the proof of the coefficient 3.112.
-* Section 9 treats one symmetric branch of the scalar inequalities.
-  The threshold on that branch gives no additional lower bound on
-  bilinear rank. The optimum over all branches remains open.
+Version 2 adds a Lean 4 proof of Theorem 1 and Corollary 2 and a guide
+to the formalization on pages 12–13. The mathematical statements, the
+arguments in Sections 1–9 and the Python certificate are unchanged from
+[version 1](https://doi.org/10.5281/zenodo.25776718).
+
+* [Formula.lean](lean/BinaryMM/Formula.lean) defines the minimum length
+  of a bilinear formula for the product of two arbitrary matrices.
+* [Qualitative.lean](lean/BinaryMM/Qualitative.lean) proves a strict gap
+  above three without using the finite cover.
+* [Reduction.lean](lean/BinaryMM/Reduction.lean) derives the necessary
+  real inequalities from a hypothetical failure of the main bound.
+  [Finite.lean](lean/BinaryMM/Finite.lean) uses the verified cover to
+  rule out a solution. The proof of the bound starts from the matrix
+  problem and includes the integer rounding arguments in Section 8.
+* Section 9 treats one symmetric branch of the inequalities. This
+  separate optimization lies outside the formalization and supplies
+  no additional bound on bilinear rank.
 
 ## Verification
 
-Run the following commands in this directory with Python 3.10 or later.
-The checker uses only the standard library. Leave assertions enabled.
-
-~~~sh
-python3 -IB certificate-v4.py
-~~~
-
-The script covers closed boxes with outward rounding in integer arithmetic.
-It visits 64,617 outer nodes, performs 359,237 inner tests and records
-127,317 exclusions in the completed cover. It also checks two rational
-signs for Section 9. The file name preserves the identifier of the checker
-used during review. These computations assume the mathematical reduction
-in the paper. They do not constitute a formal verification of the proof.
-
-To compare the complete output and check file integrity with standard
-Unix tools and GNU coreutils, run
+First check the files from the directory containing this README.
 
 ~~~sh
 sha256sum --check SHA256SUMS.txt
-python3 -IB certificate-v4.py > reproduced.txt
-diff -u results.txt reproduced.txt
 ~~~
+
+### Lean proof
+
+Install elan and use the pinned toolchain and Mathlib revision in
+[lean/](lean/). The archive contains all generated sources. The first
+command below fetches the dependency cache for a new installation.
+The build itself can run offline once the dependencies are available.
+
+~~~sh
+cd lean
+lake exe cache get
+export LEAN_NUM_THREADS=2
+lake build BinaryMM
+lake env lean Audit.lean
+lake build BinaryMM.Main
+lake env lean FiniteAudit.lean
+cd ..
+~~~
+
+The last audit prints the type of `BinaryMM.binary_liminf` and the
+axiom dependencies of the main declarations. See the [proof guide](lean/README.md)
+for the expected outputs, generator, clean build details and resource settings.
+
+### Standalone Python certificate
+
+Run with Python 3.10 or later and assertions enabled. Only the standard
+library is required.
+
+~~~sh
+python3 -IB certificate-v4.py | diff -u results.txt -
+~~~
+
+The checker visits 64,617 outer nodes, performs 359,237 inner tests and
+records 127,317 exclusions in the completed cover. It also checks two
+rational signs for Section 9. The Python check assumes the mathematical
+reduction. The Lean proof verifies that reduction and checks the cover
+using kernel computation. The script name preserves its review identifier.
 
 ## Typesetting and license
 
-Run <code>tectonic paper.tex</code> with the TeX bundle available.
-The bibliography is included in the source. The Python check requires
-no TeX installation. The source ZIP omits the separately supplied PDF.
-The checksum manifest in the ZIP covers the source files. The repository
-manifest also covers the PDF.
+Run `tectonic paper.tex` with the TeX bundle available. The bibliography
+is included in the source. The Zenodo ZIP contains the source files and
+their SHA-256 manifest. The PDF is a separate download. The repository
+manifest includes the PDF.
 
-The author dedicates the paper, certificate and reference output to the
-public domain under [CC0 1.0](LICENSE).
+The author dedicates the paper, Lean sources, verification scripts and
+reference outputs to the public domain under [CC0 1.0](LICENSE).
+External dependencies retain their respective licenses.
 
 ## Citation
 
-Andrzej Marszałek (2026). *Breaking the 3n² barrier for matrix multiplication over the binary field by elementary methods*. Version 1. Zenodo. [10.5281/zenodo.25776718](https://doi.org/10.5281/zenodo.25776718).
+Andrzej Marszałek (2026). *Breaking the 3n² barrier for matrix multiplication over the binary field by elementary methods*. Version 2. Zenodo. [10.5281/zenodo.25792310](https://doi.org/10.5281/zenodo.25792310).

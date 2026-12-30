@@ -1,0 +1,17 @@
+'BinaryMM.Check.covered' does not depend on any axioms
+'BinaryMM.Check.no_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryMM.Check.SliceData.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryMM.Check.SliceData.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryMM.Check.ScalarData.localTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryMM.Check.exclude_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryMM.Limits.coefficient {R k t u p q h r rd x z : ℝ} {s d : BinaryMM.Check.Side}
+  (a : BinaryMM.Limits k t u p q h r rd x z s d) (hk : k = R / 2 - 1) : 389 / 125 < R
+'BinaryMM.Limits.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryMM.binary_liminf :
+  ENNReal.ofReal (389 / 125) <
+    Filter.liminf (fun n => ENNReal.ofReal (↑(BinaryMM.rank (ZMod 2) n) / ↑n ^ 2)) Filter.atTop
+'BinaryMM.rank_eq_trilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryMM.binary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryMM.binary_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryMM.ring_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryMM.integer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -16,7 +16,7 @@ Use the preprint DOI to cite an individual paper.
 
 | Problem | Result | Date and release | Category | Artifacts |
 |---|---|---|:-:|---|
-| [Matrix multiplication](#matrix-multiplication) | [Breaking the 3n² Barrier for Matrix Multiplication over the Binary Field by Elementary Methods](results/matrix-multiplication-binary-field/) | **30 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25776718) | Proof + Python | [PDF](results/matrix-multiplication-binary-field/paper.pdf) · [TeX](results/matrix-multiplication-binary-field/paper.tex) · [Certificate](results/matrix-multiplication-binary-field/certificate-v4.py) · [Checks](results/matrix-multiplication-binary-field/README.md#verification) |
+| [Matrix multiplication](#matrix-multiplication) | [Breaking the 3n² Barrier for Matrix Multiplication over the Binary Field by Elementary Methods](results/matrix-multiplication-binary-field/) | **30 Dec 2026**<br>[Preprint v2 · DOI](https://doi.org/10.5281/zenodo.25792310) | Proof + Lean 4 | [PDF](results/matrix-multiplication-binary-field/paper.pdf) · [TeX](results/matrix-multiplication-binary-field/paper.tex) · [Lean proof](results/matrix-multiplication-binary-field/lean/BinaryMM/Main.lean) · [Certificate](results/matrix-multiplication-binary-field/certificate-v4.py) · [Checks](results/matrix-multiplication-binary-field/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Lower Bounds for Multiplying Two Symmetric Matrices over Finite Fields](results/symmetric-products-finite-fields/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25769996) | Proof + Python | [PDF](results/symmetric-products-finite-fields/paper.pdf) · [TeX](results/symmetric-products-finite-fields/paper.tex) · [Calculator](results/symmetric-products-finite-fields/bounds.py) · [Checks](results/symmetric-products-finite-fields/README.md#verification) |
 | [Tensor rank and direct sums](#tensor-rank-and-direct-sums) | [Additivity of Tensor Rank over the Binary Field through Rank Nine](results/binary-tensor-rank-additivity/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25759585) | Proof + Python + C++ | [PDF](results/binary-tensor-rank-additivity/paper.pdf) · [TeX](results/binary-tensor-rank-additivity/paper.tex) · [Verifier](results/binary-tensor-rank-additivity/verify.py) · [Checks](results/binary-tensor-rank-additivity/README.md#verification) |
 | [Tensor rank over local rings](#tensor-rank-over-local-rings) | [An Unbounded Tensor Rank Separation Between Mixed and Equal Characteristic](results/tensor-rank-mixed-equal-characteristic/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25753711) | Proof | [PDF](results/tensor-rank-mixed-equal-characteristic/paper.pdf) · [TeX](results/tensor-rank-mixed-equal-characteristic/paper.tex) · [Python](results/tensor-rank-mixed-equal-characteristic/run.py) · [Checks](results/tensor-rank-mixed-equal-characteristic/README.md#verification) |
@@ -43,7 +43,8 @@ as a tree, and figures from the collection.
 **Proof** indicates a written proof with optional computational checks.
 **Proof + Python** indicates a written argument that depends on a reproducible exact Python calculation.
 **Proof + Python + C++** marks a proof using exact computations in both languages.
-These seven standalone preprints have no Lean formalization.
+**Proof + Lean 4** indicates that Lean verifies the main bound and its corollary, including the finite calculation.
+Of the seven standalone preprints, the binary matrix multiplication paper includes a Lean formalization.
 
 **Categories.** **A**: every claim is proved by the Lean kernel; no external
 computation is trusted. **B**: computer-assisted; Lean proves the reductions
@@ -52,7 +53,7 @@ outside Lean and is reproducible from the published code. **C**: a computation
 over published lists of graphs; every positive answer is an explicit object
 checked by a separately written program, and no Lean is involved.
 
-Each result has a folder under `results/`. Formalized results have corresponding libraries under `lean/`.
+Each result has a folder under `results/`. The binary matrix multiplication paper has its own [Lean project](results/matrix-multiplication-binary-field/lean/). The collection libraries are under `lean/`.
 
 ## Papers
 
@@ -65,14 +66,14 @@ Newest first · [Back to the catalog](#catalog)
 
 ### [Breaking the 3n² Barrier for Matrix Multiplication over the Binary Field by Elementary Methods](results/matrix-multiplication-binary-field/paper.pdf)
 
-**30 Dec 2026** · Matrix multiplication · Proof + Python · 12 pages ·
-[Zenodo preprint v1, DOI 10.5281/zenodo.25776718](https://doi.org/10.5281/zenodo.25776718)
+**30 Dec 2026** · Matrix multiplication · Proof + Lean 4 · 13 pages ·
+[Zenodo preprint v2, DOI 10.5281/zenodo.25792310](https://doi.org/10.5281/zenodo.25792310)
 
 How many products of linear forms does it take to multiply two arbitrary n × n matrices over 𝔽₂? If rₙ is the least number, the paper proves **lim inf rₙ/n² > 3.112**. Reduction modulo two gives the same lower bound over the integers.
 
-A written proof gives a strict gap above three. An exact Python calculation establishes the coefficient 3.112 by excluding 127,317 regions of the parameter space.
+Version 2 adds a Lean 4 proof from the definition of bilinear rank through the finite calculation for 3.112. A separate Lean proof establishes a strict gap above three without the finite calculation.
 
-[PDF](results/matrix-multiplication-binary-field/paper.pdf) · [TeX](results/matrix-multiplication-binary-field/paper.tex) · [Certificate](results/matrix-multiplication-binary-field/certificate-v4.py) · [Checks](results/matrix-multiplication-binary-field/README.md#verification)
+[PDF](results/matrix-multiplication-binary-field/paper.pdf) · [TeX](results/matrix-multiplication-binary-field/paper.tex) · [Lean proof](results/matrix-multiplication-binary-field/lean/BinaryMM/Main.lean) · [Certificate](results/matrix-multiplication-binary-field/certificate-v4.py) · [Checks](results/matrix-multiplication-binary-field/README.md#verification)
 
 </td>
 </tr>
@@ -518,9 +519,9 @@ the Lean kernel; `#print axioms` shows only `propext`, `Classical.choice`,
 
 ## Matrix multiplication
 
-[The preprint](https://doi.org/10.5281/zenodo.25776718) studies ordinary bilinear rank for two unrestricted square matrices over the binary field. It relates the average rank in a matrix space to restrictions on its rows and columns. Exterior powers then bound the cost of a projection and its kernel together.
+[The preprint](https://doi.org/10.5281/zenodo.25792310) studies ordinary bilinear rank for two unrestricted square matrices over the binary field. It relates the average rank in a matrix space to restrictions on its rows and columns. Exterior powers then bound the cost of a projection and its kernel together.
 
-The [certificate](results/matrix-multiplication-binary-field/certificate-v4.py) checks the finite cover used in Section 8. The threshold in Section 9 applies to a single symmetric branch of the inequalities. The proof gives no explicit starting order for the asymptotic bound.
+The [Lean project](results/matrix-multiplication-binary-field/lean/) proves Theorem 1 and Corollary 2. The kernel checks 7,349 subtrees and 7,348 joins in the cover from Section 8. The [Python certificate](results/matrix-multiplication-binary-field/certificate-v4.py) reproduces the finite calculation. Section 9 studies a single symmetric branch of the inequalities and lies outside the formalization. The proof gives no explicit starting order for the asymptotic bound.
 
 ---
 
@@ -683,7 +684,7 @@ Koszul–Young flattenings give only border rank ≥ 14 (not formalized).
 
 Every push runs [`verify.yml`](.github/workflows/verify.yml):
 
-1. **Kernel build.** `lake build` checks every Lean proof (Lean 4.36.0, no Mathlib,
+1. **Kernel build.** `lake build` checks the libraries under `lean/` (Lean 4.36.0, no Mathlib,
    about a minute for `ErdosGyarfas`, about five more for `StructuredMM`,
    about one more for `OctonionMM`).
 2. **Axiom audit.** [`scripts/check_axioms.py`](scripts/check_axioms.py) runs
@@ -717,11 +718,13 @@ Every push runs [`verify.yml`](.github/workflows/verify.yml):
    all 13 strict-closure JSON manifests, acyclic `m0 → m1` predecessor chains,
    and 11 witness SHA-256 digests offline via `check_manifests.py`.
 5. **Standalone preprints.** The `preprints` job checks the file digests and runs
-   the checks for all seven papers. These include the integer cover for binary matrix
-   multiplication, the finite-field bounds and fourteen
+   the checks for all seven papers. These include the integer cover and regeneration of the Lean
+   sources for binary matrix multiplication, the finite-field bounds and fourteen
    symmetric product formulas, the five local-ring checks, the exact
    minor calculation for `sw₃` and the Python and C++ verifiers for binary tensor additivity.
    The verification sections in the individual folders describe the scope of each check.
+   The [separate build with Mathlib](results/matrix-multiplication-binary-field/lean/README.md)
+   checks the binary matrix multiplication proof locally.
 
 To reproduce locally:
 

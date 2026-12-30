@@ -14,8 +14,10 @@ jobs:
       - name: Breaking the 3n² Barrier for Matrix Multiplication over the Binary Field by Elementary Methods
         working-directory: results/matrix-multiplication-binary-field
         run: |
-          sha256sum --check SHA256SUMS.txt
+          sha256sum --quiet --check SHA256SUMS.txt
           python3 -IB certificate-v4.py | diff -u results.txt -
+          (cd lean && python3 -IB scripts/make_cover.py)
+          sha256sum --quiet --check SHA256SUMS.txt
       - name: Lower Bounds for Multiplying Two Symmetric Matrices over Finite Fields
         working-directory: results/symmetric-products-finite-fields
         run: |
