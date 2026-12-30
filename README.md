@@ -16,6 +16,7 @@ Use the preprint DOI to cite an individual paper.
 
 | Problem | Result | Date and release | Category | Artifacts |
 |---|---|---|:-:|---|
+| [Matrix multiplication](#matrix-multiplication) | [Breaking the 3n² Barrier for Matrix Multiplication over the Binary Field by Elementary Methods](results/matrix-multiplication-binary-field/) | **30 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25776718) | Proof + Python | [PDF](results/matrix-multiplication-binary-field/paper.pdf) · [TeX](results/matrix-multiplication-binary-field/paper.tex) · [Certificate](results/matrix-multiplication-binary-field/certificate-v4.py) · [Checks](results/matrix-multiplication-binary-field/README.md#verification) |
 | [Structured matrix multiplication](#structured-matrix-multiplication) | [Lower Bounds for Multiplying Two Symmetric Matrices over Finite Fields](results/symmetric-products-finite-fields/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25769996) | Proof + Python | [PDF](results/symmetric-products-finite-fields/paper.pdf) · [TeX](results/symmetric-products-finite-fields/paper.tex) · [Calculator](results/symmetric-products-finite-fields/bounds.py) · [Checks](results/symmetric-products-finite-fields/README.md#verification) |
 | [Tensor rank and direct sums](#tensor-rank-and-direct-sums) | [Additivity of Tensor Rank over the Binary Field through Rank Nine](results/binary-tensor-rank-additivity/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25759585) | Proof + Python + C++ | [PDF](results/binary-tensor-rank-additivity/paper.pdf) · [TeX](results/binary-tensor-rank-additivity/paper.tex) · [Verifier](results/binary-tensor-rank-additivity/verify.py) · [Checks](results/binary-tensor-rank-additivity/README.md#verification) |
 | [Tensor rank over local rings](#tensor-rank-over-local-rings) | [An Unbounded Tensor Rank Separation Between Mixed and Equal Characteristic](results/tensor-rank-mixed-equal-characteristic/) | **29 Dec 2026**<br>[Preprint v1 · DOI](https://doi.org/10.5281/zenodo.25753711) | Proof | [PDF](results/tensor-rank-mixed-equal-characteristic/paper.pdf) · [TeX](results/tensor-rank-mixed-equal-characteristic/paper.tex) · [Python](results/tensor-rank-mixed-equal-characteristic/run.py) · [Checks](results/tensor-rank-mixed-equal-characteristic/README.md#verification) |
@@ -42,7 +43,7 @@ as a tree, and figures from the collection.
 **Proof** indicates a written proof with optional computational checks.
 **Proof + Python** indicates a written argument that depends on a reproducible exact Python calculation.
 **Proof + Python + C++** marks a proof using exact computations in both languages.
-These six standalone preprints have no Lean formalization.
+These seven standalone preprints have no Lean formalization.
 
 **Categories.** **A**: every claim is proved by the Lean kernel; no external
 computation is trusted. **B**: computer-assisted; Lean proves the reductions
@@ -58,6 +59,23 @@ Each result has a folder under `results/`. Formalized results have corresponding
 Newest first · [Back to the catalog](#catalog)
 
 <table>
+<tr>
+<td width="42%" valign="top"><a href="results/matrix-multiplication-binary-field/paper.pdf"><img src="assets/matrix-multiplication-binary-field/page1.png" alt="First page of Breaking the 3n² Barrier for Matrix Multiplication over the Binary Field by Elementary Methods"></a></td>
+<td valign="top">
+
+### [Breaking the 3n² Barrier for Matrix Multiplication over the Binary Field by Elementary Methods](results/matrix-multiplication-binary-field/paper.pdf)
+
+**30 Dec 2026** · Matrix multiplication · Proof + Python · 12 pages ·
+[Zenodo preprint v1, DOI 10.5281/zenodo.25776718](https://doi.org/10.5281/zenodo.25776718)
+
+How many products of linear forms does it take to multiply two arbitrary n × n matrices over 𝔽₂? If rₙ is the least number, the paper proves **lim inf rₙ/n² > 3.112**. Reduction modulo two gives the same lower bound over the integers.
+
+A written proof gives a strict gap above three. An exact Python calculation establishes the coefficient 3.112 by excluding 127,317 regions of the parameter space.
+
+[PDF](results/matrix-multiplication-binary-field/paper.pdf) · [TeX](results/matrix-multiplication-binary-field/paper.tex) · [Certificate](results/matrix-multiplication-binary-field/certificate-v4.py) · [Checks](results/matrix-multiplication-binary-field/README.md#verification)
+
+</td>
+</tr>
 <tr>
 <td width="42%" valign="top"><a href="results/symmetric-products-finite-fields/paper.pdf"><img src="assets/symmetric-products-finite-fields/page1.png" alt="First page of Lower Bounds for Multiplying Two Symmetric Matrices over Finite Fields"></a></td>
 <td valign="top">
@@ -498,6 +516,14 @@ the Lean kernel; `#print axioms` shows only `propext`, `Classical.choice`,
 
 ---
 
+## Matrix multiplication
+
+[The preprint](https://doi.org/10.5281/zenodo.25776718) studies ordinary bilinear rank for two unrestricted square matrices over the binary field. It relates the average rank in a matrix space to restrictions on its rows and columns. Exterior powers then bound the cost of a projection and its kernel together.
+
+The [certificate](results/matrix-multiplication-binary-field/certificate-v4.py) checks the finite cover used in Section 8. The threshold in Section 9 applies to a single symmetric branch of the inequalities. The proof gives no explicit starting order for the asymptotic bound.
+
+---
+
 ## Tensor rank and direct sums
 
 For three-way tensors over 𝔽₂, [the preprint](https://doi.org/10.5281/zenodo.25759585) proves that the rank of the direct sum equals the sum of the ranks whenever **one rank is at most eight** or **both ranks are at most nine**. A counterexample using two copies of the same tensor therefore requires rank at least ten per copy.
@@ -691,7 +717,8 @@ Every push runs [`verify.yml`](.github/workflows/verify.yml):
    all 13 strict-closure JSON manifests, acyclic `m0 → m1` predecessor chains,
    and 11 witness SHA-256 digests offline via `check_manifests.py`.
 5. **Standalone preprints.** The `preprints` job checks the file digests and runs
-   the checks for all six papers. These include the finite-field bounds and fourteen
+   the checks for all seven papers. These include the integer cover for binary matrix
+   multiplication, the finite-field bounds and fourteen
    symmetric product formulas, the five local-ring checks, the exact
    minor calculation for `sw₃` and the Python and C++ verifiers for binary tensor additivity.
    The verification sections in the individual folders describe the scope of each check.

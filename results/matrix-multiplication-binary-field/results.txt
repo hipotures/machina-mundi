@@ -1,0 +1,4 @@
+Outer nodes 64617 Inner trials 359237
+Exclusions 127317 {'capacity': 16558, 'coupling': 43518, 'dual coupling': 17151, 'dual projection': 4369, 'dual support': 113, 'first h': 121, 'first support': 902, 'fresh projection': 1669, 'second h': 65, 'strips': 42479, 'support range': 180, 'upper widths': 192}
+All boxes excluded through epsilon = 112000000 / 1000000000
+Symmetric branch only: 0.125936268962631 < epsilon_0 < 0.125936268962632

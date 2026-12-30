@@ -1,0 +1,969 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{lmodern}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{164968}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Breaking the 3n² barrier for matrix multiplication over the binary field by elementary methods},
+pdfauthor={Andrzej Marszałek},pdfsubject={Bilinear complexity and tensor rank}]{hyperref}
+\usepackage{orcidlink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\cl}[1]{\texttt{#1}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\begin{document}
+\title[Matrix multiplication over the binary field]{Breaking the $3n^2$ barrier for matrix multiplication\\ over the binary field by elementary methods}
+\author[A. Marszałek]{Andrzej Marszałek\texorpdfstring{\,\orcidlink{0009-0006-6148-2965}}{}}
+\address{Independent Researcher}
+\urladdr{\url{https://github.com/hipotures/machina-mundi}}
+\date{Version 1 \enspace\textperiodcentered\enspace 30 December 2026 \enspace\textperiodcentered\enspace \href{https://doi.org/10.5281/zenodo.25776718}{doi:10.5281/zenodo.25776718}}
+\subjclass[2020]{15A69, 68Q17, 68Q25}
+\keywords{Tensor rank, matrix multiplication, bilinear complexity, binary field, matrix spaces}
+\begin{abstract}
+We study ordinary bilinear formulas for multiplying two square matrices over
+the two-element field. We show directly that the lower limit of
+the rank divided by $n^2$ exceeds $3$. A finite check with integer arithmetic
+shows that the same lower limit exceeds $3.112$. The main ingredients are a
+compression lemma for matrix spaces of small average rank and an exterior
+power bound that counts the cost of a projection and its kernel together.
+We keep track of the terms lost under successive projections and use both orientations of a single low-rank slice.
+\end{abstract}
+\maketitle
+
+\section{Statement and strategy}
+Write $M=M_n(\F)$, $N=n^2$, and $\pair XC=\operatorname{tr}(X\tp C)$.
+Let $r_n$ be the least length of a formula
+\begin{equation}\label{formula}
+ \pair X{AB}=\sum_{j=1}^{r_n} a_j(A)b_j(B)c_j(X),
+ \qquad c_j(X)=\pair X{C_j},
+\end{equation}
+with linear forms on $M$. The equations hold for all $A,B,X\in M$.
+The rank of a list of forms means the dimension of its span.
+
+\begin{theorem}\label{main}
+The ordinary bilinear rank of square matrix multiplication over $\F$ satisfies
+\[
+ R:=\liminf_{n\to\infty}\frac{r_n}{n^2}>3.112.
+\]
+\end{theorem}
+\begin{corollary}
+The same bound holds for the minimum length of bilinear formulas over
+$\mathbb Z$ and over any commutative ring with identity admitting a unital
+surjection onto $\F$.
+\end{corollary}
+\begin{proof}
+Reduce the coefficients of the formula along the surjection. Each product
+of two linear forms gives at most one product over $\F$. The identity
+survives, as can also be seen by testing on pairs of matrix units.
+\end{proof}
+
+\subsection*{Context}
+Shpilka proved a $3n^2-O(n^{5/3})$ bound over $\F$ by relating the
+ranks of matrices to the weights of binary words \cite[\S\S4.1--4.2]{S}.
+We adapt that argument to arbitrary input spaces. Our use of exterior
+powers and substitutions draws on Landsberg and Ottaviani \cite{LO} and
+Landsberg \cite{L}. For the related estimate of Massarenti and Raviolo
+we refer to their corrigendum \cite{MR}. A preprint by OpenAI \cite{O}
+states a geometric border rank lower bound of $n^{9/4}$ over every field.
+That bound would imply a stronger asymptotic conclusion. Our argument
+is independent of it and concerns ordinary bilinear rank. We give no
+bound on the first $n$ at which a specified coefficient holds.
+
+\subsection*{Outline}
+A low-rank slice splits a shortest formula into nearly equal parts.
+One part computes the product on a large space of right inputs.
+Before choosing the supports we discard $o(n^2)$ dimensions so that
+the average rank controls the widths of a pair of column and row strips.
+We shorten the restricted formula twice and recover information from
+the terms removed.
+Two applications of a joint exterior power estimate then constrain the
+widths of these two strips. Section~\ref{qualitative} proves $R>3$ without
+a computer. Sections~\ref{further}--\ref{cover} quantify the gap.
+
+\newpage
+For subspaces $W,V\le\F^n$ put
+\[
+ M_W=\{B:\im B\subseteq W\},\qquad L_V=\{B:\im B\tp\subseteq V\}.
+\]
+Thus $B\in M_W+L_V$ exactly when $B(V^\perp)\subseteq W$.
+Indeed, extend the restriction to $V^\perp$ to a map with image in $W$.
+The difference vanishes on $V^\perp$. We use $f(d)=d/(1+d)$ for $d\ge0$.
+
+\section{Weights and compression}
+A polynomial over $\F$ of degree at most $D$ taking the value one takes
+that value at a point of weight at most $D$. Reduce modulo $x^2=x$ in
+each variable, collect terms and choose a monomial whose support is
+minimal under inclusion. Its support indicator makes exactly that monomial
+nonzero. We use this observation also for products of chosen minors.
+
+\begin{lemma}\label{weight}
+Let $\mu(E)$ denote the average rank in a subspace $E\le M$ under the
+uniform distribution. Every bilinear formula of length $m$ for $AB$ on
+$M\times E$ satisfies
+\[
+ m\ge\dim E+2n\mu(E)-4n^{3/2}.
+\]
+\end{lemma}
+\begin{proof}
+At a fixed $B$ at least $n\rk B$ second-input forms are active,
+by the rank of $A\mapsto AB$. The full list spans $E^*$ since
+$I_nB=B$. Choose a basis from this list as coordinates on $E$.
+For $n\ge2$ let $Q=2^d$ be the least power of two at least $\sqrt n$.
+Of $d$ independent uniform samples, every nontrivial binary sum is uniform.
+Some tuple therefore has total rank at least $(Q-1)\mu(E)$ over the
+$Q-1$ nonzero parameter vectors. For each sum fix a nonvanishing minor
+of order its rank, allowing the empty minor. Their product in the chosen
+coordinates has degree at most $n(Q-1)$. The observation above gives a
+tuple preserving all minors on which at most $n(Q-1)$ basis forms are
+ever active. Each form active somewhere is active on exactly $Q/2$
+parameters, even for a dependent tuple. Thus
+\[
+ n(Q-1)\mu(E)\le (Q/2)(m-\dim E+n(Q-1)).
+\]
+Use $\sqrt n\le Q<2\sqrt n$ and $\mu(E)\le n$. For $n=1$ the result is immediate.
+\end{proof}
+
+\begin{lemma}\label{compression}
+For every $T\le M$ there exist $W,V\le\F^n$ with
+\[
+ \dim W+\dim V\le\mu(T)+O(n^{2/3}),\qquad
+ \codim_T\big(T\cap(M_W+L_V)\big)=O(n^{5/3}).
+\]
+The two spaces can be taken inside the respective column and row spans of $T$.
+\end{lemma}
+\begin{proof}
+Put $m=\lceil n^{2/3}\rceil$. Take $B$ uniform in $T$. Conditional on $B$,
+sample $X_1,\ldots,X_{m+1}$ independently and uniformly from $\ker B$.
+Write $P_j=(X_1,\ldots,X_j)$, $T_j=\{A\in T:AX_i=0,\ i\le j\}$,
+$T_0=T$, and $d_j=\E\dim T_{j-1}X_j$. By rank-nullity,
+$\E\dim T_j=\dim T-\sum_{\nu\le j}d_\nu$.
+
+For $1\le j\le m$ write $U=T_{j-1}$, $x=X_j$, $y=X_{j+1}$ and
+$U_v=\{A\in U:Av=0\}$. Then $U_{x+y}y\subseteq Ux\cap Uy$.
+Conditional on both $B$ and $P_{j-1}$, the pairs $(x+y,y)$ and $(x,y)$
+have the same law, and $U$ is fixed. Consequently
+\begin{equation}\label{gain}
+ \E\dim U_{x+y}y=d_{j+1},\qquad
+ \E(\dim(Ux+Uy)-\dim Ux)\le d_j-d_{j+1}.
+\end{equation}
+The expected increments sum to at most $n$.
+
+Use Shannon entropy in bits. The chain rule and the support bound give
+\begin{align*}
+ \HH(P_{m+1})&=\dim T+(m+1)(n-\mu(T))-\HH(B\mid P_{m+1})\\
+ &\ge(m+1)(n-\mu(T))+\sum_{\nu=1}^{m+1}d_\nu .
+\end{align*}
+Indeed, for each history the conditional law of $B$ is supported on
+$T_{m+1}$, which suffices regardless of its weights. Expand the left side
+by the chain rule, use $\HH(X_1)\le n$ and drop two nonnegative terms to obtain
+\[
+ \sum_{j=1}^m\big(\HH(X_{j+1}\mid P_j)-d_j\big)\ge m(n-\mu(T))-n.
+\]
+\newpage
+For a given $P_j$, put $W=Ux$ and
+$G=\{v:\dim(Uv+W)-\dim W\le m\}$.
+If $\pi_j=\Pr(X_{j+1}\notin G)$, then $\sum_j\pi_j\le n/m$ by
+\eqref{gain}. Recording membership in $G$ costs at most one bit, so
+$\HH(X_{j+1}\mid P_j)\le1+\E\log_2|G|+n\pi_j$.
+Using $\E\dim W=d_j$ and averaging, we find one $j$ and one history with
+\[
+ \log_2|G|-\dim W\ge n-\mu(T)-n/m-1-n^2/m^2.
+\]
+Let $K=\spn G$ and $V=K^\perp$. Since $\dim K\ge\log_2|G|$ this
+gives the claimed width bound. Restricting $T$ to $U$ costs at most
+$mn$ dimensions. Choose a basis of $K$ from $G$ and impose $Av\in W$
+on those basis vectors. Each condition costs at most $m$ dimensions
+on $U$. The remaining matrices send $K$ to $W$, as required.
+Finally one can project $W,V$ into the column and row spans of $T$
+by linear projections fixing these spans. Applying the projections on
+the two sides fixes every matrix of $T$ and preserves the asserted inclusion.
+\end{proof}
+
+
+\section{An exterior power estimate for a projection and its kernel}
+For limits below we pass to common subsequences as needed. Normalize
+dimensions of matrix spaces and lengths of lists by $N$, and dimensions
+of vector spaces in $\F^n$ by $n$. An inequality between normalized
+quantities refers to their limits. We only need finitely many such limits.
+In each application all normalized quantities are bounded, so taking
+a further subsequence preserves the earlier limits.
+
+\begin{lemma}\label{koszul}
+Suppose $ZB=\sum_j\alpha_j(Z)\beta_j(B)D_j$ on $M\times E$, and let $A$
+be the normalized length minus the normalized rank of the full
+$\alpha$-list, including terms that vanish upon restriction.
+Put $e=\lim\dim E/N$. For any matrix $F$, let
+$E_2=\{B\in E:BF=0\}$ and $d=\lim\dim(EF)/N$.
+Suppose $EF\subseteq M_W$ and $E_2\subseteq M_{W_2}$ with
+normalized widths $x$ and $b$. Then
+\begin{equation}\label{both}
+ d\le (A-e)x,\qquad e\le A f(\max\{x,b\}).
+\end{equation}
+In particular, $E\subseteq M_W$ implies $e\le A f(x)$.
+\end{lemma}
+\begin{proof}
+We first describe an invertible block. Given integers $k,\ell\ge1$ put
+$D=k+\ell-1$, $C=\binom{D-1}{k-1}$, $H_0=\binom D{k-1}$.
+Let $V$ have basis $v_0,\ldots,v_{D-1}$. Both spaces in the following map
+have dimension $\ell H_0=k\binom Dk=DC$.
+\[
+ (\Lambda^{k-1}V)^\ell\longrightarrow(\Lambda^k V)^k,\qquad
+ (w_j)_{j=0}^{\ell-1}\longmapsto
+ \left(\sum_{j=0}^{\ell-1}v_{i+j}\wedge w_j\right)_{i=0}^{k-1}.
+\]
+For a kernel vector evaluate on the $k$ functionals
+$F(t_s)(v_i)=t_s^i$ in independent indeterminates. In characteristic two
+the determinant signs disappear, giving the equations
+\[
+ \sum_{s=1}^k t_s^i
+ \left[\sum_{j=0}^{\ell-1}t_s^j
+ w_j(F(t_1),\ldots,\widehat{F(t_s)},\ldots,F(t_k))\right]=0
+ \quad(0\le i<k).
+\]
+The Vandermonde matrix is invertible over the rational function field.
+In the last bracket, for $s=k$, take coefficients in $t_k$
+and then coefficients of $t_1^{i_1}\cdots t_{k-1}^{i_{k-1}}$
+with strictly increasing exponents. These are all the coordinates of
+the $w_j$. The kernel is zero over the base field.
+
+For a prescribed subspace of dimension $u_n$ with $u_n/n\to\rho>0$ take
+\[
+ k=\lfloor(\log_2 n)/4\rfloor,\quad \ell=\lfloor k u_n/n\rfloor,\quad
+ L=\lfloor n/k\rfloor,\qquad
+ K=\sum_{i=0}^{D-1} Z_i\otimes(v_i\wedge-).
+\]
+We have $L\ell\le u_n$, $u_n-L\ell=o(n)$ and
+$H_0/C=D/\ell\to 1+1/\rho$. In bases on the given subspace and on
+the target, put $L$ disjoint $k$ by $\ell$ diagonal blocks
+$(v_{i+j})$ into $\sum_i Z_i v_i$, with off-block entries zero
+on these $L\ell$ columns. This gives a nonzero minor on the subspace of
+order $L\ell H_0\le n2^D\le n^{3/2}$.
+
+We will preserve this minor and one further determinant, simultaneously
+nonzero by the constructions below. Choose independent $\alpha_j$ spanning
+their list and complete them to coordinates on $M$. The product of the
+two determinants in $D$ copies of these coordinates has degree $o(N)$.
+The sparse evaluation in Section~2 preserves both determinants with
+only $o(N)$ basis forms active anywhere on the new tuple.
+
+Apply $K$ column by column on $E\otimes\Lambda^{k-1}V$. Each active term
+of the formula contributes rank at most $C$, since exterior multiplication
+by a nonzero vector has rank $C$ by a change of basis. Thus the rank is
+at most $(A+o(1))NC$. On any matrix subspace with images in the prescribed
+subspace, the loss from injectivity is at most
+$n(u_n-L\ell)H_0=o(NC)$ by the preserved minor.
+Right multiplication by $F$ commutes with the column action. Projecting
+the output this way yields the rank on $(EF)\otimes\Lambda^{k-1}V$,
+by surjectivity onto $EF$. The image from $E_2\otimes\Lambda^{k-1}V$
+lies in the kernel of this output projection. Hence we can add these
+two lower bounds on rank.
+
+For the first inequality prescribe $W$ and preserve also $\det Z_{\ell-1}$.
+In each block the coefficient of $v_{\ell-1}$ has an antidiagonal of
+length $\ell$. The $L\ell$ prescribed columns of $Z_{\ell-1}$ are
+independent and can be completed to a basis. On the kernel part, restrict
+to exterior monomials omitting $v_{\ell-1}$ and project to monomials
+containing it. This leaves $C$ copies of left multiplication by the
+invertible $Z_{\ell-1}$. Dividing by $NC$ gives
+$A\ge(1+1/x)d+e-d$ for $x>0$. If $x=0$, then $d=0$.
+
+For the second inequality enlarge $W,W_2$ to the same dimension
+$u_n=\max(\dim W,\dim W_2)$. There is a map to $\F^{u_n}$ restricting
+to an isomorphism on both. Extend a basis of the intersection separately
+in each space and identify corresponding additional basis vectors.
+The union of the two extensions with one copy of the intersection basis
+is independent. Compose the block construction with this map to obtain
+a minor on each space. Preserve these two minors. Both parts now incur
+only the $o(NC)$ loss, giving $A\ge(1+1/\rho)e$.
+When $\rho=0$, both parts have dimension $o(N)$. The last assertion
+uses $F=I_n$, $W_2=0$.
+\end{proof}
+
+\subsection*{Choosing the subspace before its supports}
+Write $d=\lfloor(\log_2 n)/4\rfloor$ for large $n$. Let $\rho_j(G)$ be
+the expected rank of the horizontal concatenation of $j$ independent
+uniform matrices of $G$, divided by $n$. In particular
+$\rho_1(G)=\mu(G)/n$. Below a width is a vector space dimension divided by $n$.
+
+\begin{lemma}\label{stable}
+Every $G^0\le M$ contains a subspace $G$ of codimension $o(N)$
+with column and row spans of widths $p,a$ such that
+\[
+ p=\rho_d(G)+o(1),\qquad a=\rho_d(G\tp)+o(1).
+\]
+Moreover $G\subseteq M_W+L_V$ for spaces inside these spans of widths
+$x,z$ satisfying $x+z=\rho_1(G)+o(1)$.
+\end{lemma}
+\begin{proof}
+For $F\le G^0$, apply Lemma~\ref{compression} to the space of
+horizontal concatenations of $d$ members of $F$, padded with zero rows
+to size $dn$. The strips have total dimension at most
+$n\rho_d(F)+O((dn)^{2/3})$. Restrict to tuples with only one nonzero
+block. The cost in codimension on each such copy of $F$ is at most
+$O((dn)^{5/3})$. Modulo the column strip, the rows lie in the
+intersection of the row strip with the corresponding coordinate block.
+These $d$ intersections have direct sum, so for some block the
+intersection has dimension at most $n/d+O((dn)^{2/3}/d)$.
+Impose that the quotient matrix vanish on this copy. The extra cost is
+$O(N/d)$, since the quotient has at most $n$ rows in coordinates on the
+original output space modulo the column strip. This leaves column span
+of width at most $\rho_d(F)+o(1)$. Applying the same argument to $F\tp$
+controls the row span.
+
+Choose $F$ minimizing
+\[
+ \rho_1(F)+\rho_d(F)+\rho_d(F\tp)+
+ \sqrt d\,\codim_{G^0}(F)/N .
+\]
+Comparison with $G^0$ gives codimension at most $3N/\sqrt d$.
+Intersect in $F$ the two restrictions just constructed and the restriction
+from Lemma~\ref{compression} on $F$ itself. Call the result $G$.
+The increase in the penalty is $o(1)$ since the extra codimension is
+$O((dn)^{5/3}+N/d)$. Each of the three averages increases by at most
+$o(1)$. Indeed $\rho_d(G),\rho_d(G\tp)$ are bounded by the new support
+widths, and $\rho_1(G)$ by the sum of the two single-matrix strip widths.
+Minimality therefore bounds each decrease by $o(1)$ as well. Project the
+two single-matrix strips into the new spans as in Lemma~\ref{compression}.
+The sum remains at least $\rho_1(G)$, proving all assertions.
+\end{proof}
+
+\newpage
+\section{A balanced slice}
+For the theorem it suffices to consider $R\le3.112$. The inequalities
+through Section~7 apply whenever $3\le R<4$. Assume $R<4$ and work
+along a subsequence realizing
+$R$. The first list in \eqref{formula} spans $M^*$, by evaluation at
+$B=I_n$. Lemma~\ref{koszul} on $M$ gives $1\le(R-1)/2$, hence $R\ge3$.
+Write
+\[
+ \eps=R-3,\qquad k=(1+\eps)/2,\qquad v=(1-\eps)/4.
+\]
+Every $a_j$ is nonzero and occurs at most $n$ times. Indeed, given a
+nonzero form $\alpha$, take a matrix unit $C$ with $\alpha(C)=1$.
+Replacing $A$ by $A-\alpha(A)C$ removes all copies of $\alpha$.
+Restoring $\alpha(A)CB$ takes at most $n$ terms, so a larger multiplicity
+would contradict minimality.
+
+Let $A_0$ be a sum of $j_0=\lceil\log_2 n\rceil$ independent outer products
+of pairs of independent uniform vectors. For $\alpha(A)=\pair FA$,
+$\E(-1)^{\alpha(A_0)}=2^{-j_0\rk F}$, by averaging first over each left vector.
+There are at most $r_n n$ ordered pairs of identical forms. Thus
+\[
+ \E\left(\sum_j(-1)^{a_j(A_0)}\right)^2
+ \le r_n n+r_n^2 2^{-j_0}=o(N^2).
+\]
+Fix a realization with $\rk A_0=o(n)$ such that $S=\{j:a_j(A_0)=1\}$
+and its complement $I$ both have normalized size $R/2=1+k$.
+
+A kernel indexed by a set means the common kernel of the list. Put
+\[
+ \begin{gathered}
+ T^0=\ker b_S,\quad D^0=\ker c_S,\quad H=\ker a_I,\quad Y=\ker c_I,\\
+ Y_d=\ker b_I.
+ \end{gathered}
+\]
+Apply Lemma~\ref{stable} separately to $T^0,D^0$, obtaining
+$T\le T^0,D\le D^0$ of codimension $o(N)$. Set
+\[
+ P=\sum_{B\in T}\im B,\quad Q=\sum_{X\in D}\im X,\quad
+ U=\sum_{B\in T}\im B\tp .
+\]
+Write $t,u,h,y,p,q,a$ for the normalized dimensions of $T,D,H,Y,P,Q,U$,
+respectively. The symmetry $(A,B,X)\mapsto(A\tp,X,B)$ preserves the
+trilinear form. It interchanges $T,D$ and $P,Q$ at the slice $A_0\tp$,
+keeping the index sets unchanged. We choose the orientation with $t\ge u$.
+After this choice a subscript $d$ indicates the opposite orientation.
+In particular $y_d$ is the normalized dimension of $Y_d$. Support spaces
+refer to the chosen subspaces, even if removing $o(N)$ dimensions has
+changed a support by order $n$.
+
+The map $B\mapsto A_0B$ factors through the coordinates in $S$ via
+two maps of ranks $N-\dim T^0$ and $N-\dim D^0$, with normalized limits $1-t,1-u$. Its rank is $o(N)$.
+Sylvester's rank inequality yields
+\begin{equation}\label{slice}
+ \beta=t+u-2v\ge0,\qquad t\ge v.
+\end{equation}
+Only $I$ is used for $AB$ with $B\in T$ or $A\tp X$ with $X\in D$.
+By Lemma~\ref{koszul},
+\begin{equation}\label{support}
+ t\le(k+h)f(p),\qquad u\le(k+h)f(q).
+\end{equation}
+Every $A\in H$ satisfies $AP=A\tp Q=0$ by the same two identities.
+In particular $h\le(1-p)(1-q)$. Put $\lambda=1-p$ and $\nu=1-q$.
+We also have
+\begin{equation}\label{hcuts}
+ h\le f(\lambda)(\nu+\beta),\qquad h\le f(\nu)(\lambda+\beta).
+\end{equation}
+To see this, choose $J\subseteq S$ so the restrictions $c_j|_{M_Q}$ for
+$j\in J$ form a basis for the restricted list. Then $|J|=n\dim Q-\dim(D^0\cap M_Q)$.
+As $D\subseteq D^0\cap M_Q\subseteq D^0$, this has normalized limit $q-u$.
+Choose dual vectors $X_j\in M_Q$. For $A\in H$, replacing $X$ by
+$X-\sum_{j\in J}c_j(X)X_j$ preserves the pairing and removes these terms.
+Since $A_0\in H$, we have
+$0=\pair{X_j}{A_0B}=\sum_{i\in S}c_i(X_j)b_i(B)$.
+Each removed $b_j$ belongs to the span of the remaining list, since
+$c_i(X_j)$ equals the Kronecker delta for $i,j\in J$. Comparing
+coefficients of the original $X$ and transposing gives a formula for
+$B\tp A\tp$ with unrestricted $B\tp$ and $A\tp\in H\tp\subseteq M_{P^\perp}$.
+Its normalized length is $1+k-q+u$, and its first list has normalized rank
+$1-t$. Lemma~\ref{koszul} proves the first inequality of \eqref{hcuts}.
+Symmetry proves the other.
+
+
+\newpage
+\section{Shortening the restricted formula twice}
+For $B\in T$ and $X\in Y$ we have $\pair A{XB\tp}=\pair X{AB}=0$
+for all $A$. Thus $Y\tp\subseteq M_{U^\perp}$. On $S$ we can compute
+$BX\tp$ for all $B\in M$, $X\in Y$, with first list of normalized rank
+$1-t$. Write $w=1-a$. Lemma~\ref{koszul} gives
+\begin{equation}\label{y}
+ y\le(k+t)f(w).
+\end{equation}
+
+\subsection*{Two substitutions}
+The products $AB$ for $A\in M$, $B\in T$ span $L_U$, since matrix units
+copy any row into any row position. Thus $L_U\subseteq Y^\perp$, the
+span of the $C_j$ for $j\in I$. Choose $J\subseteq I$ giving a basis of
+$Y^\perp/L_U$. Project the output onto $L_U$ along a complement containing
+the selected $C_j$. Their span meets $L_U$ trivially. This removes $J$
+while preserving all products on $M\times T$. Put
+\[
+ g=\lim |J|/N=w-y,\quad H'=\ker a_{I\setminus J},\quad
+ h'=\lim \dim H'/N,\quad \delta=g-h'+h.
+\]
+We have $H\subseteq H'\subseteq K_P=\{A:AP=0\}$, by the projected formula.
+Consequently $h\le h'\le\lambda$, and $\delta\ge0$ since removing $J$
+drops the first rank by at most $|J|$.
+
+The surviving forms in $A$ restricted to $K_P$ have normalized rank
+$\lambda-h'$. Choose a basis from this restricted list. Add to $A$ a
+linear function of $A$ with values in $K_P$ so that all forms in the
+basis vanish. This is possible by choosing a right inverse of the
+coordinate map on $K_P$. It preserves $AB$ for $B\in T$. The resulting
+formula on $M\times T$ has normalized length
+\begin{equation}\label{short}
+ m=1+k-g-\lambda+h'=p+k+h-\delta .
+\end{equation}
+Its first list has rank at least $p$ after normalization, since any matrix
+killed by this list kills $P$. The output span has normalized dimension
+at least $a$ since it contains $L_U$. These two ranks are also available
+in reverse order in the transposed formula for $XB\tp$ obtained by
+comparing coefficients in $A$.
+
+\subsection*{Information from the removed terms}
+We claim that, with $A_*=k+h$,
+\begin{equation}\label{reuse}
+ h'\le\lambda\left(1-\frac{(u-\delta)_+}{A_*-u}\right),
+ \qquad d_+=\max(d,0).
+\end{equation}
+The denominator is positive by \eqref{support}. For $\lambda=0$ the
+claim follows from $h'\le\lambda$. Suppose $\lambda>0$.
+In the original formula choose $J_0\subseteq J$ giving a basis of
+$a_J|_{H'}$. Its size is $\dim H'-\dim H$. Complete this basis to
+coordinates on $H'$ and take the dual basis of matrices.
+Choose at most $n$ matrices from it whose images together span
+$P'=\sum_{A\in H'}\im A$. This is possible by adding a matrix each
+time the span grows. Each chosen matrix activates at most one form in
+$J_0$. Let $Z$ consist of $J\setminus J_0$ and all the activated indices
+of $J_0$. Its normalized size is $\delta$.
+
+Take $D_0=D\cap\ker c_Z$. For each chosen matrix $A$ and each $X\in D_0$
+we have $A\tp X=0$. Indeed, $S$ vanishes on $X$, $I\setminus J$ vanishes
+on $A$, and all remaining active indices belong to $Z$.
+Thus $D_0\subseteq M_{(P')^\perp}$. Since matrices of $H'$ vanish on $P$
+and map into $P'$, the normalized dimension of $P'$ is at least $h'/\lambda$.
+On $D_0$ the product $A\tp X$ for unrestricted $A$ uses only $I\setminus Z$.
+The list $a_{I\setminus J}$ together with $a_{J_0}$ spans $a_I$,
+because the annihilator of $H'$ is spanned by $a_{I\setminus J}$.
+Removing the at most $n$ additional indices costs $o(N)$ in rank.
+Lemma~\ref{koszul} now gives
+\[
+ (u-\delta)_+\le (A_*-\delta)f(1-h'/\lambda).
+\]
+If $u>\delta$, clearing the denominator proves \eqref{reuse}.
+Otherwise $h'\le\lambda$ suffices.
+
+\newpage
+\section{Constraints on the strip widths}\label{qualitative}
+Set
+\begin{equation}\label{vars}
+ r=m-p-t,\qquad b=m-a-t,\qquad s=(m-t)/2=(p+r)/2.
+\end{equation}
+Here $r$ denotes a normalized difference, distinct from the original
+length $r_n$. Lemma~\ref{koszul} on the shortened formula in both
+orientations gives
+\begin{equation}\label{ranks}
+ pr\ge t,\qquad ab\ge t,\qquad s\ge\sqrt t .
+\end{equation}
+In particular $r,b\ge t>0$. By Lemma~\ref{weight} on the shortened
+formula, $\limsup\mu(T)/n\le s$. Use the strips $W\le P$, $V\le U$
+of Lemma~\ref{stable} with normalized widths $x,z$. Thus
+$E=T\cap(M_W+L_V)=T$ and $x+z=\lim\mu(T)/n$. Counting entries
+in the two strips of the $P$ by $U$ rectangle gives
+\begin{equation}\label{rectangle}
+ 0\le x\le p,\quad 0\le z\le a,\quad x+z\le s,\qquad
+ t\le ax+pz-xz.
+\end{equation}
+
+\begin{lemma}\label{widths}
+For $i>0$ define
+\[
+ F_t(i)=\min_{d\ge t/i}(d+t/d)=
+ \begin{cases}t/i+i&i\le\sqrt t,\\2\sqrt t&i\ge\sqrt t,\end{cases}
+ \qquad C_t(i)=i(t+i)/t-1 .
+\]
+For each of $(i,j,\xi)=(r,b,x),(b,r,z)$ at least one of the following inequalities holds.
+\begin{equation}\label{either}
+ \xi\ge t/i\qquad\text{or}\qquad F_t(i)-j-(x+z)\le C_t(i)\xi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $x<t/r$. Choose $F$ with kernel $V$ for right multiplication
+of row vectors. Then $EF\subseteq M_W$ and $E_2=E\cap L_V$ is the kernel
+on $E$. Let $d$ be the normalized dimension of the sum of images of $E_2$.
+Use Lemma~\ref{koszul} on $E$ with the shortened formula. Its length
+minus first rank is at most $m-p=t+r$. Hence
+\[
+ \lim\dim(EF)/N\le rx,\qquad t\le(t+r)f(\max(x,d)).
+\]
+It follows that $d\ge t/r$ and $\lim\dim E_2/N\ge t-rx>0$.
+The products on $M\times E_2$ belong to $L_V$. Projecting onto $L_V$
+allows us to remove at least $(a-z)N+o(N)$ output vectors, by choosing
+a basis modulo $L_V$ from the output list of rank at least $a$.
+The remaining first list has normalized rank at least $d$ by the
+common-kernel argument. The last part of Lemma~\ref{koszul} yields
+\[
+ t-rx\le(m-a+z-d)f(d),\qquad
+ t+b+z\ge d+(t-rx)(1+1/d).
+\]
+Since $d+t/d\ge F_t(r)$ and $1/d\le r/t$, this gives
+\[
+ b+z\ge F_t(r)-rx(1+r/t).
+\]
+Rearrangement proves \eqref{either}. Apply the same proof to $XB\tp$ on $T\tp$.
+Transposition interchanges the strips and the two list ranks.
+The two kernel spaces need not correspond under transposition.
+\end{proof}
+
+\subsection*{Upper bounds on both strip widths}
+We also have
+\begin{equation}\label{upper}
+ x\le r,\qquad z\le b.
+\end{equation}
+Recall $d=\lfloor(\log_2 n)/4\rfloor$ from Lemma~\ref{stable}. For $B\in T$ let $J(B)$ index the active second forms in the shortened
+formula. The matrices representing their first forms span a space
+containing $L_{\im B}$ by the formula for $XB\tp$. Modulo $L_W$ their
+span has dimension at most
+\[
+ |J(B)|-n\dim(\im B\cap W)\le |J(B)|-n\rk B+n\dim V .
+\]
+Indeed the rank after reducing $B$ modulo $W$ is at most $\dim V$.
+For a tuple $B_1,\ldots,B_d$ take a basis of the combined span in the
+quotient from the active indices. Its size is at least
+$n\rk[B_1\ \cdots\ B_d]-n\dim W$. Each selected index is active on
+half of the $2^d$ sums $B_\alpha=\sum\alpha_i B_i$. For each sum the
+active subset of the basis is independent. Averaging the preceding
+inequality, and writing $J_*=\bigcup J(B_i)$, gives
+\[
+ \frac{\rk[B_1\ \cdots\ B_d]}n-\frac{\dim W}n+
+ 2^{1-d}\sum_{\alpha\ne0}\frac{\rk B_\alpha}n
+ \le \frac{|J_*|}N+2\frac{\dim V}n.
+\]
+Choose a tuple attaining at least the expectation of the left side under
+independent uniform sampling. Preserve all displayed ranks from below by
+a product of minors of degree at most $n2^d=o(N)$. As in
+Lemma~\ref{weight}, sparse evaluation in a basis of the second forms
+gives $|J_*|/N\le m-t+o(1)$. Lemma~\ref{stable} now gives
+$p-x+2(x+z)\le 2s+2z$. The transposed formula gives the other bound.
+In particular the first alternative of \eqref{either} is impossible
+whenever $i^2<t$.
+
+\subsection*{A strict gap without a numerical check}
+Suppose $R=3$. Put $L=(\lambda+\nu)/2$. By \eqref{hcuts}, after
+clearing denominators and adding, and by concavity in \eqref{support},
+\[
+ (1+L)h\le L^2+L\beta,\qquad
+ \tfrac12+\beta\le2 f(1-L)(\tfrac12+h).
+\]
+Substitute the first estimate in the second. The coefficient of $\beta$
+on the left becomes $1-2 f(1-L)f(L)>0$. Dropping it and clearing
+denominators gives $L(1-3L+4L^2)\le0$, so $L=0$.
+Thus $p=q=1$, $h=h'=0$, and $t=u=1/4$. Equations \eqref{short}
+and \eqref{ranks} force $g=0$. Then $w=y\le(3/4)f(w)$, giving $a=1$.
+Now $r=b=1/4$, $s=5/8$. The first alternative of \eqref{either} requires
+$x\ge1$. Since $x+z\le5/8$, the second requires $3/8\le-x/2$. Both are impossible.
+This proves $R>3$.
+
+
+\section{Two further consequences of the original formula}\label{further}
+
+\subsection*{Projecting directly onto the smaller row space}
+Assume $r(t+r)\le t$, so $x\le r<t/r$. In the proof of
+Lemma~\ref{widths} let $d\ge t/r$ be the column width of $E_2=T\cap L_V$
+and write $e_2$ for its normalized dimension. Thus $e_2\ge t-rx$.
+Project the \emph{original} list on $I$ onto $L_V$.
+As $L_V\subseteq L_U\subseteq Y^\perp$, this removes a basis modulo
+$L_V$ of normalized size $g_2=1-z-y$. Denote the new first kernel
+dimension by $h_2$ and set $\delta_2=g_2-h_2+h$. The proof of
+\eqref{reuse} applies with this basis and the same $D,H$. Indeed the
+new kernel kills the column span of $E_2$, which is the only required
+condition on that span. Put $M'=k+h-u>0$. Lemma~\ref{koszul} and
+\eqref{reuse} give
+\[
+ e_2(1+1/d)\le k+h-\delta_2=k-g_2+h_2,\qquad
+ h_2\le(1-d)\left(1-\frac{(u-\delta_2)_+}{M'}\right).
+\]
+Set $l=(t-rx)(1+1/d)$. Then $u-\delta_2\ge l-M'$, so $z\le s-x$ gives
+\begin{equation}\label{fresh}
+ k+y+s\ge d+x+l+(1-d)(l/M'-1)_+.
+\end{equation}
+This step allows a loss of $rx$ in dimension even when both strips
+have positive width.
+
+For use on a box, take $t_0\le t$, $R_0\ge r$ and $M_0\ge M'$
+with $R_0(t_0+R_0)\le t_0$ and $M_0\le4t_0$.
+Replace $t,r,M'$ on the right by $t_0,R_0,M_0$.
+This decreases the lower bound weakly, since $d\le1$ and the new
+$l$ is nonnegative by $x\le r\le R_0$. With $d\ge t_0/R_0$ the slope
+in $x$ beyond the bend is $1-R_0(1+1/d)\ge0$.
+For fixed $d$ the minimum on $x\ge0$ occurs at zero or at the bend
+if positive. At zero, using $(v)_+\ge v$ and the arithmetic-geometric
+mean inequality gives the lower bound
+\[
+ (2-t_0/M_0)d+t_0(1+1/M_0)/d+t_0-1
+ \ \ge\ 2\sqrt{t_0(1+1/M_0)(2-t_0/M_0)}+t_0-1 .
+\]
+Here $M_0\ge k+h-u\ge t$ by \eqref{support} and $t\ge u$.
+At the bend the value is
+$d+M_0+(t_0-M_0 f(d))/R_0$. This increases weakly for $d\ge t_0/R_0$
+because $R_0(1+d)^2\ge4t_0\ge M_0$. Thus the second lower bound is
+\[
+ 2t_0/R_0+M_0-M_0 t_0/(R_0(t_0+R_0)).
+\]
+We take the smaller of the two lower bounds.
+
+\newpage
+\subsection*{Using both kernels on the same set of indices}
+Let $c$ be the normalized width of $P_Y=\sum_{X\in Y}\im X$,
+and $\gamma$ the limiting maximum rank in $Y$ divided by $n$.
+Define $c_d,\gamma_d$ in the opposite orientation. Recall $w=g+y$.
+\begin{lemma}\label{couple}
+If $y>0$, then
+\begin{align}
+ c+y/c &\le k+t+g,\label{ysupport}\\
+ (1-c)\gamma_d &\le k+t-y-y/w.\label{cross}
+\end{align}
+In all cases $y\le\gamma\max\{w,k+t-y\}$.
+These assertions also hold after exchanging the two orientations.
+\end{lemma}
+\begin{proof}
+On $S$ compute $A\tp X$ with $X\in Y$. The outputs lie in $L_{U^\perp}$.
+Their list has rank $1-t$ in normalized units before restriction, since
+it represents $b_S$. Projection as in Section~5 removes at least
+$1-t-w$ in the same units. The surviving first rank is at least $c$,
+so Lemma~\ref{koszul} gives $k+t+w\ge c+(1+1/c)y$.
+
+Write $a_i(A)=\pair A{A_i}$. For $X\in Y$ we have
+\[
+ XB\tp=\sum_{i\in S} c_i(X)b_i(B)A_i\in M_{P_Y}.
+\]
+Let $J=\{i\in S:c_i|_Y=0\}$ and $L=S\setminus J$. Define the integer
+$e_J=|J|-\rk b_S+\rk b_L\ge0$. Inside the image of the map with
+list $b_S$, the vectors supported on $J$ have dimension $|J|-e_J$.
+The map with columns $C_i$, $i\in S$, has rank at most $n\rk A_0$ on
+this image because the composition sends $B$ to $A_0B$. Hence
+\[
+ \rk c_J\le e_J+n\rk A_0.
+\]
+Choose $K\subseteq L$ so that the classes of $A_i$, $i\in K$, form a
+basis of the classes from $L$ modulo $M_{P_Y}$. Removing $K$ preserves
+the rank of $b_L$. Indeed substitute for $X$ a linear combination of a
+basis of $Y$ with independent indeterminates. Each $c_i(X)$ for $i\in L$
+is nonzero over this function field. In the quotient, each basis coordinate
+expresses the corresponding $b_i$ through the remaining forms. Ranks of
+binary matrices are unchanged by this field extension.
+
+Project back onto $M_{P_Y}$ over $\F$, killing $K$, and transpose.
+The resulting formula for $BX\tp$ on $M\times Y\tp$ has length minus first
+rank $k+t-\eta$ in the limit, where $\eta=\lim(e_J+|K|)/N$.
+Now fix a maximum-rank $B'\in Y_d$. The map $X\mapsto X(B')\tp$
+on all of $M$ uses only $S$. Modulo $M_{P_Y}$ it has rank
+$(n-\dim P_Y)\rk B'$ by using independent rows in the quotient.
+The indices in $L$ contribute at most $|K|$ and those in $J$ at most
+$\rk c_J$. Thus $\eta\ge(1-c)\gamma_d$.
+Lemma~\ref{koszul} on the projected formula with $Y\tp\subseteq M_{U^\perp}$
+gives $(1+1/w)y\le k+t-\eta$, proving \eqref{cross}.
+
+Finally compress $Y\tp$ by Lemma~\ref{compression} with widths $i,j$ and
+$i+j\le\gamma$. The compressed subspace has normalized dimension $y$.
+Multiply on the right with row kernel the second strip. By
+\eqref{both} the image has dimension at most $(k+t-y)i$ after
+normalization, using the full list on $S$. The kernel has dimension
+at most $wj$ since the columns lie in $U^\perp$. Adding proves the last
+claim, which also holds for $y=0$.
+\end{proof}
+
+\newpage
+\section{Finite verification}\label{cover}
+We exclude $0\le\eps\le0.112$. All decimals are rational.
+Let $K=0.556$ and $v_0=(1-K)/2=0.222$, so that $k\le K$, $t\ge v_0$.
+Since $t\le p$, $u\le q$, we have $\nu+\beta\le k+p$, and
+$h\le (1-p)(K+p)/(2-p)<0.4$ by \eqref{hcuts}.
+Thus $A_*=k+h<0.956$. If $t\ge0.44$, \eqref{support} gives
+$p\ge t/(A_*-t)>0.85$. Then $h\le 1-p<0.15$, contradicting
+$t\le A_*/2$. Also $r=k+h-\delta-t\le K+0.4-v_0<0.74$.
+The initial box for $(t,p,r)$ is
+\[
+ [v_0,0.44]\times[v_0,1]\times[v_0,0.74].
+\]
+In this section lower and upper bars denote bounds on a closed box.
+Discard a box if any necessary condition fails. A quadratic inequality
+with positive leading coefficient gives an upper bound by its larger
+root, or excludes the box if there are no real roots.
+
+\subsection*{Bounding the first kernel}
+Put $\ell=1-\underline p$ and $u_0=1-K-\overline t>0$.
+We have $u\ge u_0$, $\beta\le u-u_0$, and $q\ge u/(A_*-u)$.
+The function $1-d/(A_*-d)+d$ decreases for $0\le d\le A_*/2$,
+since $A_*<1$. Hence the first inequality of \eqref{hcuts} yields
+\begin{equation}
+ h\le\frac{\ell}{1+\ell}\left(1-\frac{u_0}{K+h-u_0}\right).
+\end{equation}
+Use the larger root after clearing the denominator as an upper bound $H_1$.
+A negative discriminant or a negative larger root excludes the box.
+
+Write $M_1=K+H_1$. We need $M_1\ge 2u_0$. When
+\begin{equation}\label{testH}
+ (1-\overline p)M_1\ge(M_1-2u_0)(2M_1-3u_0),
+\end{equation}
+the second inequality of \eqref{hcuts} improves the bound by
+\begin{equation}
+ h\le \ell\,\frac{K+h-2u_0}{2(K+h)-3u_0}.
+\end{equation}
+Indeed, for $M=K+h$ the upper bound
+$(\lambda+d-u_0)(M-2d)/(2M-3d)$ at $d=u$ is largest at $d=u_0$
+on $[u_0,M/2]$. The sign of its derivative is the sign of
+\[
+ (M-2d)(2M-3d)-M(\lambda+d-u_0).
+\]
+This decreases there and starts nonpositive by \eqref{testH}, since
+$(M-2u_0)(2M-3u_0)/M$ increases for $M\ge2u_0$.
+Use the smaller of the two upper bounds when both apply. Denote the
+result by $H_+$. Use the lower bound
+$\max(0,\underline t+\underline r-K,\underline t+\underline t/\overline p-K)$
+from \eqref{vars} and \eqref{ranks}. We subdivide this interval for $h$
+as needed, using $H_+$ for the current upper bound. In each trial tighten $\overline r$ to at most $K+H_+-\underline t$.
+In particular $\overline p\,\overline r\ge\underline t$ is necessary.
+
+\subsection*{Bounding the other support}
+Put $M_0=K+H_+-u_0$. Since $\delta=k+h-t-r$ and $u+t\ge1-k$,
+the positive part of $u-\delta$ is at least
+$J_0=\max(0,\underline r+1-2K-H_+)$. It cannot exceed $M_0$, since
+$u\le A_*/2$. By \eqref{reuse} and \eqref{short},
+\[
+ h'\le \ell(1-J_0/M_0),\qquad
+ 0\le g\le G:=K-\underline t-\underline r+\ell(1-J_0/M_0).
+\]
+Because $w=g+y$, \eqref{y} gives
+$w^2+(1-G-K-\overline t)w-G\le0$. Use the larger root for
+$\overline w$, and set $L=K+\overline t$.
+By \eqref{y} and \eqref{ysupport},
+$\overline y=\min(L f(\overline w),(L+G)^2/4)$ is valid. Use
+\[
+ \underline a=\max(\underline t,1-\overline w,1-G-\overline y),\qquad
+ \overline s=(\overline p+\overline r)/2,\qquad
+ \overline b=\overline p+\overline r-\underline a.
+\]
+
+\subsection*{Bounding the strips}
+For either triple in Lemma~\ref{widths}, define
+\[
+ J=F_{\underline t}(\overline i)-\overline j-\overline s,\qquad
+ C=C_{\underline t}(\overline i).
+\]
+Since $x+z\le s$, these are a lower bound for the left side and an
+upper bound for its coefficient. Indeed $F_t(i)$ increases weakly with
+$t$ and decreases weakly with $i$, and $C_t(i)$ has the opposite
+monotonicities. If $J\le0$, use the trivial lower bound zero for $\xi$.
+If $J>0$, use $\underline t/\overline i$ when $C\le0$ and
+$\min(\underline t/\overline i,J/C)$ otherwise. Write $X,Z$ for the
+resulting lower bounds on $x,z$. We need $X+Z\le\overline s$.
+
+By \eqref{upper}, $\xi\le\overline i$. If $C<0$, then
+$\overline i^2<\underline t$, so only the linear inequality can hold.
+In that case also use $\xi\le J/C$. Check that the intervals are
+nonempty and that $\underline t\le \overline a\,\overline x+\overline p\,\overline z$.
+By $a(2s-a)\ge t$ we have $\overline s^2\ge\underline t$ and can use
+$\overline a=\min(1,\overline s+\sqrt{\overline s^2-\underline t})$.
+If $\overline r^2<\underline t$,
+then $x<t/r$, so the second alternative of \eqref{either} holds.
+Since $b=2s-a$, $x+z\le s$ and $r<\sqrt t$, we may decrease $\overline a$ to
+\begin{equation}
+ 3\overline s-(\underline t/\overline r+\overline r)
+ +\max(0,C_{\underline t}(\overline r))\min(\overline r,\overline s-Z)
+\end{equation}
+whenever this improves it. Require $\underline a\le\overline a$.
+Finally $X\le\overline p$ and $Z\le\overline a$ are necessary.
+Since $p-x\ge0$, the capacity in \eqref{rectangle} gives
+\[
+ \underline t\le\max_{\xi\in\{X,\,\overline s-Z\}}
+     \big(\overline a\,\xi+(\overline p-\xi)(\overline s-\xi)\big).
+\]
+Indeed, first replace $z$ by $\overline s-x$, then enlarge the supports.
+The quadratic in $x$ is convex, hence its maximum is at an endpoint.
+
+Test \eqref{fresh} as described in Section~\ref{further} when
+$t_0=\underline t$, $R_0=\overline r$, $M_0=K+H_+-u_0$ meet the stated
+conditions. The quantity $K+\overline y+\overline s$ must be at least
+one of the two lower bounds.
+
+\subsection*{Bounds in the opposite orientation}
+The second inequality of \eqref{hcuts} gives
+$\underline h\le\nu(\ell+2\overline t+K-1-\underline h)$.
+Use this to bound $\nu$ from below if $\underline h>0$, requiring the
+parenthesis to be positive. Otherwise use zero. By \eqref{support},
+$\nu\le \overline\nu=1-u_0/M_0$. With $M_d=K+H_+-\underline t$,
+define
+\[
+ r_0=\frac{u_0}{1-\underline\nu},\qquad
+ J_d=(r_0+1-2K-H_+)_+,\qquad
+ G_d=K-u_0-r_0+\overline\nu(1-J_d/M_d).
+\]
+Indeed $r_d\ge u/q\ge r_0$ by \eqref{ranks} in this orientation.
+Just as for $J_0,G$, one has $J_d\le M_d$ and $0\le g_d\le G_d$.
+Here $M_d$ bounds $A_*-t$, whereas $M_0$ bounds $A_*-u$.
+
+For any $0\le C_0\le\underline\nu/M_d$, \eqref{reuse} gives
+$\nu-h'_d\ge C_0(r_d+1-2K-H_+)_+$.
+Now $a_d(q+r_d-a_d)\ge u$, so $r_d\ge a_d+u/a_d-q$.
+Substitute this twice in $y_d=1-a_d-k+u+r_d-h'_d$ to get
+\begin{align*}
+ y_d&\ge u_0-K+C_0(\underline\nu-2K-H_+)
+       + C_0 a_d +(1+C_0)u_0/a_d\\
+ &\ge u_0-K+C_0(\underline\nu-2K-H_+)
+       +2\sqrt{C_0(1+C_0)u_0}.
+\end{align*}
+Use $C_0=\underline\nu/M_d$ rounded down. Take the positive part of
+the bound as $\underline y_d$, and $\underline y=(1-\overline a-G)_+$.
+Check these against $\overline y_d=(L+G_d)^2/4$ and $\overline y$.
+
+If $\underline y>0$, use \eqref{ysupport} to bound $c$ from above by
+the smaller of one and the larger root of
+$X^2-(L+G)X+\underline y=0$. Since $a_d\ge u\ge u_0$, take
+$\overline w_d=\min(1-u_0,G_d+\overline y_d)$.
+By Lemma~\ref{couple} it is necessary that
+\[
+ (1-\overline c)\underline y_d\le
+ \left(L-\underline y-\frac{\underline y}{G+\underline y}\right)
+ \max\{\overline w_d,L-\underline y_d\}.
+\]
+In fact $y/w=y/(g+y)\ge\underline y/(G+\underline y)$.
+Repeat with orientations exchanged when $\underline y_d>0$.
+In this test one may use $(L+G)^2/4$ as the upper bound for $y$.
+
+\subsection*{Reproduction of the finite cover}
+Run \cl{python3 -IB certificate-v4.py} with Python 3.10 or later.
+All box endpoints are integers in units of $10^{-9}$. Lower bounds round
+down and upper bounds round up. For a larger quadratic root use the
+floor of the square root of the integer discriminant, then floor the
+quotient and add one unit. The test of the square root in the first
+bound from \eqref{fresh} squares nonnegative quantities.
+
+Each split uses the floor of the midpoint and includes it in both
+children. For each outer box the checker first bounds $h$, then tests
+the resulting interval. It bisects inconclusive $h$ intervals while
+their width exceeds twice the $t$ width plus the $p,r$ widths and one
+unit. Any remaining inconclusive interval triggers subdivision of the
+outer box, with the full $h$ check restarted in each child.
+The outer split takes the largest weighted width among splittable
+coordinates with weights $(3,1,1)$, breaking ties in coordinate order.
+An unresolved box with no available split causes failure.
+
+The traversal visits $64\,617$ outer nodes and performs $359\,237$ inner
+tests. The final cover consists of $127\,317$ exclusions, including
+$1\,669$ by \eqref{fresh}. This proves Theorem~\ref{main}. The script also checks
+the two rational signs used below.
+
+\newpage
+\section{A limit of the scalar inequalities}
+Consider the
+scalar conditions \eqref{slice}--\eqref{hcuts}, \eqref{y}--\eqref{reuse},
+\eqref{vars}--\eqref{upper}, \eqref{fresh}, and Lemma~\ref{couple},
+with the stated dimension bounds and both orientations. On the branch
+\[
+ p=q=a=a_d=1,\qquad t=u=v
+\]
+their exact threshold is $3+\eps_0$, where
+$0.125936268962631<\eps_0<0.125936268962632$.
+Indeed $h=h'=g=y=0$ in both orientations. Thus
+$r=b=(1+3\eps)/4$ and $s=(1+r)/2$. For $0\le\eps\le0.126$,
+$r^2<t$ and \eqref{upper} excludes both direct alternatives of \eqref{either}.
+Adding the two linear inequalities and using $x+z\le s$ gives
+\[
+ 2t/r\le (2+C_t(r))s,\qquad
+ (1+r)(1+r+r^2/t)r-4t\ge0 .
+\]
+The last expression increases strictly as $r$ increases and $t$ decreases. Substitution of the two rational
+endpoints gives opposite signs, defining $\eps_0$ by equality.
+
+At this root take $x=z=s/2$ and $d=t/r$ in \eqref{fresh}.
+Here $0.336<x<0.337$, $0.344<r<0.345$ and $0.634<d<0.635$.
+Both linear inequalities in \eqref{either} hold with equality.
+In \eqref{fresh}, $M'=r$ and $l=(t-rx)(1+1/d)<0.27<r$.
+The difference between the two sides is $s-d+C_t(r)x=0$.
+Moreover $t<r$, $t<2x-x^2$, and $x<r$. The remaining conditions
+follow on taking $\beta=\delta=0$, $m=1+t+r$ and zero parameters for
+$Y,Y_d$. This assignment gives an upper bound on the threshold of
+the listed scalar conditions. It makes no assertion about the existence
+of matrices with these parameters, or an upper bound on bilinear rank.
+The exact threshold over all branches remains open.
+
+\subsection*{Use of AI tools}
+The author used Codex (OpenAI) and Gemini (Google, via Antigravity CLI)
+extensively to develop and check the proofs, write and run the verification
+scripts, search the literature, and to draft and revise the
+manuscript.\footnote{No Anthropic models or tools were used in this work.}
+The author takes sole responsibility for the proofs, computations and
+attribution of prior work.
+
+\begin{thebibliography}{MR}
+\bibitem{L} J.~M. Landsberg, \emph{New lower bounds for the rank of matrix
+multiplication}, SIAM J. Comput. \textbf{43} (2014), no.~1, 144--149.
+\doi{10.1137/120880276}.
+\href{https://arxiv.org/abs/1206.1530}{arXiv:1206.1530}.
+
+\bibitem{LO} J.~M. Landsberg and G. Ottaviani, \emph{New lower bounds for the
+border rank of matrix multiplication}, Theory Comput. \textbf{11} (2015),
+art.~11, 285--298. \doi{10.4086/toc.2015.v011a011}.
+\href{https://arxiv.org/abs/1112.6007}{arXiv:1112.6007}.
+
+\bibitem{MR} A. Massarenti and E. Raviolo, \emph{Corrigendum to “The rank of
+$n\times n$ matrix multiplication is at least $3n^2-2\sqrt{2}\,n^{3/2}-3n$”
+[Linear Algebra Appl. 438 (11) (2013) 4500--4509]}, Linear Algebra Appl.
+\textbf{445} (2014), 369--371. \doi{10.1016/j.laa.2013.12.009}.
+
+\bibitem{O} OpenAI, \emph{The matrix multiplication exponent is nine fourths},
+\href{https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf}{OpenAI Math Release preprint}, 24 November 2026.
+
+\bibitem{S} A. Shpilka, \emph{Lower bounds for matrix product}, SIAM J. Comput.
+\textbf{32} (2003), no.~5, 1185--1200. \mbox{\doi{10.1137/S0097539702405954}}.
+Section numbers follow \href{https://arxiv.org/abs/cs/0201001}{arXiv:cs/0201001}.
+\end{thebibliography}
+\end{document}
